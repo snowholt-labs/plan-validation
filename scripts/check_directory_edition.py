@@ -83,7 +83,7 @@ DROPPED_FIELD = re.compile(
 )
 FLAGGED_TEXT = re.compile(
     r"\b(?:npm|npx|pnpm|yarn|bunx?|pip3?|pipx|uvx?|brew|cargo|apt-get|docker|curl|wget|sudo|shasum|sha256sum)\b"
-    r"|\bgit clone\b|\bpython3? -c\b|\bclaude\s+(?:plugin\b|mcp\b|-p\b|--print\b)"
+    r"|\bgit\s+clone\b|\bpython3?\s+-c\b|\bclaude\s+(?:plugin\b|mcp\b|-p\b|--print\b)"
     r"|\$[A-Za-z_{(][\w-]*|&(?:#\w+|[A-Za-z]\w*);"
     r"|\.mcp\.json|\bsettings(?:\.local)?\.json|(?<!\w)\.env\b|\b(?:CLAUDE|AGENTS)\.md\b"
     r"|\b(?:SessionStart|PreToolUse|PostToolUse|UserPromptSubmit)\b|--(?:dis)?allowed-?tools\b",

@@ -295,7 +295,7 @@ class CheckEditionTest(unittest.TestCase):
             "$TOKEN", "${name}", "$(date)", "&#39;", "&amp;", ".mcp.json", "settings.json", ".env",
             "CLAUDE.md", "AGENTS.md", "SessionStart", "--allowedTools", "Codex",
             "NPM", "Curl", "git clone", "cargo install", "apt-get", "docker run", "python3 -c", "claude -p",
-            "claude  plugin", "claude\nplugin", "www.example.invalid", "HTTPS://example.invalid",
+            "claude  plugin", "claude\nplugin", "git\nclone", "python3\n-c", "www.example.invalid", "HTTPS://example.invalid",
         )
         for term in terms:
             with self.subTest(term=term):
