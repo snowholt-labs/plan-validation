@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.3 — 2026-12-15
+
+- Anthropic's plugin directory refused 0.9.2 and named one file, `validate-plan`'s `references/markdown-report.md`, for a "shell command, variable, or character code". Its security scan had passed. The refusal does not say which text matched, so the directory edition now rewords the likely text in that file: home, temporary and drive paths, a file name wildcard, and the dash in two warning lines. Other files may have such text too, so the directory may still refuse 0.9.3.
+- The run directory's location and the rule for which quoted paths count as one word are unchanged. New superseded and historical warning lines use a colon instead of a dash; the self-check still accepts the dash in saved reports.
+- The `flagged-text` rule in `scripts/check_directory_edition.py` now also keeps home, temporary and drive paths out of the edition.
+- The full plugin's skills, renderer and report format are unchanged, and saved reports render as before. Upgrading needs no action. The directory edition's known issue (#91) is still open.
+
 ## 0.9.2 — 2026-12-15
 
 - Anthropic's plugin directory refused 0.9.1 for commands and similar text in the plugin's files. The directory edition now drops text of those kinds that it does not need: the install commands in its README, Codex invocations such as `$validate-plan`, the named hashing commands and a web address in the skill text. The directory's security scan had passed; only its word check on commands in the plugin's text failed. The directory may still flag 0.9.2 for the Git and review commands that `validate-plan` needs.
