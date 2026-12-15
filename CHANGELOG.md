@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.2 — 2026-12-15
+
+- The directory edition drops text that Anthropic's plugin directory flagged when it refused 0.9.1 and that the edition does not need: the install commands in its README, Codex invocations such as `$validate-plan`, the named hashing commands and a web address in the skill text. The directory's security scan had passed; only its word check on commands in the plugin's text failed. The directory may still flag 0.9.2 for the Git and review commands that `validate-plan` needs.
+- In the directory edition, `validate-plan` now computes SHA-256 hashes with any hashing tool already on the machine and never writes a hash from memory. Its run directory is unchanged, in the user's home folder, and the text now says it is never in the repository.
+- `scripts/check_directory_edition.py` has a new `flagged-text` rule that keeps this text out. `revise-prompt` and `validation-args` now have hash-pinned overrides in `editions/directory/`, which change only how the skills are invoked.
+- The full plugin's skills, renderer and report format are unchanged, and saved reports render as before. Upgrading needs no action. The directory edition's known issue (#91) is still open.
+
 ## 0.9.1 — 2026-11-19
 
 - Validation's review loop should converge sooner; no live run has confirmed it yet. The first step 6 round, the first post-answer round and the step 8 final reviews read the whole documents. Each later round reviews only a saved diff of the changes since the last round (`round-<n>.diff`), with the full documents for context, and a review of a final-review fix reviews only its `fix-<n>.diff`.
