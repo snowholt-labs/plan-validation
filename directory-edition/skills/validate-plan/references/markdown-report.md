@@ -8,10 +8,10 @@ with the Summary's design descriptions, open decisions, watch list and defaulted
 
 ## Files
 
-Use a new, private local run directory under
-`~/.local/share/plan-validation/<repo-name>/<UTC-timestamp>-<topic>/`.
-`<repo-name>` is the folder name of the repository's main worktree: the first
-`worktree` entry of `git worktree list --porcelain`. A linked worktree or a
+Use a new, private local run directory in the user's home folder, never in the repository:
+`.local/share/plan-validation/<repo-name>/<UTC-timestamp>-<topic>/` under that home folder.
+`<repo-name>` is the folder name of the repository's main worktree, which
+Git lists first among the repository's worktrees. A linked worktree or a
 `.worktrees/…` checkout therefore uses the same folder as the main checkout.
 Do not put the only copy in `/tmp`, a session scratchpad, personal memory or a
 throwaway worktree. Do not commit it to the project.
@@ -33,7 +33,8 @@ file happens to exist later. After validation, save:
 
 ## Hashes
 
-Compute document hashes with `shasum -a 256` or `sha256sum`, whichever is present.
+Compute SHA-256 document hashes with a hashing tool that is already on the machine,
+and copy its output; never write a hash from memory or estimate one.
 Record the full hex digest: 64 lowercase hexadecimal characters, never a shortened one.
 
 ## Report layout
