@@ -296,7 +296,7 @@ class CheckEditionTest(unittest.TestCase):
             "CLAUDE.md", "AGENTS.md", "SessionStart", "--allowedTools", "Codex",
             "NPM", "Curl", "git clone", "cargo install", "apt-get", "docker run", "python3 -c", "claude -p",
             "claude  plugin", "claude\nplugin", "git\nclone", "python3\n-c", "www.example.invalid", "HTTPS://example.invalid",
-            "~/notes", "/tmp", "/tmp/run", "C:\\", "C:/work", "d:/work", ".local/share",
+            "~/notes", "/tmp", "/tmp/run", "/var/tmp", "C:\\", "C:/work", "d:/work", ".local/share",
         )
         for term in terms:
             with self.subTest(term=term):

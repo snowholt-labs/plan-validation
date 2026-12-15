@@ -302,6 +302,8 @@ approvals, Git state or the report itself.
     no re-run.
 15. When Handoff status is `historical`, section 8, `handoff.txt` and the phase file of each
     phase with its own prompt start with the historical warning lines (Handoff files above).
+    In a saved report, a warning whose first line has a dash in place of the colon after
+    `HISTORICAL PROMPT` counts as those lines: keep it as it is and do not add a second one.
 16. The Task inventory is nonempty and lists each task ID once.
 17. `Review status` is exactly `complete` or `incomplete`, and `Handoff status` is exactly
     `current` or `historical`. The Run record has a `Provenance:` line naming the run

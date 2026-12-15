@@ -89,7 +89,7 @@ FLAGGED_TEXT = re.compile(
     r"|\$[A-Za-z_{(][\w-]*|&(?:#\w+|[A-Za-z]\w*);"
     r"|\.mcp\.json|\bsettings(?:\.local)?\.json|(?<!\w)\.env\b|\b(?:CLAUDE|AGENTS)\.md\b"
     r"|\b(?:SessionStart|PreToolUse|PostToolUse|UserPromptSubmit)\b|--(?:dis)?allowed-?tools\b"
-    r"|~/|(?<![\w.-])/tmp\b|\b[A-Z]:[\\/]|\.local/",
+    r"|~/|(?<![\w.-])(?:/var)?/tmp\b|\b[A-Z]:[\\/]|\.local/",
     re.IGNORECASE,
 )
 # The directory's check reads the README for install steps; skill text only says not to install.
