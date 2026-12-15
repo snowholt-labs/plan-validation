@@ -1,4 +1,7 @@
 {
+  "skills/revise-prompt/SKILL.md": {
+    "source_sha256": "71c818451b8bd376c1e09a94212834f07cff310c893173378ca1f7b2fc1e99d9"
+  },
   "skills/validate-plan/SKILL.md": {
     "source_sha256": "c045bcd5ce705e46f05c551089ed8d018fe86367dd02cc6707e1a3e0d0080b94"
   },
@@ -20,5 +23,8 @@
   },
   "skills/validate-plan/references/validation-reviews.md": {
     "source_sha256": "ffbb127479b0a1ffc1fea4856f1118fb92f84c77886fa2112e9dd738f92853ca"
+  },
+  "skills/validation-args/SKILL.md": {
+    "source_sha256": "abf2ea5d79c7524192b436de572f5e18eb048e5daea5a93077c870b679e556af"
   }
 }

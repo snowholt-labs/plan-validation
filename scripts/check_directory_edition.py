@@ -16,6 +16,11 @@ the directory edition design (Constraints):
 - manifest-fields, frontmatter-fields, unread-config, codex-metadata: "only
   manifest and frontmatter fields that Claude Code reads".
 
+- flagged-text: the second refusal's word check ("Commands in the plugin's
+  text"), for text the edition does not need. The directory's own check
+  matches more than this rule does: the Git and review commands that
+  validate-plan needs still match it and are explained in an appeal.
+
 Repository additions, not in the refusal text:
 
 - path-characters: path segments use only letters, digits, `.`, `_` and `-`.
@@ -74,6 +79,17 @@ DROPPED_FIELD = re.compile(
     r"|phase_handoffs|title_accent|published_at|html_sha256|rerun\.txt|kind: (new|saved)|--open|user_config"
     r"|artifact\.json|publish_artifact|handoff_held|--context\b|--report\b|--output\b"
 )
+FLAGGED_TEXT = re.compile(
+    r"\b(?:npm|npx|pnpm|yarn|bunx?|pip3?|pipx|uvx?|brew|curl|wget|sudo|shasum|sha256sum)\b"
+    r"|\bclaude (?:plugin|mcp)\b|\$[A-Za-z_{(][\w-]*|&(?:#\w+|[A-Za-z]\w*);"
+    r"|\.mcp\.json|\bsettings(?:\.local)?\.json|(?<!\w)\.env\b|\b(?:CLAUDE|AGENTS)\.md\b"
+    r"|\b(?:SessionStart|PreToolUse|PostToolUse|UserPromptSubmit)\b|--(?:dis)?allowed-?[Tt]ools\b"
+)
+# The directory's check reads the README for install steps; skill text only says not to install.
+README_INSTALL = re.compile(r"\binstall\w*", re.IGNORECASE)
+# Once the plugin is live, a web address in skill text can stop an update. Codex instructions
+# do not apply to this edition; the README may still say that Codex is not supported.
+SKILL_TEXT = re.compile(r"https?://[^\s)>`]+|\b[Cc]odex\b")
 FRONTMATTER_LINE = re.compile(r"([A-Za-z0-9_-]+):(?:\s(.*))?")
 
 
@@ -214,6 +230,15 @@ def check_file(root: Path, path: Path, errors: list):
         check_manifest(text, errors, rel)
     if len(parts) == 3 and parts[0] == "skills" and name == "SKILL.md":
         check_skill(parts, text, errors, rel)
+    if name != "LICENSE":
+        patterns = [FLAGGED_TEXT]
+        if rel == "README.md":
+            patterns.append(README_INSTALL)
+        if parts[0] == "skills":
+            patterns.append(SKILL_TEXT)
+        flagged = sorted({m.group(0) for pattern in patterns for m in pattern.finditer(text)})
+        if flagged:
+            errors.append(f"flagged-text: {rel}: names {', '.join(flagged)}")
     found = [term for term in DROPPED_REFERENCES if term in text]
     if found:
         errors.append(f"dropped-reference: {rel}: names {', '.join(found)}")

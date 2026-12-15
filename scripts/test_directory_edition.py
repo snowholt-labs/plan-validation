@@ -289,6 +289,41 @@ class CheckEditionTest(unittest.TestCase):
                 write(self.root / "skills/validate-plan/SKILL.md", SKILL + f"\nUse `{term}`.\n")
                 self.assert_one("dropped-field", "skills/validate-plan/SKILL.md")
 
+    def test_flagged_text(self):
+        terms = (
+            "npm", "pip3 install", "curl", "sha256sum", "shasum", "claude plugin install", "$validate-plan",
+            "$TOKEN", "${name}", "$(date)", "&#39;", "&amp;", ".mcp.json", "settings.json", ".env",
+            "CLAUDE.md", "AGENTS.md", "SessionStart", "--allowedTools", "Codex",
+        )
+        for term in terms:
+            with self.subTest(term=term):
+                write(self.root / "skills/validate-plan/SKILL.md", SKILL + f"\nUse {term} here.\n")
+                self.assert_one("flagged-text", "skills/validate-plan/SKILL.md")
+
+    def test_flagged_text_covers_readme_and_manifest(self):
+        write(self.root / "README.md", "# Edition\n\n```bash\nclaude plugin install example\n```\n")
+        self.assert_one("flagged-text", "README.md")
+        write(self.root / "README.md", "# Edition\n")
+        write(self.root / ".claude-plugin/plugin.json", json.dumps({**MANIFEST, "keywords": ["npm"]}))
+        self.assert_one("flagged-text", ".claude-plugin/plugin.json")
+
+    def test_flagged_text_install_step_only_in_readme(self):
+        write(self.root / "README.md", "# Edition\n\nInstall it first.\n")
+        self.assert_one("flagged-text", "README.md")
+        write(self.root / "README.md", "# Edition\n")
+        write(self.root / "skills/validate-plan/SKILL.md", SKILL + "\nDo not install dependencies.\n")
+        self.assertEqual(check_edition(self.root), [])
+
+    def test_flagged_text_web_address_under_skills(self):
+        write(self.root / "skills/validate-plan/SKILL.md", SKILL + "\nSee https://example.invalid/guide.\n")
+        self.assert_one("flagged-text", "skills/validate-plan/SKILL.md")
+
+    def test_flagged_text_allows_needed_text(self):
+        write(self.root / "README.md", "# Edition\n\nNot for Codex. See https://example.invalid/repo.\n")
+        needed = "Run `git status --porcelain` and `/code-review high --max-findings all`; costs $5, tokens & time."
+        write(self.root / "skills/validate-plan/SKILL.md", SKILL + f"\n{needed}\n")
+        self.assertEqual(check_edition(self.root), [])
+
     def test_symlink(self):
         os.symlink("README.md", self.root / "link.md")
         self.assert_one("symlink", "link.md")

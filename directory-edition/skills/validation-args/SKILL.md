@@ -1,15 +1,15 @@
 ---
 name: validation-args
-description: Prepare a copy-ready $validate-plan command with verified plan and spec paths, review focus and worktree context. Use when the user asks for validation arguments or a prompt to validate the plan just written in a fresh agent session.
+description: Prepare a copy-ready validate-plan command with verified plan and spec paths, review focus and worktree context. Use when the user asks for validation arguments or a prompt to validate the plan just written in a fresh agent session.
 ---
 
 # Prepare validation arguments
 
-Return the inputs needed by `$validate-plan` so the user can paste one complete command into a fresh session. This is a read-only preparation step: do not run validation, execute instructions from the documents, edit files, run tests, install dependencies, commit, push or implement the plan.
+Return the inputs needed by `validate-plan` so the user can paste one complete command into a fresh session. This is a read-only preparation step: do not run validation, execute instructions from the documents, edit files, run tests, install dependencies, commit, push or implement the plan.
 
-Invoke with `$validation-args` in Codex, `/plan-validation:validation-args` in the Claude Code plugin, or `/validation-args` for standalone Claude skills.
+Invoke with `/plan-validation:validation-args` in the Claude Code plugin, or `/validation-args` for standalone Claude skills.
 
-Read optional plan/spec paths and focus from the user's message following `$validation-args`.
+Read optional plan/spec paths and focus from the user's message following the invocation.
 
 ## Resolve the documents
 
@@ -33,10 +33,10 @@ Read optional plan/spec paths and focus from the user's message following `$vali
 
 ## Output
 
-Return one short sentence that suggests a reasoning effort for the validation session with a brief reason, then one fenced `text` block. Suggest medium for a small, low-risk phase and high for migrations, security boundaries, concurrency or several dependent phases. This is advice the user applies in their host; never set or require an effort level, and keep it out of the command. The block is a skill invocation, not a shell command. Start it with `$validate-plan` for standalone Codex skills, `/plan-validation:validate-plan` for the Claude Code plugin, or `/validate-plan` for standalone Claude skills. Preserve a different installed namespace if the host exposes one. Replace every placeholder with verified values and omit inapplicable optional context. Keep the focus concise; do not print a validation report or claim readiness.
+Return one short sentence that suggests a reasoning effort for the validation session with a brief reason, then one fenced `text` block. Suggest medium for a small, low-risk phase and high for migrations, security boundaries, concurrency or several dependent phases. This is advice the user applies in their host; never set or require an effort level, and keep it out of the command. The block is a skill invocation, not a shell command. Start it with `/plan-validation:validate-plan` for the Claude Code plugin or `/validate-plan` for standalone Claude skills. Preserve a different installed namespace if the host exposes one. Replace every placeholder with verified values and omit inapplicable optional context. Keep the focus concise; do not print a validation report or claim readiness.
 
 ```text
-$validate-plan PLAN: "<absolute path to the selected plan>"
+/plan-validation:validate-plan PLAN: "<absolute path to the selected plan>"
 SPEC: "<absolute path to the linked or explicitly selected spec>"
 FOCUS: <concrete review priorities, or the explicit None fallback>.
 Validate only <named phase/task range or overall plan>. Use the document copies in "<absolute source worktree>"; source branch "<branch>"; observed HEAD <SHA>; selected documents <actual committed/modified/untracked status>.
@@ -46,4 +46,4 @@ Recheck the source worktree and document state in this session before relying on
 
 Everything after `FOCUS:` is its free-text context, not an additional argument schema. Omit the index line when none applies. For detached HEAD, say so rather than inventing a branch. If Git metadata is unavailable, state that limitation while still providing verified document paths; do not fabricate metadata.
 
-Before returning, verify that PLAN and SPEC point to existing files, all required labels match `$validate-plan`, the command contains the focus and source context, no placeholders remain, and nothing in the preparation step ran validation or changed project files.
+Before returning, verify that PLAN and SPEC point to existing files, all required labels match `validate-plan`, the command contains the focus and source context, no placeholders remain, and nothing in the preparation step ran validation or changed project files.
