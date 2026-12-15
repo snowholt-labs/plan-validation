@@ -8,13 +8,14 @@ with the Summary's design descriptions, open decisions, watch list and defaulted
 
 ## Files
 
-Use a new, private local run directory in the user's home folder, never in the repository:
-`.local/share/plan-validation/<repo-name>/<UTC-timestamp>-<topic>/` under that home folder.
-`<repo-name>` is the folder name of the repository's main worktree, which
-Git lists first among the repository's worktrees. A linked worktree or a
-`.worktrees/…` checkout therefore uses the same folder as the main checkout.
-Do not put the only copy in `/tmp`, a session scratchpad, personal memory or a
-throwaway worktree. Do not commit it to the project.
+Use a new, private local run directory in the user's home folder, never in the repository.
+In the home folder's hidden `.local` folder, open the `share` folder, then use
+`plan-validation/<repo-name>/<UTC-timestamp>-<topic>/` inside it, creating any folder that
+is missing. `<repo-name>` is the folder name of the repository's main worktree, which
+Git lists first among the repository's worktrees. A linked worktree, even one inside the
+repository, therefore uses the same folder as the main checkout. Do not put the only copy
+in the system's temporary folder, a session scratchpad, personal memory or a throwaway
+worktree. Do not commit it to the project.
 
 During baseline collection, copy the untouched documents to `original-plan.md` and
 `original-spec.md` in this directory, and record their hashes (below). Record baseline
@@ -141,11 +142,11 @@ launch prompt references `report.md`, so the next agent can recover this record.
 
 Never delete a handoff file: a delete can wait on a permission prompt and stall the run.
 Before writing any handoff file, overwrite `handoff.txt` and every earlier
-`handoff-phase-*.txt` in the run directory with exactly these two lines, so an earlier
-prompt never survives a changed verdict or a failed write:
+phase handoff file (`handoff-phase-<id>.txt`) in the run directory with exactly these two
+lines, so an earlier prompt never survives a changed verdict or a failed write:
 
 ```text
-SUPERSEDED PROMPT — DO NOT EXECUTE.
+SUPERSEDED PROMPT: DO NOT EXECUTE.
 See section 8 of report.md and its Handoff status for any prompt to use.
 ```
 
@@ -164,7 +165,7 @@ and one blank line, and section 8 of `report.md` starts with the same two lines,
 and one blank line, above every prompt:
 
 ```text
-HISTORICAL PROMPT — DO NOT EXECUTE.
+HISTORICAL PROMPT: DO NOT EXECUTE.
 Document identity, Git state or approvals changed or could not be checked. Reconcile the change before building, or validate the changed scope again.
 ```
 
@@ -276,9 +277,10 @@ approvals, Git state or the report itself.
     item 13 applies, exactly one fenced prompt. Each is nonempty and has at most 80
     whitespace-separated words, counting a backtick-quoted span as one word only when it is the recorded PLAN
     or SPEC path or this run's `report.md` quoted exactly, or an absolute path with no
-    spaces that starts with `~/`, a drive (`C:\` or `C:/`) or `/`, where a `/` path needs
-    a first segment without a colon and, without a file extension, a second segment (so
-    `/feature-dev:implement` and `/implement/` count as text). No prompt has an unclosed
+    spaces that starts with a tilde and a slash (the home folder), with a Windows drive (a
+    letter, a colon, then a slash or a backslash) or with a slash, where a path that starts
+    with a slash needs a first segment without a colon and, without a file extension, a
+    second segment (so `/feature-dev:implement` and `/implement/` count as text). No prompt has an unclosed
     inner fence. Each phase prompt (not item 13's single prompt) says
     `Stop at the end of Phase <id>`, not negated, and
     every `Stop at the end of Phase` sentence in it names that prompt's own phase and none

@@ -296,6 +296,7 @@ class CheckEditionTest(unittest.TestCase):
             "CLAUDE.md", "AGENTS.md", "SessionStart", "--allowedTools", "Codex",
             "NPM", "Curl", "git clone", "cargo install", "apt-get", "docker run", "python3 -c", "claude -p",
             "claude  plugin", "claude\nplugin", "git\nclone", "python3\n-c", "www.example.invalid", "HTTPS://example.invalid",
+            "~/notes", "/tmp", "/tmp/run", "C:\\", "C:/work", "d:/work", ".local/share",
         )
         for term in terms:
             with self.subTest(term=term):
@@ -328,7 +329,10 @@ class CheckEditionTest(unittest.TestCase):
 
     def test_flagged_text_allows_needed_text(self):
         write(self.root / "README.md", "# Edition\n\nNot for Codex. See https://example.invalid/repo.\n")
-        needed = "Run `git status --porcelain` and `/code-review high --max-findings all`; costs $5, tokens & time."
+        needed = (
+            "Run `git status --porcelain` and `/code-review high --max-findings all`; costs $5, tokens & time. "
+            "Use `.worktrees/plan-dryrun-<topic>`, `revised-*.md`, `/feature-dev:implement`, docs/tmp and ~5 items."
+        )
         write(self.root / "skills/validate-plan/SKILL.md", SKILL + f"\n{needed}\n")
         self.assertEqual(check_edition(self.root), [])
 
