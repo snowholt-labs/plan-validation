@@ -313,7 +313,8 @@ approvals, Git state or the report itself.
     after the two historical warning lines and one blank line when Handoff status is
     `historical` (item 15),
     and a phase file for a phase without its own prompt in section 8 holds exactly the two
-    superseded lines (Handoff files above).
+    superseded lines (Handoff files above). In a saved report, a dash in place of the colon
+    after `SUPERSEDED PROMPT` also counts.
 19. In a saved report whose Handoff status is `historical`, the Summary holds exactly one
     fenced prompt under `### Current remediation prompt`, the Summary's last heading, that
     meets item 12's word count and item 13's rules (`Do not start dependent
