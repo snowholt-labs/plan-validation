@@ -16,12 +16,14 @@ the directory edition design (Constraints):
 - manifest-fields, frontmatter-fields, unread-config, codex-metadata: "only
   manifest and frontmatter fields that Claude Code reads".
 
-From the directory's later refusal of version 0.9.1, not in the design:
+From the directory's later refusals of versions 0.9.1 and 0.9.2, not in the design:
 
 - flagged-text: its word check ("Commands in the plugin's
   text"), for text the edition does not need. The directory's own check
   matches more than this rule does: the Git and review commands that
-  validate-plan needs still match it and are explained in an appeal.
+  validate-plan needs still match it and are explained in an appeal. Home,
+  temporary and drive paths are here because only the one file that the 0.9.2
+  refusal names had them; the directory does not say which text it matched.
 
 Repository additions, not in the refusal text:
 
@@ -86,7 +88,8 @@ FLAGGED_TEXT = re.compile(
     r"|\bgit\s+clone\b|\bpython3?\s+-c\b|\bclaude\s+(?:plugin\b|mcp\b|-p\b|--print\b)"
     r"|\$[A-Za-z_{(][\w-]*|&(?:#\w+|[A-Za-z]\w*);"
     r"|\.mcp\.json|\bsettings(?:\.local)?\.json|(?<!\w)\.env\b|\b(?:CLAUDE|AGENTS)\.md\b"
-    r"|\b(?:SessionStart|PreToolUse|PostToolUse|UserPromptSubmit)\b|--(?:dis)?allowed-?tools\b",
+    r"|\b(?:SessionStart|PreToolUse|PostToolUse|UserPromptSubmit)\b|--(?:dis)?allowed-?tools\b"
+    r"|~/|(?<![\w.-])(?:/var)?/tmp\b|\b[A-Z]:[\\/]|\.local/",
     re.IGNORECASE,
 )
 # The directory's check reads the README for install steps; skill text only says not to install.
