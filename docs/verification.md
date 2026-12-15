@@ -1,5 +1,26 @@
 # Release verification
 
+## 0.9.3 release checks
+
+Checked on 15 December 2026 on Linux, using Python 3.14.4 and Claude Code 2.1.345. These are package checks on the release branch; they are not publication or live-plugin acceptance results.
+
+| Check | Observed result | Evidence and limit |
+| --- | --- | --- |
+| Renderer regression suite | 169 tests passed | The full plugin's skills, the renderer, `diagrams.py` and the report scripts are unchanged since 0.9.2; rendering tests do not establish model behavior |
+| Edition tooling suite | 92 tests passed | Tests for `build_directory_edition.py`, `check_directory_edition.py`, including the path terms added to its `flagged-text` rule (#98), and `check_package.py` |
+| Package and local documentation links | Passed | Three skills, 5 SVG icons, 78 Markdown files and 17 directory edition files checked in a clean checkout (`git archive` export); plugin, marketplace, Codex and directory edition manifests agree at 0.9.3 |
+| Directory edition sync and policy | Passed | `build_directory_edition.py --check` reports the committed edition up to date; `check_directory_edition.py` checked 17 files |
+| Claude plugin validation | Passed; the root has one warning | Both root `claude plugin validate` commands pass without `--strict`, with the expected warning that the root `CLAUDE.md` is not loaded as plugin context. Both directory edition commands (`--profile directory --strict` and the manifest) pass; they suggest an install line in the edition's README, which is left out because the directory refused 0.9.1 for install text |
+| Retry demonstration | Three tests with one expected failure; corrected control has three passing tests | Existing authored fixture and renderer executed; not an effectiveness benchmark |
+| Documentation site | 47 tests passed; 14 pages built | The built changelog page shows the 0.9.3 entry |
+| Directory word check on 0.9.3 | Unknown | The directory refused 0.9.2 (`bc6f844`) and named only `markdown-report.md`, without saying which text matched; its security scan had passed. The reworded text was chosen by comparing that file with the files the refusal did not name. The directory's own check cannot be run locally |
+| Validation run under the 0.9.1 review rules | Unknown | No live validation run of these rules is recorded |
+| Manual run of the directory edition | Unknown | Not repeated for 0.9.3. The run directory, path rule and warning line wording has not been exercised by a manual run |
+
+Known issue: an approval recorded in a later session gets conflicting instructions in the directory edition (#91).
+
+GitHub release publication, a directory submission, a directory security scan, reviewer approval and a live listing remain distinct states. None of them is recorded here for 0.9.3.
+
 ## 0.9.2 release checks
 
 Checked on 15 December 2026 on Linux, using Python 3.14.4 and Claude Code 2.1.345. These are package checks on the release branch; they are not publication or live-plugin acceptance results.
