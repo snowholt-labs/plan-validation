@@ -8,8 +8,8 @@ with the Summary's design descriptions, open decisions, watch list and defaulted
 
 ## Files
 
-Use a new, private local run directory under
-`.local/share/plan-validation/<repo-name>/<UTC-timestamp>-<topic>/` in the user's home folder.
+Use a new, private local run directory in the user's home folder, never in the repository:
+`.local/share/plan-validation/<repo-name>/<UTC-timestamp>-<topic>/` under that home folder.
 `<repo-name>` is the folder name of the repository's main worktree, which
 Git lists first among the repository's worktrees. A linked worktree or a
 `.worktrees/…` checkout therefore uses the same folder as the main checkout.

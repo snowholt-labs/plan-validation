@@ -15,7 +15,7 @@ Report checks in this edition are done by the agent, not by code. Before it repl
 
 ## Use one edition only
 
-Use one edition only: both are named `plan-validation`, so having both makes their commands clash. To switch to the full plugin, remove this edition first, then follow the setup guide in its repository.
+Use one edition only: both are named `plan-validation`, so having both makes their commands clash. To switch to the full plugin, first remove this edition in Claude Code's plugin manager, then follow the setup guide in its repository.
 
 The full plugin, its documentation and its source are at https://github.com/snowholt-labs/plan-validation.
 

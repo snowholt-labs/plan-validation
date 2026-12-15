@@ -294,6 +294,8 @@ class CheckEditionTest(unittest.TestCase):
             "npm", "pip3 install", "curl", "sha256sum", "shasum", "claude plugin install", "$validate-plan",
             "$TOKEN", "${name}", "$(date)", "&#39;", "&amp;", ".mcp.json", "settings.json", ".env",
             "CLAUDE.md", "AGENTS.md", "SessionStart", "--allowedTools", "Codex",
+            "NPM", "Curl", "git clone", "cargo install", "apt-get", "docker run", "python3 -c", "claude -p",
+            "claude  plugin", "claude\nplugin", "www.example.invalid", "HTTPS://example.invalid",
         )
         for term in terms:
             with self.subTest(term=term):
@@ -317,6 +319,12 @@ class CheckEditionTest(unittest.TestCase):
     def test_flagged_text_web_address_under_skills(self):
         write(self.root / "skills/validate-plan/SKILL.md", SKILL + "\nSee https://example.invalid/guide.\n")
         self.assert_one("flagged-text", "skills/validate-plan/SKILL.md")
+
+    def test_flagged_text_exempts_only_the_root_license(self):
+        write(self.root / "LICENSE", "Run npm.\n")
+        self.assertEqual(check_edition(self.root), [])
+        write(self.root / "skills/validate-plan/LICENSE", "Run npm.\n")
+        self.assert_one("flagged-text", "skills/validate-plan/LICENSE")
 
     def test_flagged_text_allows_needed_text(self):
         write(self.root / "README.md", "# Edition\n\nNot for Codex. See https://example.invalid/repo.\n")

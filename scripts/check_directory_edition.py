@@ -16,7 +16,9 @@ the directory edition design (Constraints):
 - manifest-fields, frontmatter-fields, unread-config, codex-metadata: "only
   manifest and frontmatter fields that Claude Code reads".
 
-- flagged-text: the second refusal's word check ("Commands in the plugin's
+From the directory's later refusal of version 0.9.1, not in the design:
+
+- flagged-text: its word check ("Commands in the plugin's
   text"), for text the edition does not need. The directory's own check
   matches more than this rule does: the Git and review commands that
   validate-plan needs still match it and are explained in an appeal.
@@ -80,16 +82,18 @@ DROPPED_FIELD = re.compile(
     r"|artifact\.json|publish_artifact|handoff_held|--context\b|--report\b|--output\b"
 )
 FLAGGED_TEXT = re.compile(
-    r"\b(?:npm|npx|pnpm|yarn|bunx?|pip3?|pipx|uvx?|brew|curl|wget|sudo|shasum|sha256sum)\b"
-    r"|\bclaude (?:plugin|mcp)\b|\$[A-Za-z_{(][\w-]*|&(?:#\w+|[A-Za-z]\w*);"
+    r"\b(?:npm|npx|pnpm|yarn|bunx?|pip3?|pipx|uvx?|brew|cargo|apt-get|docker|curl|wget|sudo|shasum|sha256sum)\b"
+    r"|\bgit clone\b|\bpython3? -c\b|\bclaude\s+(?:plugin\b|mcp\b|-p\b|--print\b)"
+    r"|\$[A-Za-z_{(][\w-]*|&(?:#\w+|[A-Za-z]\w*);"
     r"|\.mcp\.json|\bsettings(?:\.local)?\.json|(?<!\w)\.env\b|\b(?:CLAUDE|AGENTS)\.md\b"
-    r"|\b(?:SessionStart|PreToolUse|PostToolUse|UserPromptSubmit)\b|--(?:dis)?allowed-?[Tt]ools\b"
+    r"|\b(?:SessionStart|PreToolUse|PostToolUse|UserPromptSubmit)\b|--(?:dis)?allowed-?tools\b",
+    re.IGNORECASE,
 )
 # The directory's check reads the README for install steps; skill text only says not to install.
 README_INSTALL = re.compile(r"\binstall\w*", re.IGNORECASE)
 # Once the plugin is live, a web address in skill text can stop an update. Codex instructions
 # do not apply to this edition; the README may still say that Codex is not supported.
-SKILL_TEXT = re.compile(r"https?://[^\s)>`]+|\b[Cc]odex\b")
+SKILL_TEXT = re.compile(r"(?:https?://|\bwww\.)[^\s)>`]+|\bcodex\b", re.IGNORECASE)
 FRONTMATTER_LINE = re.compile(r"([A-Za-z0-9_-]+):(?:\s(.*))?")
 
 
@@ -230,7 +234,7 @@ def check_file(root: Path, path: Path, errors: list):
         check_manifest(text, errors, rel)
     if len(parts) == 3 and parts[0] == "skills" and name == "SKILL.md":
         check_skill(parts, text, errors, rel)
-    if name != "LICENSE":
+    if rel != "LICENSE":
         patterns = [FLAGGED_TEXT]
         if rel == "README.md":
             patterns.append(README_INSTALL)
