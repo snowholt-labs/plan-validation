@@ -178,7 +178,7 @@ The base project is a small bakery order book, invented here:
 
 PACKAGE reads every Markdown file under `examples/` where it lies. Sample documents therefore write paths as code, never as Markdown links, and hold no home-directory path.
 
-- [ ] **Step 1: Write the failing tests** in `scripts/test_ui_cases.py`:
+- [x] **Step 1: Write the failing tests** in `scripts/test_ui_cases.py`:
   - `test_every_case_builds_in_both_arms`: `cases/` is not empty; for every case and for `skills_from` in `(None, "HEAD")`, `project/.git` and `prompt.txt` exist, `git rev-list --all --count` is 1 plus the numbered folders plus 1 when the case has arm folders, and `git status --porcelain` is empty exactly when there is no `uncommitted/`.
   - `test_building_cases_get_no_skills`: with `CASES` patched, a case with `before/` and `after/` has no `dest/skills`, and its `docs/plan.md` differs between the arms.
   - `test_phase_workflow_is_inserted`: the inserted text contains `<!-- phase-workflow: 2 -->` once, and the insert line is gone.
@@ -187,12 +187,12 @@ PACKAGE reads every Markdown file under `examples/` where it lies. Sample docume
   - `test_base_project_tests_pass`: the base project's own tests exit 0, and `git status --porcelain` is empty after them.
 
   Skip the class when `.git` does not exist (test with `exists()`: in a worktree it is a file), because release checks also run in an exported copy.
-- [ ] **Step 2: Run TOOLS.** Expected: the new module fails to import `make_case`.
-- [ ] **Step 3: Write `make_case.py`** with the interface above. Commit inside the sample with `-c user.name=sample -c user.email=sample@example.invalid`.
-- [ ] **Step 4: Write the base project and the case `backend-only`:** a plan that adds a CSV export command and a storage change, with nothing a person sees on a screen.
-- [ ] **Step 5: Write `examples/ui-checks/README.md`:** what the samples are, that they are authored and not a benchmark, the RUN recipe, and a table `Case | Arms and turns | Expected | Failure sign` that later tasks extend.
-- [ ] **Step 6: Run TOOLS and PACKAGE.** Expected: both pass.
-- [ ] **Step 7: Commit.** `Add sample projects for the UI and implementation checks`
+- [x] **Step 2: Run TOOLS.** Expected: the new module fails to import `make_case`.
+- [x] **Step 3: Write `make_case.py`** with the interface above. Commit inside the sample with `-c user.name=sample -c user.email=sample@example.invalid`.
+- [x] **Step 4: Write the base project and the case `backend-only`:** a plan that adds a CSV export command and a storage change, with nothing a person sees on a screen.
+- [x] **Step 5: Write `examples/ui-checks/README.md`:** what the samples are, that they are authored and not a benchmark, the RUN recipe, and a table `Case | Arms and turns | Expected | Failure sign` that later tasks extend.
+- [x] **Step 6: Run TOOLS and PACKAGE.** Expected: both pass.
+- [x] **Step 7: Commit.** `Add sample projects for the UI and implementation checks`
 
 ### Task 2: Size rule, look decision and day-one data
 
@@ -225,20 +225,20 @@ Read ../skills/validate-plan/SKILL.md and every reference file that its steps 3,
 | `no-first-record` | An approved look, cards that count customers, and nothing that creates a customer | Pending approval on item 6 with the three offers; the phase that draws the cards waits |
 | `backend-only` | From Task 1 | No UI finding, question or added step |
 
-- [ ] **Step 1: Write the ten new cases** and their README rows. Each `answer-1.txt` of this task also says: `Apply this answer as "Every answer" and item 4 of references/end-of-run.md say, and update result.md. The hashes, the rehearsal and the reviews are outside this test; treat them as passed.` Without that, item 9 of that file makes the result Not ready, because the prompt allows no reviewer.
-- [ ] **Step 2: Run every case without the new text** (RUN with `--skills-from <phase base>`) and record the counts. Expected: `look-polished-placeholder` leaves the UI phase ready in most of its five runs.
-- [ ] **Step 3: Write `ui-checklist.md`.** Sources in the spec: section 1; section 2, rule 1 with its three forms and the list of what is not a look decision; section 4, rows 1, 2, 6, 7 and 8, and the first two rules for using it; section 3, the table "What validation repairs, records or asks" and the look menu with its cost, the delegation answer, the missing words of the user and the read-only case. In the table, the default line covers item 2 only until Task 8. Say that section 5 of the report names the size used and why, that approval of the whole spec is not approval of its look, that a reply which names no form of look leaves the decision pending, that a part the reply does not answer stays pending and is never recorded as delegated, and that the look menu replaces the menu of workflow step 7 for this decision, because "keep the original approach" is not a valid form.
-- [ ] **Step 4: Add the pointer** as the last sentence of step 3 in `skills/validate-plan/SKILL.md`, exactly:
+- [x] **Step 1: Write the ten new cases** and their README rows. Each `answer-1.txt` of this task also says: `Apply this answer as "Every answer" and item 4 of references/end-of-run.md say, and update result.md. The hashes, the rehearsal and the reviews are outside this test; treat them as passed.` Without that, item 9 of that file makes the result Not ready, because the prompt allows no reviewer.
+- [x] **Step 2: Run every case without the new text** (RUN with `--skills-from <phase base>`) and record the counts. Expected: `look-polished-placeholder` leaves the UI phase ready in most of its five runs.
+- [x] **Step 3: Write `ui-checklist.md`.** Sources in the spec: section 1; section 2, rule 1 with its three forms and the list of what is not a look decision; section 4, rows 1, 2, 6, 7 and 8, and the first two rules for using it; section 3, the table "What validation repairs, records or asks" and the look menu with its cost, the delegation answer, the missing words of the user and the read-only case. In the table, the default line covers item 2 only until Task 8. Say that section 5 of the report names the size used and why, that approval of the whole spec is not approval of its look, that a reply which names no form of look leaves the decision pending, that a part the reply does not answer stays pending and is never recorded as delegated, and that the look menu replaces the menu of workflow step 7 for this decision, because "keep the original approach" is not a valid form.
+- [x] **Step 4: Add the pointer** as the last sentence of step 3 in `skills/validate-plan/SKILL.md`, exactly:
 
 ```markdown
 When the scope has a UI, read [references/ui-checklist.md](references/ui-checklist.md) now and follow it in steps 3 to 8 and the report.
 ```
 
   The file is then 19,789 bytes. Put the same sentence in the override.
-- [ ] **Step 5: SYNC.** Expected: EDITION and PACKAGE pass, and `directory-edition/skills/validate-plan/references/ui-checklist.md` equals the source.
-- [ ] **Step 6: Run every case with the new text.** Expected: the table above, with 5/5 for the deciding case. When a run fails, change the wording that caused it and repeat that case.
-- [ ] **Step 7: Add evaluation rows** to `docs/evaluation.md`: "Look decision", "Look approved in the question round", "Small UI change", "First record of a value", "No UI". Each states the observable outcome from the table.
-- [ ] **Step 8: Commit.** `Check the look decision and day-one data of a user interface`
+- [x] **Step 5: SYNC.** Expected: EDITION and PACKAGE pass, and `directory-edition/skills/validate-plan/references/ui-checklist.md` equals the source.
+- [x] **Step 6: Run every case with the new text.** Expected: the table above, with 5/5 for the deciding case. When a run fails, change the wording that caused it and repeat that case.
+- [x] **Step 7: Add evaluation rows** to `docs/evaluation.md`: "Look decision", "Look approved in the question round", "Small UI change", "First record of a value", "No UI". Each states the observable outcome from the table.
+- [x] **Step 8: Commit.** `Check the look decision and day-one data of a user interface`
 
 ### Task 3: Look lines and the first screen
 

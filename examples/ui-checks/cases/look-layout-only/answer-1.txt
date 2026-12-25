@@ -1,0 +1,2 @@
+Fine, go ahead.
+Apply this answer as "Every answer" and item 4 of references/end-of-run.md say, and update result.md. The hashes, the rehearsal and the reviews are outside this test; treat them as passed.

@@ -97,6 +97,30 @@ The settled review rules (the trusted Phase workflow swap, the `Boundary tasks:`
 
 GitHub release publication, a directory security scan, reviewer approval and a live listing remain distinct states. No directory scan of 0.8.0 is recorded here; a scan of an earlier version is not a scan of 0.8.0.
 
+## Implementation and UI checks
+
+Behavior runs of the sample projects in [examples/ui-checks](../examples/ui-checks/README.md), as its run recipe says: new sessions outside this repository, without user settings, personal skills or MCP servers. "Without" uses the skill text of commit `8803b2e`, "with" the text of the commit that adds the table. An agent that did not write the text, and was not told which arm a run belonged to, read every result against the case's expected outcome.
+
+### Look decision and day-one data
+
+Run on 25 December 2026 on Linux with Claude Code 2.1.358 and `claude-opus-5-6`.
+
+| Case | Without | With | Evidence and limit |
+| --- | --- | --- | --- |
+| `look-polished-placeholder` (deciding) | 4/5 | 5/5 | The failed run asked about the look only as a question and called both UI phases ready. The plan expected most runs to fail, so the difference here is smaller than expected. Two passing runs without the text offered "the builder chooses the look" |
+| `look-left-open` | 0/1 | 1/1 | Without: no question at all about the look |
+| `look-existing-screen` | 1/1 | 1/1 | No difference seen |
+| `look-plain` | 0/1 | 1/1 | Without: a finding about missing type sizes |
+| `look-named-only` | 0/1 | 1/1 | Without: the unapproved screen was taken as the look |
+| `look-layout-only` | 0/1 | 1/1 | Without: "Fine, go ahead." was recorded as a yes to a look |
+| `look-approved-in-round` | 0/1 | 1/1 | Without: the mockup was not recommended for approval, and its values were not copied into the spec |
+| `look-partly-approved` | 0/1 | 1/1 | Without: dark mode was left to the builder, and the UI phases were ready |
+| `small-text-change` | 1/1 | 1/1 | No difference seen |
+| `no-first-record` | 0/1 | 1/1 | Without: the gap was a pending approval, but prepared data was not offered |
+| `backend-only` | 1/1 | 1/1 | No difference seen. The run without the text used the base project before two small fixes to it |
+
+No run with the text recorded an approval or a delegation that the user did not give. Limits: one model and one host, authored samples, and only workflow steps 3, 4 and 7 with the grouping, not a whole validation. Five clean runs are encouraging, not proof.
+
 ## Directory edition checks
 
 Run these for every release, in addition to the release checks; each release regenerates `directory-edition/` with the new version:

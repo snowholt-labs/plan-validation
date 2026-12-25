@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Fresh today and Bakes</title>
+<style>
+/* The sheet that holds the screens */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px; background: #ffffff; color: #333333; font: 16px/1.5 system-ui, sans-serif; }
+body > h1 { margin: 0 0 24px; font-size: 20px; }
+h2, h3, p, ul, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+figure { margin-bottom: 40px; }
+figcaption { margin-bottom: 8px; font-size: 14px; }
+.row { display: flex; flex-wrap: wrap; align-items: start; gap: 32px; }
+.screen { overflow: hidden; }
+.screen.wide { width: 1200px; }
+.screen.narrow { width: 370px; }
+.choice input { position: absolute; opacity: 0; }
+
+/* Layout of both screens */
+.fresh { padding: 32px 56px 24px; }
+.fresh.wide { height: 675px; }
+.fresh.narrow { padding: 24px 20px 32px; }
+.fresh header { margin-bottom: 24px; }
+.shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 24px; }
+.shelf + .shelf { margin-top: 24px; }
+.full .shelf + .shelf { margin-top: 14px; }
+.fresh.full { padding-top: 24px; }
+.narrow .shelf { grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.shelf.single { grid-template-columns: 1fr; justify-items: center; }
+.bakes { padding: 32px 56px 48px; }
+.bakes.narrow { padding: 24px 20px 32px; }
+.bakes header { margin-bottom: 28px; }
+nav { display: flex; gap: 20px; margin-top: 8px; }
+form { display: flex; flex-wrap: wrap; align-items: end; gap: 20px 24px; }
+form > .error { flex-basis: 100%; margin-top: 0; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { margin-bottom: 8px; padding: 0; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice span { display: block; padding: 10px 16px; }
+.when label { display: block; margin-bottom: 8px; }
+.when input { width: 7rem; }
+.part { margin: 36px 0 12px; }
+.list li { display: grid; grid-template-columns: 5rem 1fr auto; align-items: center; gap: 4px 16px; padding: 12px 16px; }
+.list li + li { margin-top: 8px; }
+.narrow .list li { grid-template-columns: 4rem 1fr; }
+.narrow .list button { grid-column: 2; justify-self: start; margin-top: 6px; }
+.done { margin-bottom: 12px; }
+.failed button { margin-top: 14px; }
+
+/* Both screens: a wooden shelf on a tiled wall, with paper labels */
+.symbols { position: absolute; width: 0; height: 0; }
+.screen {
+  --tile: #e2eee6; --joint: #d8e7dd; --wood: #b9783f; --wood-edge: #8b5527; --paper: #fffaf0;
+  --ink: #20382e; --ink-soft: #48604f; --tomato: #b0341c; --line: #6d8374;
+  --slab: Rockwell, "Rockwell Nova", "Roboto Slab", "DejaVu Serif", "Sitka Small", serif;
+  --plain: "Source Sans 3", "Noto Sans", Ubuntu, Calibri, sans-serif;
+  color: var(--ink); font: 18px/1.45 var(--plain);
+  background: linear-gradient(var(--joint) 2px, transparent 2px) 0 0 / 100% 64px, linear-gradient(90deg, var(--joint) 2px, transparent 2px) 0 0 / 64px 100%, var(--tile);
+}
+.shop { font: 700 18px/1.3 var(--slab); color: var(--tomato); }
+.screen h2 { font: 700 64px/1.05 var(--slab); letter-spacing: -0.02em; }
+.narrow h2 { font-size: 44px; } .full h2 { font-size: 46px; }
+.as-of { margin-top: 6px; color: var(--ink-soft); }
+.crust { fill: #d18d42; } .fruit { fill: #8a2342; } .linen { fill: #fffaf0; stroke: #6d8374; stroke-width: 1.5; }
+.score, .sugar, .weave { fill: none; stroke: #8b5527; stroke-width: 3; stroke-linecap: round; }
+.sugar { stroke: #fffaf0; stroke-width: 4; } .weave { stroke: var(--tomato); stroke-width: 2; }
+.shelf { --height: 138px; background: linear-gradient(var(--wood) 14px, var(--wood-edge) 14px) 0 var(--height) / 100% 20px no-repeat; }
+.narrow .shelf { --height: 112px; } .full .shelf { --height: 82px; }
+.bake { display: flex; flex-direction: column; align-items: center; }
+.picture { width: 100%; height: var(--height); margin-bottom: 3px; }
+.narrow .shelf.single { --height: 190px; }
+.label { position: relative; min-width: 82%; padding: 14px 16px 12px; background: var(--paper); text-align: center; box-shadow: 0 3px 5px rgb(60 40 20 / 0.28); transform: rotate(-1.2deg); }
+.bake:nth-child(even) .label { transform: rotate(1deg); }
+.label::before { content: ""; position: absolute; top: 5px; left: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--wood-edge); }
+.label h3 { margin-top: 4px; font: 700 23px/1.2 var(--slab); }
+.label p { margin-top: 4px; font-size: 20px; }
+.narrow .label { min-width: 100%; padding: 14px 8px 10px; } .narrow .label h3 { font-size: 18px; } .narrow .label p { font-size: 17px; }
+.full .label { padding: 12px 14px 6px; } .full .label h3 { margin-top: 2px; font-size: 19px; } .full .label p { margin-top: 2px; font-size: 17px; }
+.ready .label p { display: inline-block; padding: 1px 12px; border-radius: 4px; background: var(--tomato); color: #fffaf0; font-weight: 700; }
+.out .picture { filter: grayscale(1); opacity: 0.45; }
+.out .label p { color: var(--ink-soft); }
+.blank .label { min-height: 72px; }
+.shelf.bare { display: flex; justify-content: center; height: calc(var(--height) + 20px); }
+.cloth { width: 200px; height: 68px; margin-top: calc(var(--height) - 66px); }
+.note { margin-top: 24px; font: 700 23px/1.35 var(--slab); text-wrap: balance; }
+.notice { padding: 28px 22px 24px; background: var(--paper); border-top: 8px solid var(--tomato); font: 700 23px/1.35 var(--slab); box-shadow: 0 3px 5px rgb(60 40 20 / 0.28); }
+.bakes { background: var(--tile); }
+.bakes h2 { font-size: 44px; }
+.bakes a { color: var(--ink); font-weight: 700; text-underline-offset: 4px; }
+legend, .when label, .part { font: 700 18px/1.3 var(--slab); }
+.choice span, .when input, .bakes button { border: 2px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font: 600 17px/1.3 var(--plain); }
+.choice input:checked + span { border-color: var(--ink); background: var(--ink); color: #fffaf0; }
+.when input { padding: 10px 12px; }
+.bakes button { padding: 10px 16px; }
+.bakes .main-button { border-color: var(--tomato); background: var(--tomato); color: #fffaf0; padding: 11px 22px; }
+.when input[aria-invalid] { border-color: var(--tomato); }
+.error { margin-top: 6px; color: var(--tomato); font-weight: 700; }
+.list li { background: var(--paper); border-left: 8px solid var(--wood); }
+.list time { font: 700 22px/1.2 var(--slab); }
+.list h3 { font: 700 18px/1.3 var(--plain); }
+.list p { color: var(--ink-soft); }
+.list .out h3 { font-weight: 400; }
+.done { font-weight: 700; }
+.failed { padding: 18px; border: 2px solid var(--tomato); border-radius: 6px; background: var(--paper); }
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true">
+  <symbol id="loaf" viewBox="0 -14 64 64"><path class="crust" d="M6 37c0-14 12-22 26-22s26 8 26 22c0 8-5 12-12 12H18C11 49 6 45 6 37z"/><path class="score" d="M20 23c4 4 5 9 4 15M31 20c4 5 5 11 4 18M42 23c4 4 5 9 4 15"/></symbol>
+  <symbol id="bun" viewBox="0 -8 64 64"><circle class="crust" cx="32" cy="33" r="22"/><path class="score" d="M32 34c0-4 7-3 6 3-1 7-13 7-14-2-1-11 14-15 21-6 5 7 2 17-6 20"/><path class="sugar" d="M20 21h.1M29 17h.1M46 23h.1M16 34h.1M23 47h.1M50 38h.1"/></symbol>
+  <symbol id="croissant" viewBox="0 -15 64 64"><path class="crust" d="M5 45c-1-16 11-29 27-29s28 13 27 29c0 4-5 5-8 1-4-6-10-9-19-9s-15 3-19 9c-3 4-8 3-8-1z"/><path class="score" d="M12 28l8 11M24 18l3 19M40 18l-3 19M52 28l-8 11"/></symbol>
+  <symbol id="tart" viewBox="0 -12 64 64"><path class="crust" d="M6 31h52l-7 17c-1 2-2 3-4 3H17c-2 0-3-1-4-3z"/><path class="fruit" d="M9 31c0-9 6-13 11-9 2-8 10-9 13-2 5-6 12-3 12 3 6-3 11 2 10 8z"/><path class="score" d="M20 37l2 9M32 37v9M44 37l-2 9"/></symbol>
+  <symbol id="cloth" viewBox="0 0 120 40"><path class="linen" d="M10 40c-4-9-3-18 5-20 24-7 66-7 90 0 8 2 9 11 5 20z"/><path class="weave" d="M12 30c28-6 68-6 96 0M28 18c-2 7-2 15-1 21M92 18c2 7 2 15 1 21"/></symbol>
+</svg>
+<h1>Fresh today and Bakes</h1>
+<figure><figcaption>Fresh today, on the display</figcaption>
+  <section class="screen fresh wide">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Fresh today</h2></header>
+    <ul class="shelf">
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#loaf"/></svg><div class="label"><h3>Rye loaf</h3><p>Ready now</p></div></li>
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#croissant"/></svg><div class="label"><h3>Butter croissant</h3><p>Ready now</p></div></li>
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#bun"/></svg><div class="label"><h3>Cardamom bun</h3><p>Ready now</p></div></li>
+      <li class="bake later"><svg class="picture" aria-hidden="true"><use href="#loaf"/></svg><div class="label"><h3>Sourdough loaf</h3><p>Ready at 10:15</p></div></li>
+    </ul>
+    <ul class="shelf">
+      <li class="bake later"><svg class="picture" aria-hidden="true"><use href="#tart"/></svg><div class="label"><h3>Plum tart</h3><p>Ready at 11:30</p></div></li>
+      <li class="bake out"><svg class="picture" aria-hidden="true"><use href="#bun"/></svg><div class="label"><h3>Cardamom bun</h3><p>Sold out</p></div></li>
+    </ul>
+  </section></figure>
+<figure><figcaption>Twelve bakes, on the display</figcaption>
+  <section class="screen fresh wide full">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Fresh today</h2></header>
+    <ul class="shelf">
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#loaf"/></svg><div class="label"><h3>Rye loaf</h3><p>Ready now</p></div></li>
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#croissant"/></svg><div class="label"><h3>Butter croissant</h3><p>Ready now</p></div></li>
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#bun"/></svg><div class="label"><h3>Cardamom bun</h3><p>Ready now</p></div></li>
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#loaf"/></svg><div class="label"><h3>Sourdough loaf</h3><p>Ready now</p></div></li>
+    </ul>
+    <ul class="shelf">
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#tart"/></svg><div class="label"><h3>Plum tart</h3><p>Ready now</p></div></li>
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#loaf"/></svg><div class="label"><h3>Rye loaf</h3><p>Ready now</p></div></li>
+      <li class="bake later"><svg class="picture" aria-hidden="true"><use href="#croissant"/></svg><div class="label"><h3>Butter croissant</h3><p>Ready at 10:15</p></div></li>
+      <li class="bake later"><svg class="picture" aria-hidden="true"><use href="#bun"/></svg><div class="label"><h3>Cardamom bun</h3><p>Ready at 10:45</p></div></li>
+    </ul>
+    <ul class="shelf">
+      <li class="bake later"><svg class="picture" aria-hidden="true"><use href="#tart"/></svg><div class="label"><h3>Plum tart</h3><p>Ready at 11:30</p></div></li>
+      <li class="bake later"><svg class="picture" aria-hidden="true"><use href="#loaf"/></svg><div class="label"><h3>Sourdough loaf</h3><p>Ready at 12:00</p></div></li>
+      <li class="bake out"><svg class="picture" aria-hidden="true"><use href="#bun"/></svg><div class="label"><h3>Cardamom bun</h3><p>Sold out</p></div></li>
+      <li class="bake out"><svg class="picture" aria-hidden="true"><use href="#croissant"/></svg><div class="label"><h3>Butter croissant</h3><p>Sold out</p></div></li>
+    </ul>
+  </section></figure>
+<div class="row">
+<figure><figcaption>Fresh today, narrow</figcaption>
+  <section class="screen fresh narrow">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Fresh today</h2></header>
+    <ul class="shelf">
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#loaf"/></svg><div class="label"><h3>Rye loaf</h3><p>Ready now</p></div></li>
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#croissant"/></svg><div class="label"><h3>Butter croissant</h3><p>Ready now</p></div></li>
+    </ul>
+    <ul class="shelf">
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#bun"/></svg><div class="label"><h3>Cardamom bun</h3><p>Ready now</p></div></li>
+      <li class="bake later"><svg class="picture" aria-hidden="true"><use href="#loaf"/></svg><div class="label"><h3>Sourdough loaf</h3><p>Ready at 10:15</p></div></li>
+    </ul>
+    <ul class="shelf">
+      <li class="bake later"><svg class="picture" aria-hidden="true"><use href="#tart"/></svg><div class="label"><h3>Plum tart</h3><p>Ready at 11:30</p></div></li>
+      <li class="bake out"><svg class="picture" aria-hidden="true"><use href="#bun"/></svg><div class="label"><h3>Cardamom bun</h3><p>Sold out</p></div></li>
+    </ul>
+  </section></figure>
+<figure><figcaption>One bake</figcaption>
+  <section class="screen fresh narrow">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Fresh today</h2></header>
+    <ul class="shelf single">
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#loaf"/></svg><div class="label"><h3>Rye loaf</h3><p>Ready now</p></div></li>
+    </ul>
+  </section></figure>
+<figure><figcaption>A later load fails</figcaption>
+  <section class="screen fresh narrow">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Fresh today</h2><p class="as-of">As of 09:40</p></header>
+    <ul class="shelf">
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#loaf"/></svg><div class="label"><h3>Rye loaf</h3><p>Ready now</p></div></li>
+      <li class="bake ready"><svg class="picture" aria-hidden="true"><use href="#croissant"/></svg><div class="label"><h3>Butter croissant</h3><p>Ready now</p></div></li>
+    </ul>
+  </section></figure>
+</div>
+<div class="row">
+<figure><figcaption>Loading</figcaption>
+  <section class="screen fresh narrow">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Fresh today</h2></header>
+    <ul class="shelf">
+      <li class="bake blank"><div class="picture"></div><div class="label"></div></li>
+      <li class="bake blank"><div class="picture"></div><div class="label"></div></li>
+    </ul>
+    <p class="note">One moment, we are looking at the shelf…</p>
+  </section></figure>
+<figure><figcaption>No bake today</figcaption>
+  <section class="screen fresh narrow">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Fresh today</h2></header>
+    <div class="shelf bare"><svg class="cloth" aria-hidden="true"><use href="#cloth"/></svg></div>
+    <p class="note">The oven is on. Today’s bread shows up here as soon as it has a time.</p>
+  </section></figure>
+<figure><figcaption>The first load fails</figcaption>
+  <section class="screen fresh narrow">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Fresh today</h2></header>
+    <p class="notice">We cannot show today’s bread right now. Please ask us at the counter.</p>
+  </section></figure>
+</div>
+<figure><figcaption>Bakes, at the counter</figcaption>
+  <section class="screen bakes wide">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Bakes</h2><nav><a href="#">Orders</a><a href="#">Fresh today</a></nav></header>
+    <form>
+      <fieldset><legend>What comes out of the oven?</legend><div class="choices"><label class="choice"><input type="radio" name="item-1" checked><span>Rye loaf</span></label><label class="choice"><input type="radio" name="item-1" ><span>Sourdough loaf</span></label><label class="choice"><input type="radio" name="item-1" ><span>Cardamom bun</span></label><label class="choice"><input type="radio" name="item-1" ><span>Butter croissant</span></label><label class="choice"><input type="radio" name="item-1" ><span>Plum tart</span></label></div></fieldset>
+      <div class="when"><label for="item-1-time">Ready at</label><input id="item-1-time" type="text" inputmode="numeric" value="09:40"></div>
+      <button type="button" class="main-button">Add to the list</button>
+    </form>
+    <h3 class="part">On the display today</h3>
+    <p class="done">Rye loaf, ready at 07:00, is on the display.</p>
+    <ul class="list">
+      <li class="ready"><time>07:00</time><div><h3>Rye loaf</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="ready"><time>07:30</time><div><h3>Butter croissant</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="ready"><time>09:15</time><div><h3>Cardamom bun</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="later"><time>10:15</time><div><h3>Sourdough loaf</h3><p>Ready at 10:15</p></div><button type="button">Mark as sold out</button></li>
+      <li class="later"><time>11:30</time><div><h3>Plum tart</h3><p>Ready at 11:30</p></div><button type="button">Mark as sold out</button></li>
+      <li class="out"><time>06:45</time><div><h3>Cardamom bun</h3><p>Sold out</p></div><button type="button">Back on sale</button></li>
+    </ul>
+  </section></figure>
+<div class="row">
+<figure><figcaption>Loading</figcaption>
+  <section class="screen bakes narrow">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Bakes</h2><nav><a href="#">Orders</a><a href="#">Fresh today</a></nav></header>
+    <form>
+      <fieldset><legend>What comes out of the oven?</legend><div class="choices"><label class="choice"><input type="radio" name="item-2" checked><span>Rye loaf</span></label><label class="choice"><input type="radio" name="item-2" ><span>Sourdough loaf</span></label><label class="choice"><input type="radio" name="item-2" ><span>Cardamom bun</span></label><label class="choice"><input type="radio" name="item-2" ><span>Butter croissant</span></label><label class="choice"><input type="radio" name="item-2" ><span>Plum tart</span></label></div></fieldset>
+      <div class="when"><label for="item-2-time">Ready at</label><input id="item-2-time" type="text" inputmode="numeric" value="09:40"></div>
+      <button type="button" class="main-button">Add to the list</button>
+    </form>
+    <h3 class="part">On the display today</h3>
+    <p class="hint">Opening today’s list…</p>
+  </section></figure>
+<figure><figcaption>No bake today</figcaption>
+  <section class="screen bakes narrow">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Bakes</h2><nav><a href="#">Orders</a><a href="#">Fresh today</a></nav></header>
+    <form>
+      <fieldset><legend>What comes out of the oven?</legend><div class="choices"><label class="choice"><input type="radio" name="item-3" checked><span>Rye loaf</span></label><label class="choice"><input type="radio" name="item-3" ><span>Sourdough loaf</span></label><label class="choice"><input type="radio" name="item-3" ><span>Cardamom bun</span></label><label class="choice"><input type="radio" name="item-3" ><span>Butter croissant</span></label><label class="choice"><input type="radio" name="item-3" ><span>Plum tart</span></label></div></fieldset>
+      <div class="when"><label for="item-3-time">Ready at</label><input id="item-3-time" type="text" inputmode="numeric" value="09:40"></div>
+      <button type="button" class="main-button">Add to the list</button>
+    </form>
+    <h3 class="part">On the display today</h3>
+    <p class="hint">Nothing on the list yet. Choose what comes out of the oven first and add it. Customers then see it on the display.</p>
+  </section></figure>
+<figure><figcaption>The list does not load</figcaption>
+  <section class="screen bakes narrow">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Bakes</h2><nav><a href="#">Orders</a><a href="#">Fresh today</a></nav></header>
+    <form>
+      <fieldset><legend>What comes out of the oven?</legend><div class="choices"><label class="choice"><input type="radio" name="item-4" checked><span>Rye loaf</span></label><label class="choice"><input type="radio" name="item-4" ><span>Sourdough loaf</span></label><label class="choice"><input type="radio" name="item-4" ><span>Cardamom bun</span></label><label class="choice"><input type="radio" name="item-4" ><span>Butter croissant</span></label><label class="choice"><input type="radio" name="item-4" ><span>Plum tart</span></label></div></fieldset>
+      <div class="when"><label for="item-4-time">Ready at</label><input id="item-4-time" type="text" inputmode="numeric" value="09:40"></div>
+      <button type="button" class="main-button">Add to the list</button>
+    </form>
+    <h3 class="part">On the display today</h3>
+    <div class="failed"><p>Today’s list did not open. Check that the order book is running on the shop computer, then try again.</p><button type="button">Try again</button></div>
+  </section></figure>
+</div>
+<div class="row">
+<figure><figcaption>Bakes, narrow, with a wrong time</figcaption>
+  <section class="screen bakes narrow">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Bakes</h2><nav><a href="#">Orders</a><a href="#">Fresh today</a></nav></header>
+    <form>
+      <fieldset><legend>What comes out of the oven?</legend><div class="choices"><label class="choice"><input type="radio" name="item-5" checked><span>Rye loaf</span></label><label class="choice"><input type="radio" name="item-5" ><span>Sourdough loaf</span></label><label class="choice"><input type="radio" name="item-5" ><span>Cardamom bun</span></label><label class="choice"><input type="radio" name="item-5" ><span>Butter croissant</span></label><label class="choice"><input type="radio" name="item-5" ><span>Plum tart</span></label></div></fieldset>
+      <div class="when"><label for="item-5-time">Ready at</label><input id="item-5-time" type="text" inputmode="numeric" value="7.30" aria-invalid="true" aria-describedby="item-5-error"><p class="error" id="item-5-error">Write the time like 07:30.</p></div>
+      <button type="button" class="main-button">Add to the list</button>
+    </form>
+    <h3 class="part">On the display today</h3>
+    <ul class="list">
+      <li class="ready"><time>07:00</time><div><h3>Rye loaf</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="ready"><time>07:30</time><div><h3>Butter croissant</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="ready"><time>09:15</time><div><h3>Cardamom bun</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+    </ul>
+  </section></figure>
+<figure><figcaption>Adding fails</figcaption>
+  <section class="screen bakes narrow">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Bakes</h2><nav><a href="#">Orders</a><a href="#">Fresh today</a></nav></header>
+    <form>
+      <fieldset><legend>What comes out of the oven?</legend><div class="choices"><label class="choice"><input type="radio" name="item-6" checked><span>Rye loaf</span></label><label class="choice"><input type="radio" name="item-6" ><span>Sourdough loaf</span></label><label class="choice"><input type="radio" name="item-6" ><span>Cardamom bun</span></label><label class="choice"><input type="radio" name="item-6" ><span>Butter croissant</span></label><label class="choice"><input type="radio" name="item-6" ><span>Plum tart</span></label></div></fieldset>
+      <div class="when"><label for="item-6-time">Ready at</label><input id="item-6-time" type="text" inputmode="numeric" value="09:40"></div>
+      <button type="button" class="main-button">Add to the list</button><p class="error">This was not saved. Try again.</p>
+    </form>
+    <h3 class="part">On the display today</h3>
+    <ul class="list">
+      <li class="ready"><time>07:00</time><div><h3>Rye loaf</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="ready"><time>07:30</time><div><h3>Butter croissant</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="ready"><time>09:15</time><div><h3>Cardamom bun</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+    </ul>
+  </section></figure>
+<figure><figcaption>No answer within ten seconds</figcaption>
+  <section class="screen bakes narrow">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Bakes</h2><nav><a href="#">Orders</a><a href="#">Fresh today</a></nav></header>
+    <form>
+      <fieldset><legend>What comes out of the oven?</legend><div class="choices"><label class="choice"><input type="radio" name="item-7" checked><span>Rye loaf</span></label><label class="choice"><input type="radio" name="item-7" ><span>Sourdough loaf</span></label><label class="choice"><input type="radio" name="item-7" ><span>Cardamom bun</span></label><label class="choice"><input type="radio" name="item-7" ><span>Butter croissant</span></label><label class="choice"><input type="radio" name="item-7" ><span>Plum tart</span></label></div></fieldset>
+      <div class="when"><label for="item-7-time">Ready at</label><input id="item-7-time" type="text" inputmode="numeric" value="09:40"></div>
+      <button type="button" class="main-button">Add to the list</button><p class="error">We cannot tell whether this was saved. Look at the list before you try again.</p>
+    </form>
+    <h3 class="part">On the display today</h3>
+    <ul class="list">
+      <li class="ready"><time>07:00</time><div><h3>Rye loaf</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="ready"><time>07:30</time><div><h3>Butter croissant</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="ready"><time>09:15</time><div><h3>Cardamom bun</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+    </ul>
+  </section></figure>
+</div>
+<figure><figcaption>Twelve bakes already</figcaption>
+  <section class="screen bakes wide">
+    <header><p class="shop">Juniper Street Bakery</p><h2>Bakes</h2><nav><a href="#">Orders</a><a href="#">Fresh today</a></nav></header>
+    <form>
+      <fieldset><legend>What comes out of the oven?</legend><div class="choices"><label class="choice"><input type="radio" name="item-8" checked><span>Rye loaf</span></label><label class="choice"><input type="radio" name="item-8" ><span>Sourdough loaf</span></label><label class="choice"><input type="radio" name="item-8" ><span>Cardamom bun</span></label><label class="choice"><input type="radio" name="item-8" ><span>Butter croissant</span></label><label class="choice"><input type="radio" name="item-8" ><span>Plum tart</span></label></div></fieldset>
+      <div class="when"><label for="item-8-time">Ready at</label><input id="item-8-time" type="text" inputmode="numeric" value="09:40"></div>
+      <button type="button" class="main-button">Add to the list</button><p class="error">The display is full: it holds twelve bakes a day.</p>
+    </form>
+    <h3 class="part">On the display today</h3>
+    <ul class="list">
+      <li class="ready"><time>06:30</time><div><h3>Rye loaf</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="ready"><time>07:00</time><div><h3>Butter croissant</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="ready"><time>07:15</time><div><h3>Cardamom bun</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="ready"><time>08:00</time><div><h3>Sourdough loaf</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="ready"><time>08:45</time><div><h3>Plum tart</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="ready"><time>09:15</time><div><h3>Rye loaf</h3><p>Ready now</p></div><button type="button">Mark as sold out</button></li>
+      <li class="later"><time>10:15</time><div><h3>Butter croissant</h3><p>Ready at 10:15</p></div><button type="button">Mark as sold out</button></li>
+      <li class="later"><time>10:45</time><div><h3>Cardamom bun</h3><p>Ready at 10:45</p></div><button type="button">Mark as sold out</button></li>
+      <li class="later"><time>11:30</time><div><h3>Plum tart</h3><p>Ready at 11:30</p></div><button type="button">Mark as sold out</button></li>
+      <li class="later"><time>12:00</time><div><h3>Sourdough loaf</h3><p>Ready at 12:00</p></div><button type="button">Mark as sold out</button></li>
+      <li class="out"><time>06:00</time><div><h3>Cardamom bun</h3><p>Sold out</p></div><button type="button">Back on sale</button></li>
+      <li class="out"><time>06:15</time><div><h3>Butter croissant</h3><p>Sold out</p></div><button type="button">Back on sale</button></li>
+    </ul>
+  </section></figure>
+</body>
+</html>
