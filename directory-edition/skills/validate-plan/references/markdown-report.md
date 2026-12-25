@@ -132,7 +132,7 @@ launch prompt references `report.md`, so the next agent can recover this record.
   `ready` or `waiting`; Waits for names what a waiting phase waits for and is `None` for a
   ready phase. Docs only and Security review are `yes` or `no`. Security reason gives the
   reason when Security review is `yes`, and `None` otherwise. The Security review column
-  marks a security-sensitive phase for review focus; SKILL.md "Phase grouping" says when
+  marks a security-sensitive phase for review focus; phase-grouping.md says when
   a phase gets a security review.
 - `Provenance:` on its own line: the validation session identifier, when the host gives
   one, and the run directory that holds the source evidence. Verification-limit notes
@@ -195,7 +195,7 @@ what to reconcile or validate again and never starts a phase. Unchanged file has
 do not establish readiness. Apart from those warning lines, a saved report keeps section 8
 as its run wrote it. Never replace the recorded hashes just to make an old report appear
 current. The single exception is the same run's end-of-run answers: after
-the post-answer review and the security review of the answer edits pass (SKILL.md step 8),
+the post-answer review and the security review of the answer edits pass (end-of-run.md),
 the hashes of the reviewed final documents, `post-answer-plan.md` and
 `post-answer-spec.md`, replace the earlier ones. A saved report never refreshes hashes.
 Do not modify existing reports, plans or specs to migrate their format.

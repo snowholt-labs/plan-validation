@@ -59,7 +59,7 @@ python3 <skill-directory>/scripts/render_report.py --report <run-directory>/repo
 
 Leave out `--open` when re-rendering a report (a saved report, or the same run after a
 recorded answer) unless the user asked to see it again. The one exception is the
-end-of-run re-render in the same run (SKILL.md workflow step 8): it adds `--open`
+end-of-run re-render in the same run (end-of-run.md): it adds `--open`
 whenever it does not update the online page, as "Private artifact" below describes.
 When publishing or an artifact update will run (the `Publish setting` line in `SKILL.md` reads exactly `true`,
 and the Artifact tool and a session scratchpad are available), leave out `--open`
@@ -299,8 +299,8 @@ Version 4 and 5 fields:
 `task_inventory` lists every validated task ID as a string, in plan order
 (`"5b"` and `"5"` are different tasks). Each phase has an `id`, a `title`, its
 `tasks`, the booleans `docs_only` and `security_review` (with `security_reason`
-when true; `security_review` marks a security-sensitive phase for review focus, and SKILL.md
-"Phase grouping" says when a phase gets a security review), and `status` `ready` or `waiting`
+when true; `security_review` marks a security-sensitive phase for review focus, and
+phase-grouping.md says when a phase gets a security review), and `status` `ready` or `waiting`
 (with `waits_for` when waiting).
 A phase-only validation lists only the selected tasks.
 
@@ -326,7 +326,7 @@ state changed, mark the old prompt historical in the report and provide a
 remediation/resume prompt; unchanged file hashes alone do not establish readiness.
 Never replace the recorded hashes just to make an old report appear current.
 The single exception is the same run's end-of-run answers: after the
-post-answer review and the security review of the answer edits pass (SKILL.md step 8), the hashes of the reviewed final
+post-answer review and the security review of the answer edits pass (end-of-run.md), the hashes of the reviewed final
 documents, `post-answer-plan.md` and `post-answer-spec.md`, replace the earlier ones. A saved
 report never refreshes hashes.
 
@@ -408,7 +408,7 @@ To print or download, use the local `report.html`.
 Update an existing artifact only when the user asks to publish or update it, for
 example with a re-render of a run whose directory has `artifact.json`; a plain
 re-render, including one after a recorded answer, stays local, like any saved report.
-The one exception is the end-of-run re-render in the same run (SKILL.md workflow step 8):
+The one exception is the end-of-run re-render in the same run (end-of-run.md):
 after the user's answers to the end-of-run questions, it updates this run's own artifact
 through the update steps below without being asked:
 

@@ -3,26 +3,35 @@
     "source_sha256": "71c818451b8bd376c1e09a94212834f07cff310c893173378ca1f7b2fc1e99d9"
   },
   "skills/validate-plan/SKILL.md": {
-    "source_sha256": "c045bcd5ce705e46f05c551089ed8d018fe86367dd02cc6707e1a3e0d0080b94"
+    "source_sha256": "46ca5077e4dbdf4f4a76ff7fe3e13a5c92c4dfe8186a3374373961f413995f26"
   },
   "skills/validate-plan/handoff-template.md": {
-    "source_sha256": "b5dfb82362b2afa2033385bc8cb31f1e75b6304bfa8a109b8bedbd82425242f5"
+    "source_sha256": "438a4de53be8e89dea363f03ba1daa168734e68c24cd9bdc25807c6d9ebf7f51"
+  },
+  "skills/validate-plan/references/end-of-run.md": {
+    "source_sha256": "942866242d0e9cfb04e2421294d43f32cc0fb6efe857eeec6a56ac136478ac3d"
   },
   "skills/validate-plan/references/markdown-report.md": {
     "source_sha256": null,
     "derived_from": {
-      "skills/validate-plan/references/html-report.md": "8e04403816c8918ceb3e26e4aad6e37dc4911ee487f7bf4c2541b46ef16f475f",
+      "skills/validate-plan/references/html-report.md": "3aa1f61ab599a8014949e3e0abacbd50c841549372b0ed5a6563f1272dfba358",
       "skills/validate-plan/scripts/render_report.py": "3c7a5bc1cf20d4cb601af3768e679e949d7dec209fe3c7a35184c15ad2231857"
     }
   },
+  "skills/validate-plan/references/phase-grouping.md": {
+    "source_sha256": "5e31c9bbd24d88aca71f3d6aaa476679b970c677ff1dc845005ef97de62ac840"
+  },
   "skills/validate-plan/references/report-contract.md": {
-    "source_sha256": "05458c161dd24c1bd66fb7d2a51e158ae810a3b354bf2cea1a552f6b5916d292"
+    "source_sha256": "2ce83a58d82a73acd915445482a25ac9552edc336ee95bc536e6e04803efbe5e"
   },
   "skills/validate-plan/references/research-permissions.md": {
     "source_sha256": "841b0fda40910c5c1883731a29a6908a8ba04f2e11e476c77ea425c2b72f049c"
   },
+  "skills/validate-plan/references/review-loop.md": {
+    "source_sha256": "ac7e860ac4ffe350f41b5289c9a10a626fd8b51d1827237f21932a35c1dfebbf"
+  },
   "skills/validate-plan/references/validation-reviews.md": {
-    "source_sha256": "ffbb127479b0a1ffc1fea4856f1118fb92f84c77886fa2112e9dd738f92853ca"
+    "source_sha256": "0330eed0e3a61c90e3634e03eb73ff5118f7a4c06c470c319a711d80b0c11388"
   },
   "skills/validation-args/SKILL.md": {
     "source_sha256": "abf2ea5d79c7524192b436de572f5e18eb048e5daea5a93077c870b679e556af"
