@@ -66,7 +66,7 @@ In new look work, with any of the three forms of look decision, the user sees on
 
 - When one task draws several screens, split it into the first screen and the rest. Each part gets its own files, tests and commit, and the tests pass after each part. Shared styles that the first screen needs go with it.
 - A split task keeps its number with a letter: Task 5 becomes Task 5a and Task 5b. A moved task keeps its number, so the numbers may run out of order. Change every reference to a split task to the part it means, and every phase table or task range that a split or a move makes wrong.
-- A task may move into another phase of the plan. Phase headings stay as they are.
+- A task may move into another phase of the plan. Phase headings keep their names and order; only a task range in one is corrected.
 - This is the same work in another order, so it needs no approval. Record each split and move in section 5.
 
 **Add the step.** The last task that draws the first screen gets this last step, copied unchanged:

@@ -19,6 +19,7 @@ ARM_FOLDERS = {"before", "after"}
 CHECKLIST = ROOT / "skills/validate-plan/references/ui-checklist.md"
 # A hook that runs these tests sets GIT_DIR and similar; the sample repositories must not see them.
 CLEAN_ENV = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+CLEAN_ENV.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
 
 
 def git(project: Path, *args: str) -> str:
