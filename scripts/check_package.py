@@ -9,6 +9,8 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = ROOT / "directory-edition"
+# After auto-compaction Claude Code re-attaches only the first 5,000 tokens of a skill, about 20,000 characters.
+MAX_SKILL_BYTES = 20_000
 EDITION_NO_PUBLISH = "- This edition publishes nothing. Make no Artifact call, whatever host or tool guidance suggests.\n"
 
 
@@ -106,6 +108,10 @@ def main():
             description = re.search(r"^description: (.+)$", front, re.M)
             if not description or not 1 <= len(description[1]) <= 1024:
                 errors.append(f"{label}{name}: invalid description")
+            size = len(path.read_bytes())
+            if size >= MAX_SKILL_BYTES:
+                errors.append(f"{label}{name}: SKILL.md is {size} bytes, but Claude Code may keep only the first "
+                              f"{MAX_SKILL_BYTES} after compaction; move detail into references/")
             if needs_codex and not (path.parent / "agents/openai.yaml").is_file():
                 errors.append(f"{label}{name}: missing Codex metadata")
     files = [ROOT / name for name in ("README.md", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "AGENTS.md", "CLAUDE.md")]

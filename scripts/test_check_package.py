@@ -84,6 +84,34 @@ class EditionManifestTest(unittest.TestCase):
                 self.assertIn(expected, lines)
                 self.assertEqual(len(lines), 2 if case == "no manifest" else 1, lines)
 
+    def test_skill_past_the_compaction_limit_is_reported(self):
+        for name in ("validate-plan", "validation-args", "revise-prompt"):
+            for size, reported in ((check_package.MAX_SKILL_BYTES - 1, False), (check_package.MAX_SKILL_BYTES, True)):
+                with self.subTest(skill=name, size=size):
+                    edition = self.copy_edition(f"{name}-{size}")
+                    skill = edition / "skills" / name / "SKILL.md"
+                    # A two-byte character, so a count of characters instead of bytes would miss the limit.
+                    padding = size - len(skill.read_bytes()) - len("é".encode())
+                    skill.write_text(skill.read_text() + "é" + "x" * padding)
+                    self.assertEqual(len(skill.read_bytes()), size)
+                    with mock.patch.object(check_package, "EDITION", edition), \
+                            contextlib.redirect_stdout(io.StringIO()):
+                        try:
+                            check_package.main()
+                            message = ""
+                        except SystemExit as raised:
+                            message = str(raised)
+                    self.assertEqual(f"directory-edition/{name}: SKILL.md is {size} bytes" in message, reported)
+
+    def test_skill_size_is_checked_in_both_editions(self):
+        self.assertEqual(check_package.MAX_SKILL_BYTES, 20_000)
+        with mock.patch.object(check_package, "MAX_SKILL_BYTES", 1):
+            lines = self.run_main(check_package.EDITION).splitlines()
+        for label in ("", "directory-edition/"):
+            for name in ("validate-plan", "validation-args", "revise-prompt"):
+                with self.subTest(skill=label + name):
+                    self.assertTrue(any(line.startswith(f"{label}{name}: SKILL.md is ") for line in lines))
+
     def test_link_leaving_the_edition_is_reported(self):
         edition = self.copy_edition()
         readme = edition / "README.md"
