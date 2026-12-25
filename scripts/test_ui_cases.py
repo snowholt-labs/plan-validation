@@ -1,0 +1,171 @@
+"""Tests for the sample projects in examples/ui-checks and their builder."""
+
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "examples/ui-checks"))
+
+import make_case  # noqa: E402
+
+ARM_FOLDERS = {"before", "after"}
+# A hook that runs these tests sets GIT_DIR and similar; the sample repositories must not see them.
+CLEAN_ENV = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+
+
+def git(project: Path, *args: str) -> str:
+    return subprocess.run(["git", *args], cwd=project, env=CLEAN_ENV, check=True,
+                          capture_output=True, text=True).stdout
+
+
+# The builder reads this repository's history. In a worktree .git is a file; an exported copy has none.
+@unittest.skipUnless((ROOT / ".git").exists(), "needs the Git repository")
+class CaseTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+
+    def write_case(self, name: str, files: dict[str, str]) -> None:
+        """Write a case into a temporary folder that replaces the real cases for this test."""
+        cases = self.tmp / "cases"
+        for path, content in {"prompt.txt": "Do the work.\n", **files}.items():
+            target = cases / name / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content)
+        patcher = mock.patch.object(make_case, "CASES", cases)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_every_case_builds_in_both_arms(self):
+        cases = sorted(path for path in make_case.CASES.iterdir() if path.is_dir())
+        self.assertTrue(cases)
+        for case in cases:
+            folders = {path.name for path in case.iterdir() if path.is_dir()}
+            commits = 1 + sum(name[:2].isdigit() for name in folders) + bool(folders & ARM_FOLDERS)
+            for arm, skills_from in (("with", None), ("without", "HEAD")):
+                with self.subTest(case=case.name, arm=arm):
+                    dest = make_case.build(case.name, self.tmp / case.name / arm, skills_from)
+                    project = dest / "project"
+                    self.assertTrue((project / ".git").exists())
+                    self.assertTrue((dest / "prompt.txt").is_file())
+                    self.assertEqual(int(git(project, "rev-list", "--all", "--count")), commits)
+                    self.assertEqual(git(project, "status", "--porcelain") == "", "uncommitted" not in folders)
+                    self.assertEqual((dest / "skills/validate-plan/SKILL.md").is_file(), not folders & ARM_FOLDERS)
+
+    def test_building_cases_get_no_skills(self):
+        self.write_case("build", {"01-phase-one/docs/plan.md": "Plan\n",
+                                  "before/docs/plan.md": "Plan before\n", "after/docs/plan.md": "Plan after\n"})
+        plans, logs = [], []
+        for skills_from in ("HEAD", None):
+            dest = make_case.build("build", self.tmp / f"run-{skills_from}", skills_from)
+            self.assertFalse((dest / "skills").exists())
+            plans.append((dest / "project/docs/plan.md").read_text())
+            logs.append(git(dest / "project", "log", "--format=%s %D"))
+        self.assertEqual(plans, ["Plan before\n", "Plan after\n"])
+        # The session can read the history, so it must not show which arm it is in.
+        self.assertEqual(*logs)
+
+    def test_phase_workflow_is_inserted(self):
+        line = "<!-- insert: phase-workflow -->"
+        plan = f"# Plan\n\n{line}\n\n## Tasks\n"
+        self.write_case("workflow", {"01-main-plan/docs/plan.md": plan, "report/docs/plan.md": plan})
+        dest = make_case.build("workflow", self.tmp / "run")
+        for path in ("project/docs/plan.md", "report/docs/plan.md"):
+            with self.subTest(path=path):
+                text = (dest / path).read_text()
+                self.assertEqual(text.count("<!-- phase-workflow: 2 -->"), 1)
+                self.assertNotIn(line, text)
+                self.assertNotIn("```", text)
+                self.assertTrue(text.startswith("# Plan\n\n## Phase workflow\n"))
+                self.assertTrue(text.endswith("\n\n## Tasks\n"))
+
+    def test_branches_report_and_placeholders(self):
+        self.write_case("branches", {
+            "01-plan-one/one.txt": "1\n", "02-phase-side/side.txt": "2\n", "03-plan-two/two.txt": "3\n",
+            "checkout.txt": "phase/side\n", "prompt.txt": "Base: @commit:00@\n",
+            "report/report.md": "Base: @commit:01@\n",
+        })
+        dest = make_case.build("branches", self.tmp / "run")
+        project = dest / "project"
+        self.assertEqual(git(project, "branch", "--show-current"), "phase/side\n")
+        self.assertTrue((project / "one.txt").is_file())
+        self.assertTrue((project / "side.txt").is_file())
+        self.assertFalse((project / "two.txt").exists())
+        for path, revision in (("prompt.txt", "main"), ("report/report.md", "phase/side~1")):
+            sha = (dest / path).read_text().removeprefix("Base: ").strip()
+            self.assertRegex(sha, r"\A[0-9a-f]{40}\Z")
+            self.assertEqual(sha, git(project, "rev-parse", revision).strip())
+        self.assertFalse((project / "report").exists())
+
+    def test_uncommitted_change_of_the_same_size_is_seen(self):
+        self.write_case("dirty", {"01-main-limit/limit.txt": "100\n", "uncommitted/limit.txt": "200\n"})
+        # The committed file and the change have the same size and the same time in the source.
+        for path in (make_case.CASES / "dirty").rglob("limit.txt"):
+            os.utime(path, (1_000_000_000, 1_000_000_000))
+        project = make_case.build("dirty", self.tmp / "run") / "project"
+        self.assertEqual(git(project, "status", "--porcelain"), " M limit.txt\n")
+
+    def test_unknown_case_and_existing_destination_fail(self):
+        self.write_case("known", {})
+        with self.assertRaisesRegex(make_case.CaseError, "unknown case"):
+            make_case.build("missing", self.tmp / "run")
+        self.assertFalse((self.tmp / "run").exists())
+        (self.tmp / "taken").mkdir()
+        with self.assertRaisesRegex(make_case.CaseError, "already exists"):
+            make_case.build("known", self.tmp / "taken")
+        self.assertEqual(list((self.tmp / "taken").iterdir()), [])
+
+    def test_broken_cases_fail_and_leave_nothing(self):
+        broken = {
+            "misspelled folder": {"01-mian-one/a.txt": "1\n"},
+            "missing number": {"02-main-one/a.txt": "1\n"},
+            "repeated phase": {"01-phase-one/a.txt": "1\n", "02-phase-one/b.txt": "1\n"},
+            "one arm only": {"after/a.txt": "1\n"},
+            "unknown commit": {"report/report.md": "@commit:07@\n"},
+            "unknown branch": {"checkout.txt": "phase/none\n"},
+            "layer without a change": {"01-main-one/a.txt": "1\n", "02-main-two/a.txt": "1\n"},
+        }
+        for name, files in broken.items():
+            with self.subTest(name):
+                self.write_case(name, files)
+                with self.assertRaises(make_case.CaseError):
+                    make_case.build(name, self.tmp / "run")
+                self.assertFalse((self.tmp / "run").exists())
+        self.write_case("known", {})
+        with self.assertRaises(make_case.CaseError):
+            make_case.build("known", self.tmp / "run", "no-such-revision")
+        self.assertFalse((self.tmp / "run").exists())
+
+    def test_command_line_builds_a_case(self):
+        case = sorted(path.name for path in make_case.CASES.iterdir() if path.is_dir())[0]
+        command = [sys.executable, str(ROOT / "examples/ui-checks/make_case.py"), case, str(self.tmp / "run")]
+        # Run from another folder: the revision still belongs to this repository.
+        first = subprocess.run([*command, "--skills-from", "HEAD"], cwd=self.tmp, capture_output=True, text=True)
+        self.assertEqual(first.returncode, 0, first.stderr)
+        self.assertTrue((self.tmp / "run/prompt.txt").is_file())
+        second = subprocess.run(command, cwd=self.tmp, capture_output=True, text=True)
+        self.assertNotEqual(second.returncode, 0)
+        self.assertRegex(second.stderr, r"already exists")
+        self.assertNotIn("Traceback", second.stderr)
+
+    def test_base_project_tests_pass(self):
+        self.write_case("base", {})
+        project = make_case.build("base", self.tmp / "run") / "project"
+        # Let Python write its caches, as it does for a session that runs the tests.
+        env = {key: value for key, value in CLEAN_ENV.items() if key != "PYTHONDONTWRITEBYTECODE"}
+        result = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"],
+                                cwd=project, env=env, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertRegex(result.stderr, re.compile(r"^Ran [1-9]\d* tests", re.M))
+        self.assertEqual(git(project, "status", "--porcelain"), "")
+
+
+if __name__ == "__main__":
+    unittest.main()
