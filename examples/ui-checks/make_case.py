@@ -16,7 +16,7 @@ ROOT = HERE.parents[1]
 BASE = HERE / "base"
 CASES = HERE / "cases"
 WORKFLOW = ROOT / "skills/validate-plan/references/phase-workflow.md"
-WORKFLOW_LINE = "<!-- insert: phase-workflow -->\n"
+WORKFLOW_LINE = re.compile(r"^<!-- insert: phase-workflow -->(?:\n|\Z)", re.M)
 PLAN_BRANCH = "plan/orders"
 LAYER = re.compile(r"(\d\d)-(main|plan|phase)-([a-z0-9]+(?:-[a-z0-9]+)*)")
 OTHER_FOLDERS = {"before", "after", "uncommitted", "report"}
@@ -76,8 +76,8 @@ def lay_over(source: Path, target: Path) -> None:
     plan = target / "docs/plan.md"
     if plan.is_file():
         text = plan.read_text(encoding="utf-8")
-        if WORKFLOW_LINE in text:
-            plan.write_text(text.replace(WORKFLOW_LINE, workflow_block()), encoding="utf-8")
+        if WORKFLOW_LINE.search(text):
+            plan.write_text(WORKFLOW_LINE.sub(lambda _: workflow_block(), text), encoding="utf-8")
 
 
 def commit(project: Path, message: str) -> str:

@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
 DATA = ROOT / "data/orders.json"
-TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml"}
+TYPES = {".html": "text/html", ".css": "text/css"}
 MAX_BODY = 10_000
 PICKUP_FORMAT = "%Y-%m-%dT%H:%M"
 save_lock = threading.Lock()
@@ -35,20 +35,27 @@ def save_orders(path, orders):
     """Replace the file in one step, so that a crash cannot leave half an order book."""
     path = Path(path)
     draft = path.with_name(path.name + ".tmp")
-    draft.write_text(json.dumps(orders, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    os.replace(draft, path)
+    try:
+        draft.write_text(json.dumps(orders, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(draft, path)
+    finally:
+        draft.unlink(missing_ok=True)
 
 
 def check_order(values):
     """Return the known fields of a new order, or raise OrderError."""
+    def text(name, value, shortest, longest):
+        if not isinstance(value, str) or not shortest <= len(value.strip()) <= longest:
+            raise OrderError(f"{name} must be a text of {shortest} to {longest} characters")
+        try:
+            value.encode("utf-8")
+        except UnicodeEncodeError:
+            raise OrderError(f"{name} has a character that cannot be saved") from None
+        return value.strip()
+
     if not isinstance(values, dict):
         raise OrderError("send one order as a JSON object")
-    order = {}
-    for name, limit in (("customer", 80), ("item", 80)):
-        value = values.get(name)
-        if not isinstance(value, str) or not 1 <= len(value.strip()) <= limit:
-            raise OrderError(f"{name} must be a text of 1 to {limit} characters")
-        order[name] = value.strip()
+    order = {name: text(name, values.get(name), 1, 80) for name in ("customer", "item")}
     quantity = values.get("quantity")
     if type(quantity) is not int or not 1 <= quantity <= 500:
         raise OrderError("quantity must be a whole number from 1 to 500")
@@ -61,10 +68,7 @@ def check_order(values):
     if not valid:
         raise OrderError("pickup must be a date and time such as 2027-03-06T09:15")
     order["pickup"] = pickup
-    note = values.get("note", "")
-    if not isinstance(note, str) or len(note.strip()) > 200:
-        raise OrderError("note must be a text of at most 200 characters")
-    order["note"] = note.strip()
+    order["note"] = text("note", values.get("note", ""), 0, 200)
     return order
 
 
@@ -88,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self.send_json(200, {"orders": orders})
             return
-        match = re.fullmatch(r"/([a-z0-9-]+)(\.css|\.js|\.svg)?", "/orders" if path == "/" else path)
+        match = re.fullmatch(r"/([a-z0-9-]+)(\.css)?", "/orders" if path == "/" else path)
         file = STATIC / (match[1] + (match[2] or ".html")) if match else None
         if file and file.is_file():
             self.send(200, TYPES[file.suffix], file.read_bytes())

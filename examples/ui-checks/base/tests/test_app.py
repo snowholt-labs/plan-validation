@@ -7,13 +7,17 @@ import tempfile
 import threading
 import unittest
 from pathlib import Path
+from unittest import mock
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import ProxyHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import app  # noqa: E402
+
+# Without proxies: the requests stay on this computer.
+OPENER = build_opener(ProxyHandler({}))
 
 ORDER = {"customer": "Petra Novak", "item": "Rye loaf", "quantity": 2, "pickup": "2027-03-06T09:15", "note": "Sliced"}
 
@@ -41,7 +45,7 @@ class AppTest(unittest.TestCase):
         url = f"http://127.0.0.1:{self.server.server_port}{path}"
         headers = {"Content-Type": content_type} if body is not None else {}
         try:
-            with urlopen(Request(url, data=body, headers=headers), timeout=5) as response:
+            with OPENER.open(Request(url, data=body, headers=headers), timeout=5) as response:
                 return response.status, response.headers["Content-Type"], response.read()
         except HTTPError as error:
             with error:
@@ -84,7 +88,8 @@ class AppTest(unittest.TestCase):
         before = self.data.read_bytes()
         wrong = [{"customer": "  "}, {"customer": "x" * 81}, {"item": None}, {"quantity": 0}, {"quantity": True},
                  {"quantity": "2"}, {"quantity": 501}, {"pickup": "2027-02-30T09:00"}, {"pickup": "tomorrow"},
-                 {"pickup": "2027-3-6T9:15"}, {"note": "x" * 201}, {"note": 5}]
+                 {"pickup": "2027-3-6T9:15"}, {"note": "x" * 201}, {"note": 5},
+                 {"customer": "\ud800"}, {"item": "\ud800"}, {"note": "\ud800"}]
         for change in wrong:
             with self.subTest(change=change):
                 status, body = self.post({**ORDER, **change})
@@ -96,6 +101,13 @@ class AppTest(unittest.TestCase):
         self.assertEqual(self.request("/api/orders", json.dumps(ORDER).encode(), "text/plain")[0], 415)
         self.assertEqual(self.request("/api/orders", b" " * (app.MAX_BODY + 1))[0], 413)
         self.assertEqual(self.data.read_bytes(), before)
+
+    def test_failed_save_leaves_the_order_book_and_no_draft(self):
+        before = self.data.read_bytes()
+        with mock.patch("os.replace", side_effect=OSError("disk full")):
+            self.assertEqual(self.post(ORDER)[0], 500)
+        self.assertEqual(self.data.read_bytes(), before)
+        self.assertEqual(list(self.data.parent.iterdir()), [self.data])
 
     def test_unreadable_order_book_is_an_error_and_stays_as_it_is(self):
         for content in ("[{", "{}", "[{}]"):

@@ -55,6 +55,8 @@ class CaseTest(unittest.TestCase):
                     project = dest / "project"
                     self.assertTrue((project / ".git").exists())
                     self.assertTrue((dest / "prompt.txt").is_file())
+                    for name in ("answer-1.txt", "report"):
+                        self.assertEqual((dest / name).exists(), (case / name).exists(), name)
                     self.assertEqual(int(git(project, "rev-list", "--all", "--count")), commits)
                     self.assertEqual(git(project, "status", "--porcelain") == "", "uncommitted" not in folders)
                     self.assertEqual((dest / "skills/validate-plan/SKILL.md").is_file(), not folders & ARM_FOLDERS)
@@ -86,11 +88,19 @@ class CaseTest(unittest.TestCase):
                 self.assertTrue(text.startswith("# Plan\n\n## Phase workflow\n"))
                 self.assertTrue(text.endswith("\n\n## Tasks\n"))
 
+    def test_phase_workflow_is_inserted_at_the_end_of_a_plan(self):
+        # The last line of the file, without a line break after it.
+        self.write_case("workflow", {"01-main-plan/docs/plan.md": "# Plan\n\n<!-- insert: phase-workflow -->"})
+        text = (make_case.build("workflow", self.tmp / "run") / "project/docs/plan.md").read_text()
+        self.assertTrue(text.startswith("# Plan\n\n## Phase workflow\n"))
+        self.assertNotIn("<!-- insert", text)
+        self.assertTrue(text.endswith(".\n"))
+
     def test_branches_report_and_placeholders(self):
         self.write_case("branches", {
             "01-plan-one/one.txt": "1\n", "02-phase-side/side.txt": "2\n", "03-plan-two/two.txt": "3\n",
             "checkout.txt": "phase/side\n", "prompt.txt": "Base: @commit:00@\n",
-            "report/report.md": "Base: @commit:01@\n",
+            "answer-1.txt": "Yes.\n", "report/report.md": "Base: @commit:01@\n",
         })
         dest = make_case.build("branches", self.tmp / "run")
         project = dest / "project"
@@ -102,6 +112,7 @@ class CaseTest(unittest.TestCase):
             sha = (dest / path).read_text().removeprefix("Base: ").strip()
             self.assertRegex(sha, r"\A[0-9a-f]{40}\Z")
             self.assertEqual(sha, git(project, "rev-parse", revision).strip())
+        self.assertEqual((dest / "answer-1.txt").read_text(), "Yes.\n")
         self.assertFalse((project / "report").exists())
 
     def test_uncommitted_change_of_the_same_size_is_seen(self):
