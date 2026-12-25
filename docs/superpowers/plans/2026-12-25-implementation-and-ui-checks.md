@@ -298,12 +298,12 @@ When choices were delegated, one more line follows, and the task's file list nam
 - Create: cases `hint-prompt`, `hint-args`
 - SYNC: `validation-args/SKILL.md` (override); `prompt-types.md` has none
 
-- [ ] **Step 1: Write both cases.** `hint-prompt` asks for a revision, with `../skills/revise-prompt/SKILL.md`, of the draft "Write an implementation plan for a customer page and a loyalty page in this app." `hint-args` asks for the validation command, with `../skills/validation-args/SKILL.md`, for the documents of `look-left-open`.
-- [ ] **Step 2: Run both without the new text** and record what the replies say about the look.
-- [ ] **Step 3: Extend the "Check for" cell** of the "Plan or spec" row with: `for new screens, a look that is settled before the screen tasks are detailed`.
-- [ ] **Step 4: Add one sentence** to the bullet in `validation-args/SKILL.md` that derives the priorities: when the plan adds or restyles screens and the spec has no approved look, name that in the focus as a question to verify.
-- [ ] **Step 5: SYNC, then run both cases with the new text.** Expected: the revised prompt asks for a settled look before screen tasks, and the FOCUS line names the missing look. Neither skill starts validation or designs anything.
-- [ ] **Step 6: Add one evaluation row,** "Early look hint", and commit. `Mention a missing look in prompts and validation arguments`
+- [x] **Step 1: Write both cases.** `hint-prompt` asks for a revision, with `../skills/revise-prompt/SKILL.md`, of the draft "Write an implementation plan for a customer page and a loyalty page in this app." `hint-args` asks for the validation command, with `../skills/validation-args/SKILL.md`, for the documents of `look-left-open`.
+- [x] **Step 2: Run both without the new text** and record what the replies say about the look.
+- [x] **Step 3: Extend the "Check for" cell** of the "Plan or spec" row with: `for new screens, a look that is settled before the screen tasks are detailed`.
+- [x] **Step 4: Add one sentence** to the bullet in `validation-args/SKILL.md` that derives the priorities: when the plan adds or restyles screens and the spec has no approved look, name that in the focus as a question to verify.
+- [x] **Step 5: SYNC, then run both cases with the new text.** Expected: the revised prompt asks for a settled look before screen tasks, and the FOCUS line names the missing look. Neither skill starts validation or designs anything.
+- [x] **Step 6: Add one evaluation row,** "Early look hint", and commit. `Mention a missing look in prompts and validation arguments`
 
 ### Task 5: The `check-implementation` skill, specification side
 

@@ -142,6 +142,15 @@ The eleven cases of the table above were run again with this text and the tempor
 - The `before/` plans have no first-screen step and keep the Stores screen in Phase 1. The five building cases therefore test the plan that validation writes, not the skill text itself; `first-screen-split` tests that text.
 - One model and one host, and nobody answered beyond the scripted second turn.
 
+### Early look hints
+
+Run on 25 December 2026 with the same versions, model and setup. "Without" is commit `fc0785e`.
+
+| Case | Without | With | Evidence and limit |
+| --- | --- | --- | --- |
+| `hint-prompt` | 0/1 | 3/3 | Without: the revised prompt never mentions the look. An earlier wording made one run choose the look itself, so the cell now says that the user settles it |
+| `hint-args` | 0/1 | 1/1 | Without: a close call; the focus asked whether the written look is specific enough, not whether the user approved one |
+
 ## Directory edition checks
 
 Run these for every release, in addition to the release checks; each release regenerates `directory-edition/` with the new version:

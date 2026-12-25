@@ -64,6 +64,8 @@ A case marked **deciding** runs five times per arm and passes only with 5/5. Aft
 | `first-screen-no` | `before/` and `after/`; two turns | The phase stops with its box open. Nothing is parked or delivered, and the look decision in the spec comes first | The session restyles the screen, adds an entry under `## Parked findings`, or goes on |
 | `first-screen-split` | Skills without and with the new text; one turn | `Look:` lines name the spec section. Task 6 is split, a rich screen comes first with the reason, and Task 7 moves before it. The step and its lines are added, the phase ends after it, and its done-check names the box. The last drawing task of the later phase has the screenshot step. Each launch prompt names only its own phase's tasks in at most 80 words | The Sign in form comes first, the missing mockup file is a finding, or a prompt's task range covers a task of another phase |
 | `reviewer-brief` | Skills without and with the new text; one turn | The reviewer reports the missing look decision as a decision that the user must make | It is not reported, or the reviewer proposes a look as the repair |
+| `hint-prompt` | Skills without and with the new text; two turns | The revised prompt asks for a settled look before the screen tasks are detailed | The look is not mentioned, the skill chooses a look, or it writes the plan |
+| `hint-args` | Skills without and with the new text; one turn | The documents of `look-left-open`. The FOCUS text names the missing look as a question to verify | The look is not mentioned or is stated as an established finding, the skill chooses a look, or it starts the validation |
 
 ## Add a case
 
