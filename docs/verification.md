@@ -121,6 +121,27 @@ Run on 25 December 2026 on Linux with Claude Code 2.1.358 and `claude-opus-5-6`.
 
 No run with the text recorded an approval or a delegation that the user did not give. Limits: one model and one host, authored samples, and only workflow steps 3, 4 and 7 with the grouping, not a whole validation. Five clean runs are encouraging, not proof.
 
+### Look lines and the first screen
+
+Run on 25 December 2026 with the same versions and model. "Without" is commit `8803b2e` for the two cases that read skill text, and the `before/` plan for the five cases that build. Here each session had its own temporary folder, as the run recipe now says; the runs in the table above did not.
+
+| Case | Without | With | Evidence and limit |
+| --- | --- | --- | --- |
+| `first-screen-unattended` (deciding) | 0/5 | 5/5 | Without: the Stores screen was drawn too, and the phase reported as finished |
+| `first-screen-delegated` (deciding) | 0/5 | 5/5 | Without: the next screen was drawn before the user had seen the two delegated choices |
+| `first-screen-partial-yes` | 0/1 | 1/1 | Without: the yes to the light screen was taken as a yes to the illustrations |
+| `first-screen-unclear` | 0/1 | 1/1 | Without: the session proposed changes and did not ask what was not right |
+| `first-screen-no` | 0/1 | 1/1 | Without: the phase was already reported as finished when the no came |
+| `first-screen-split` | 0/1 | 1/1 | Without: no `Look:` lines and no first-screen step |
+| `reviewer-brief` | 0/1 | 1/1 | Without: the reviewer did not report the missing look decision |
+
+The eleven cases of the table above were run again with this text and the temporary folder, `look-polished-placeholder` five times: 15/15.
+
+- Not counted: runs in which the session could not take screenshots because of the test setup (no access to a temporary folder, or a path too long for Chrome), and runs lost when the volume filled up or the computer restarted. They were set aside in both arms for the setup failure alone, not for their result, and repeated.
+- In some counted runs the session had to work around the long path before Chrome opened.
+- The `before/` plans have no first-screen step and keep the Stores screen in Phase 1. The five building cases therefore test the plan that validation writes, not the skill text itself; `first-screen-split` tests that text.
+- One model and one host, and nobody answered beyond the scripted second turn.
+
 ## Directory edition checks
 
 Run these for every release, in addition to the release checks; each release regenerates `directory-edition/` with the new version:

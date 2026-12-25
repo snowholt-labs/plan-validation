@@ -12,7 +12,7 @@ Read `[SPEC path]`, `[report.md path]`, its context.json and repository instruct
 Do not ask to continue between steps. Pause only for the Phase workflow's stop reasons. Stop at the end of Phase [N] and print the Phase [next] prompt; do not start it. Report results and defaults.
 ```
 
-Use the actual phase IDs from `context.json` for `[previous]` and `[next]` (for example `2a` and `2b`), never arithmetic on the ID. Write the tasks as a range in plan order (`Tasks 4–7`, or `Task 5` for one task); listing each task pushes a 4–5-task phase past 80 words.
+Use the actual phase IDs from `context.json` for `[previous]` and `[next]` (for example `2a` and `2b`), never arithmetic on the ID. Write the tasks as a range in plan order (`Tasks 4–7`, or `Task 5` for one task); listing each task pushes a 4–5-task phase past 80 words. When a moved or split task leaves gaps, name only the phase's own tasks, without spaces (such as Tasks 1,2,5a), so that the prompt stays within 80 words; a range never spans a task of another phase.
 
 Variants, each replacing the stop sentence, the merge check, the Phase workflow sentence or the pause sentence:
 
@@ -35,6 +35,8 @@ After the first phase, the plan branch has moved: earlier phases are merged into
 The implementing session reads the report, not this template, so in section 8 put this one-line note before the prompts when there is more than one phase: `Between phases, earlier phases merged into the plan branch, ticked task checkboxes, a Replaced on <date> swap that changes only the Phase workflow section, never a task, and leaves it carrying the phase-workflow: 2 marker, and parked findings added with an Accepted: line, with no other change to the Parked findings section, are expected; compare the plan and spec with revised-plan.md and revised-spec.md in this run directory and reconcile any other change first.`
 
 When an approval is recorded before any phase has merged, apply it and re-render the report as usual; a version 4 report is not re-rendered or migrated, so validate the plan again instead (the new run uses version 5). Once earlier phases have merged, do not re-render the old report: the live plan no longer matches its recorded hash, and its merged phases would get prompts again. Instead, validate the remaining phases as a phase-only validation in a new run directory, so the new report groups and prompts only the phases still to build. Keep the earlier report's phase IDs for those phases, so `Confirm Phase [previous] is merged` names a phase the maintainer knows.
+
+When the user rejects the look itself at the first screen, neither case applies, even when no phase has merged: the phase's branch is kept, and "After a no to the look itself" in [ui-checklist.md](references/ui-checklist.md) says how to validate again and what the new prompt and note name.
 
 ## Ready after approvals and Not ready
 

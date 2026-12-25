@@ -1,6 +1,6 @@
 # User interface checklist
 
-What a plan must settle before screens are built. "Step" and "section" numbers name the workflow steps in `SKILL.md` and the sections of the report.
+What a plan must settle before screens are built, and how the user sees the first one before the others. "Step" and "section" numbers name the workflow steps in `SKILL.md` and the sections of the report.
 
 ## When it applies
 
@@ -11,7 +11,7 @@ A scope with a UI has one of two sizes:
 | Size | When | What applies |
 |---|---|---|
 | New look work | It adds a screen or a section of the product, or changes how an existing one looks | Everything in this file |
-| Small UI change | It works inside an existing screen and keeps its look | Only the checklist rows that the change touches, never row 8. The existing screen is the look, so ask nothing about it. A changed label usually touches no row |
+| Small UI change | It works inside an existing screen and keeps its look | Only the checklist rows that the change touches, never row 8, and no `Look:` line or first-screen step. The existing screen is the look, so ask nothing about it. A changed label usually touches no row |
 
 When a scope has both, use the first size for the new or restyled screens and the second for the rest. A link or button added to an existing screen in its present style is a small UI change. Name the size used, and why, in section 5.
 
@@ -47,6 +47,66 @@ None of these is a look decision, also when the spec says that it is approved:
 - a screen to follow, without a sign that the user approved it and when;
 - visual details "left to the builder", or a wish such as "clean and modern".
 
+## Look lines
+
+In new look work, every task that draws something carries a line under its file list: `Look: <spec section>, <reference>`, then what has to match, such as colours, type and order.
+
+- The section is the one that holds the look decision. The reference is the approved mockup or the approved existing screen. For plain on purpose, the line names the section only.
+- The reference must open in a fresh session: a file in the repository, or a running page with its address.
+- When the approved mockup is not in the repository, the line names the section only. The missing file is no finding as long as the section holds every part of the look or records it as delegated; for a part that it lacks, ask only about that part. The user's own copy of the mockup serves only for their comparison.
+- When choices were delegated, the lines of the tasks after the first screen also name the file that records what the user approved, `<spec name>-approved-look.md` beside the spec. That file does not exist before the user's yes, which is no finding.
+
+## First screen
+
+In new look work, with any of the three forms of look decision, the user sees one finished screen before the other screens are drawn. Validation prepares this in step 4. It never shows a screen and never ticks the box itself, and no approval of a spec, a plan or a mockup ticks it.
+
+**Choose the screen.** The first screen carries most of the look and can be finished without building another screen first. That is usually the screen people use most, and never a sign-in or settings form when a richer one is possible. Name it in section 5, with the reason and any compromise.
+
+**Split and reorder the tasks.** Put the tasks that the first screen needs before it, and every other task that draws a screen, or changes how one looks, after it.
+
+- When one task draws several screens, split it into the first screen and the rest. Each part gets its own files, tests and commit, and the tests pass after each part. Shared styles that the first screen needs go with it.
+- A split task keeps its number with a letter: Task 5 becomes Task 5a and Task 5b. A moved task keeps its number, so the numbers may run out of order. Change every reference to a split task to the part it means, and every phase table or task range that a split or a move makes wrong.
+- A task may move into another phase of the plan. Phase headings stay as they are.
+- This is the same work in another order, so it needs no approval. Record each split and move in section 5.
+
+**Add the step.** The last task that draws the first screen gets this last step, copied unchanged:
+
+```markdown
+- [ ] **Show the first screen.** The session that runs the plan does this step, not a subagent. Open the finished screen, not a rough version, with real content and with none, at phone and desktop width, in light and dark, and right to left when supported. Show the screenshots, beside the approved look when there is one, with an example of every choice the user delegated that this screen does not show. Wait for the user's yes, and tick this box only after it. If a later fix in this phase changes something the user approved here, untick the box and show the screen again.
+```
+
+Directly under the step, without a blank line, copy these lines unchanged:
+
+```markdown
+  - Only a clear yes ticks the box, and a yes covers only what the user names or was clearly answering about. When it leaves part of the shown look out, keep the box open and ask about the rest. After an unclear answer, such as "can it be better?", ask what is not right yet: the idea, the layout, the colours or the pictures.
+  - No to the screen: fix it within the approved look and show it again.
+  - No to the look itself: stop the phase here. Leave the box open, keep the branch, deliver nothing and park nothing. The look decision in the spec changes first and is merged into this branch. This task and the later ones are then validated again from this branch.
+  - Until the yes, draw no other screen. When a shared style changes, other screens get only what keeps them working and their tests passing. Keep screenshots of the running app outside the repository, and never commit them.
+```
+
+When the spec records delegated choices, add this line after them, with the name of the spec file in place of `<spec name>`, and name the new file in the task's file list:
+
+```markdown
+  - The box stays open until the yes covers every delegated choice. Then write each choice, the approved value or reference (a value, a file in the repository, or a running page whose address may be committed; never a screenshot or a local path outside the repository), the user's words and the date to `<spec name>-approved-look.md` beside the spec, and commit it with this phase. Before that, the file does not exist.
+```
+
+**End the phase there.** The phase that holds the first screen ends right after that task, as [phase-grouping.md](phase-grouping.md) says. Two cases differ:
+
+- The scope has only one screen: the step stays, and no extra phase is needed.
+- The first screen cannot be delivered on its own: the stop stays inside the phase, before the first task that draws another screen. Say why in section 5.
+
+**Later screens.** In each later phase that draws screens, the last task that does so gets this last step: `- [ ] **Show the built screens.** Open every screen that this phase built, and put its screenshots beside the approved look in the end-of-phase report. This is not a stop. Never commit the screenshots.` When the stop stays inside a phase, the rest of that phase gets the step too.
+
+**Rehearsal.** In step 5, do not draw the screens after the first one. While the look decision is pending, do not draw the first one either. Exercise only their logic, data and interfaces, and record that in section 7 as a limit of the rehearsal.
+
+**Validating again.** A ticked "Show the first screen." box in a merged phase settles this section. A later validation of the remaining phases adds no second first-screen step; the `Look:` lines and the step for later screens still apply. A plan that already has the step with an open box keeps that one step.
+
+**After a no to the look itself.** The phase has stopped with its box open, and its finished tasks exist only on its branch. Do this in order:
+
+1. The user makes a new look decision, and the spec changes first. The change lands as the repository's rules define (for a plan branch, a docs PR into it) and is merged into the kept branch.
+2. Validate the tasks from the first screen on again, as a phase-only validation, from the worktree of the kept branch. The rehearsal starts from that branch. The phase's base is the merge base of the branch and its target branch after the merge in item 1, not the branch tip, so that the reviews and the PR also cover the tasks finished before the stop. Untick the steps of the first-screen task that the new look asks to do again. Keep the phase IDs.
+3. In the new report, the repository path in the first prompt is the worktree of the kept branch. The note before the prompts also names that branch and the phase's base commit, and says that the phase continues on the branch. A report with one phase has no such note, so write this as a line of its own.
+
 ## Checklist
 
 | # | Item | Before the build | It fails when |
@@ -80,9 +140,10 @@ In step 3, decide the size, then check the look decision and the rows. In step 4
 | Anything that creates the first record in row 6 | A pending approval, because a way to create it is new scope. Its menu has only these three options: add the way to create it, launch with prepared data, or leave the part out until data exists |
 | A task that opens the screens as row 7 says | Add the step to the tasks that draw them. Section 5 |
 | Parts of the look that a mockup already approved for its look shows, but the spec does not list | Copy them into the spec. Section 5. Ask about a part that the mockup does not show only when the spec neither holds it nor records it as delegated, as the look menu says for option 1 |
+| `Look:` lines, the first-screen step with its lines, the step for later screens, the split and the order of the tasks | Add them as "Look lines" and "First screen" say. Section 5, no approval. While the look decision is pending, do the split, the order and the steps, and write the `Look:` lines and the line for delegated choices when the answer settles the look |
 | A look decision (row 8) | A pending approval with the menu below. Never choose colours, type or a look yourself |
 
-A pending approval on row 6 or 8 goes in section 6 with its own decision ID. Every task that draws an affected screen depends on it, so its phase waits as a whole, and so does every later phase, also one without a UI. Tasks in earlier phases do not wait for it. Say this cost in the menu, and name the phases that wait. A read-only request gets the same findings and approvals, and no change to the documents.
+A pending approval on row 6 or 8 goes in section 6 with its own decision ID. Every task that draws an affected screen depends on it, so its phase waits as a whole, and so does every later phase, also one without a UI. Tasks in earlier phases do not wait for it. Say this cost in the menu, and name the phases that wait. A read-only request gets the same findings and approvals, and no change to the documents. Section 5 then names the first screen and, unless the plan already has the first-screen step, says that the plan has no stop after it.
 
 ### The look menu
 
@@ -103,9 +164,9 @@ With option 1, two more things go in the same question:
 - Only a reply that picks one of the options, or describes one of the three forms, decides the look. "Fine", "go ahead", "go with your recommendations" or an approval of the plan does not: the decision stays pending, and the final reply says what is still needed.
 - Quote only what the user wrote. For a picked option, record which option was chosen and the date; never give the text of an option as the user's words.
 - **Option 1:** copy the colours, type and focal points that the mockup shows into the look decision. Take the idea and the direction only from the words of the user or the spec, never from the mockup. The user's words about the look are a part like any other: they stay pending when the reply does not answer that request, and a reply that there is nothing to add answers it.
-- **Parts that the mockup does not show:** record a part as delegated only when the reply says so, with that answer or in the user's own words. Write in the spec which parts are delegated, the date, and that the session that builds them proposes values and shows them to the user with the first finished screen. Write no values for them. Delegated parts do not hold back the phase.
+- **Parts that the mockup does not show:** record a part as delegated only when the reply says so, with that answer or in the user's own words. Write in the spec which parts are delegated, the date, and that the session that builds them proposes values and shows them to the user at the first-screen step. Write no values for them. Delegated parts do not hold back the phase.
 - A part that the reply does not answer stays pending under the same decision ID, and its phases wait. Never record it as delegated, and never fill it in from the mockup's other colours, from another screen or from the existing styles.
 - **Option 2:** the decision stays pending until a mockup is approved for its look.
 - **Option 3:** when the reply names no screen and the menu did not suggest exactly one, the decision stays pending until the user names it.
 - **Options 3 and 4:** write the form into the spec with everything that form asks for, and the date of the reply.
-- After an answer that settles the look, check rows 1 to 7 again for the screens it covers.
+- After an answer that settles the look, check rows 1 to 7 again for the screens it covers, and add what "Look lines" and "First screen" still ask for. The settled decision does not tick the first-screen box.

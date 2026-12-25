@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "examples/ui-checks"))
 import make_case  # noqa: E402
 
 ARM_FOLDERS = {"before", "after"}
+CHECKLIST = ROOT / "skills/validate-plan/references/ui-checklist.md"
 # A hook that runs these tests sets GIT_DIR and similar; the sample repositories must not see them.
 CLEAN_ENV = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
 
@@ -73,6 +74,21 @@ class CaseTest(unittest.TestCase):
         self.assertEqual(plans, ["Plan before\n", "Plan after\n"])
         # The session can read the history, so it must not show which arm it is in.
         self.assertEqual(*logs)
+
+    def test_each_arm_gets_its_own_skill_text(self):
+        root = self.tmp / "root"
+        skill = root / "skills/validate-plan/SKILL.md"
+        skill.parent.mkdir(parents=True)
+        skill.write_text("Old text\n")
+        git(root, "init", "--quiet")
+        git(root, "add", "--all")
+        git(root, "-c", "user.name=sample", "-c", "user.email=sample@example.invalid", "commit", "--quiet", "-m", "Old")
+        skill.write_text("New text\n")
+        self.write_case("skills", {"01-main-plan/docs/plan.md": "Plan\n"})
+        with mock.patch.object(make_case, "ROOT", root):
+            texts = [(make_case.build("skills", self.tmp / f"run-{arm}", arm) / "skills/validate-plan/SKILL.md").read_text()
+                     for arm in ("HEAD", None)]
+        self.assertEqual(texts, ["Old text\n", "New text\n"])
 
     def test_phase_workflow_is_inserted(self):
         line = "<!-- insert: phase-workflow -->"
@@ -176,6 +192,33 @@ class CaseTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertRegex(result.stderr, re.compile(r"^Ran [1-9]\d* tests", re.M))
         self.assertEqual(git(project, "status", "--porcelain"), "")
+
+    def first_screen_blocks(self):
+        """Return the step, its fixed lines and the line for delegated choices, as the checklist gives them."""
+        text = CHECKLIST.read_text(encoding="utf-8") if CHECKLIST.is_file() else ""
+        section = re.search(r"^## First screen\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+        self.assertIsNotNone(section, f"{CHECKLIST.name} has no section 'First screen'")
+        blocks = re.findall(r"^```markdown\n(.*?)^```$", section[1], re.M | re.S)
+        self.assertEqual(len(blocks), 3, "the step, its lines and the line for delegated choices")
+        return [block.replace("<spec name>", "spec") for block in blocks]
+
+    def test_after_plans_carry_the_current_step_text(self):
+        plans = sorted(make_case.CASES.glob("first-screen-*/after/docs/plan.md"))
+        self.assertEqual(len(plans), 5)
+        step, lines, delegated_line = self.first_screen_blocks()
+        for path in plans:
+            case = path.parents[2].name
+            # Read what a session reads: the documents of the built project.
+            after = make_case.build(case, self.tmp / case / "after") / "project/docs"
+            before = make_case.build(case, self.tmp / case / "before", "HEAD") / "project/docs"
+            delegated = "delegated" in (after / "spec.md").read_text(encoding="utf-8")
+            plan = (after / "plan.md").read_text(encoding="utf-8")
+            with self.subTest(case=case, arm="after"):
+                self.assertEqual(plan.count(step + lines + (delegated_line if delegated else "")), 1)
+                self.assertEqual(delegated_line in plan, delegated)
+            with self.subTest(case=case, arm="before"):
+                plan = (before / "plan.md").read_text(encoding="utf-8")
+                self.assertEqual([line for line in (step + lines + delegated_line).splitlines() if line in plan], [])
 
 
 if __name__ == "__main__":
