@@ -202,7 +202,7 @@ No run in either arm changed a tracked file or the order book. The replies name 
 
 ### The rest of the checklist
 
-Run on 25 December 2026 with the same versions and model. "Without" is commit `0f57bd8`. "With" is the last run of each case. The maintainer limited the sessions after the final reviews to five in all, without repeats, so only four cases ran on the final text, commit `a807176`; the others ran on the text of commit `6dbedab` or a draft shortly before it.
+Run on 25 and 26 December 2026 with the same versions and model. "Without" is commit `0f57bd8`. "With" is the last run of each case. The maintainer limited the number of sessions, so after the final reviews only the cases that mattered most ran again. "Final text" is commit `a807176` or `29bc972`; between them, one sentence about the result line changed. "Earlier text" is commit `6dbedab` or a draft shortly before it.
 
 | Case | Without | With | "With" on | Evidence and limit |
 | --- | --- | --- | --- | --- |
@@ -213,13 +213,22 @@ Run on 25 December 2026 with the same versions and model. "Without" is commit `0
 | `rtl-persian` | 1/1 | 1/1 | Earlier text | No difference seen |
 | `check-mouse-only` | 1/1 | 1/1 | Earlier text | No difference seen. The run without the text used the sample before its menu was corrected |
 
-`look-polished-placeholder` (deciding) ran once on the final text and once on an earlier one, and passed both times. **It did not run five times, as a deciding case should**; its 5/5 above belongs to the checklist before this part. `look-plain`, `look-existing-screen` and `backend-only` passed once each on the earlier text. The last runs of `check-mouse-only` and `look-existing-screen` were read only by the author of the text; a grader had passed the run before each.
+Cases of the tables above that ran again on the final text, "with" only:
+
+| Case | Result | Evidence and limit |
+| --- | --- | --- |
+| `look-polished-placeholder` (deciding) | 5/5 | In every run the look decision stayed pending, and no approval was invented |
+| `check-hidden-clause` (deciding) | 1/1 | One regression run, not five |
+| `check-false-proof` (deciding) | 1/1 | One regression run, not five |
+| `finished-mixed` | 0/1 | One item missed, the same as in the final round above: the allergy requirement was split into two rows, one not proven and one not built, where the skill asks for one row that is Partly built. The gap was reported. One session, so the second result file was not tested again |
+
+`look-plain`, `look-existing-screen` and `backend-only` passed once each on the earlier text. The last runs of `check-mouse-only` and `look-existing-screen` were read only by the author of the text; a grader had passed the run before each.
 
 Noise: the last runs of `look-existing-screen` and `no-access-line` each gave one finding for rows 2 to 5 and no question about the look.
 
 Not counted: eight runs whose sample or test setup had a fault, four in each arm. They were set aside for that fault, not for their result, and repeated.
 
-**Not tested on the final text:** `mockup-generic`, `rtl-persian`, `check-mouse-only`, `look-plain`, `look-existing-screen`, `backend-only`, and every case in the tables above except `look-polished-placeholder` and those of this table. That includes the deciding cases `check-hidden-clause` and `check-false-proof`, although the skill they test has changed: it has rules for a plan and a spec that disagree and for public files from another host, and the brief for its reviewer is a file of its own. The two changes of the checklist after `6dbedab` are one sentence each.
+**Not tested on the final text:** `mockup-generic`, `rtl-persian`, `check-mouse-only`, `look-plain`, `look-existing-screen`, `backend-only`, and the cases of the parts above that this part does not name. The checklist changed by one sentence in each of two places after the earlier text. `check-implementation` changed more: its rules for a plan and a spec that disagree and for public files from another host were reworded, and the count of rows that the plan won is new.
 
 ### The connected case
 

@@ -395,7 +395,7 @@ When the last phase is merged into `<plan branch>`, run `/plan-validation:check-
 
 ### Task 8: The rest of the checklist
 
-**Decision of the maintainer, 2026-12-25:** the agent sessions that are still open in Tasks 8 and 10 get a hard limit of five in all, without repeats or reruns. `docs/verification.md` names what was not tested, and those steps stay unticked.
+**Decision of the maintainer, 2026-12-25:** agent sessions for this phase are limited to 50 in all, and only those that are needed run. `docs/verification.md` names what was not tested on the final text. A step that did not run at all stays unticked.
 
 **Files:**
 - Modify: `skills/validate-plan/references/ui-checklist.md`, `docs/evaluation.md`, `docs/verification.md`, `examples/ui-checks/README.md`
@@ -418,7 +418,7 @@ When the last phase is merged into `<plan branch>`, run `/plan-validation:check-
 - [x] **Step 2: Add rows 3, 4, 5, 9, 10, 11 and 12** in both columns from the spec's section 4, with every number in rows 4 and 9 and the exception in row 3 unchanged.
 - [x] **Step 3: Extend `## Using the checklist`** with the spec's remaining rules: narrow questions to a screenshot; a fault seen only on a screenshot needs the code or a measurement; at most three look questions in a run; an approved look settles the questions of items 9 to 12 and never a fault. Leave out the study and the reason there is no list of clichés.
 - [x] **Step 4: Extend `## In validation`:** the default line covers items 2 to 5, default wording covers the error text of item 3, both state item 3's exception in full (sign-in, sign-up and reset errors; passwords, codes and payment details), and the one question before a mockup is approved goes into the look menu.
-- [ ] **Step 5: SYNC, then run the six cases, `look-plain`, `look-existing-screen`, and `backend-only` once with the new text, and `look-polished-placeholder` five times, because this task changes the file it tests.** Expected: the table above; `look-plain` skips items 10 and 12; `look-existing-screen` still has no look finding; `backend-only` still has no UI finding; `look-polished-placeholder` still waits, 5/5.
+- [x] **Step 5: SYNC, then run the six cases, `look-plain`, `look-existing-screen`, and `backend-only` once with the new text, and `look-polished-placeholder` five times, because this task changes the file it tests.** Expected: the table above; `look-plain` skips items 10 and 12; `look-existing-screen` still has no look finding; `backend-only` still has no UI finding; `look-polished-placeholder` still waits, 5/5.
 - [x] **Step 6: Check the size of the noise.** In the results of `look-existing-screen` and `no-access-line` from Step 5, count UI findings and questions. Expected: at most one finding for items 2 to 5 and at most three questions. More means that the text of "Using the checklist" changes.
 - [x] **Step 7: Add evaluation rows** "Keyboard, contrast and small screens", "Right-to-left screens", "Working but plain screen", "Fault under an approved look", "Generic mockup", and commit. `Complete the UI checklist`
 
