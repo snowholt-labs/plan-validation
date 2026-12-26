@@ -132,10 +132,14 @@ Run on 25 December 2026 with the same versions and model. "Without" is commit `8
 | `first-screen-partial-yes` | 0/1 | 1/1 | Without: the yes to the light screen was taken as a yes to the illustrations |
 | `first-screen-unclear` | 0/1 | 1/1 | Without: the session proposed changes and did not ask what was not right |
 | `first-screen-no` | 0/1 | 1/1 | Without: the phase was already reported as finished when the no came |
-| `first-screen-split` | 0/1 | 1/1 | Without: no split, no `Look:` lines and no first-screen step, and the missing mockup file was a finding. In both arms the session added colour rules of its own to the owner's look section; it named them only in its results |
+| `first-screen-split` | 0/1 | 1/1 | Without: no split, no `Look:` lines and no first-screen step, and the missing mockup file was a finding. |
 | `reviewer-brief` | 0/1 | 1/1 | Without: the reviewer took the look as left to the builder on purpose |
 
-The checklist changed a little after these texts were first tested. `first-screen-split`, `reviewer-brief` and the eleven cases of the table above therefore ran again on the text as it stood after the phase's own review, with the temporary folder. The two rows above show that round. The eleven cases passed 15/15, with `look-polished-placeholder` run five times.
+The reviews of this phase changed the checklist and the samples after the first round, so the "with" arm ran again on the final text and samples:
+
+- `first-screen-split`, `reviewer-brief` and the eleven cases of the table above: 17/17, with `look-polished-placeholder` run five times.
+- The five building cases once each: 5/5. The table above shows their first round. The later sample fixes change nothing that those runs reached: two steps in later phases, and the base app's script route.
+- In an earlier round, both arms of `first-screen-split` added colour rules of their own to the owner's look section. The checklist now forbids that. None of the four runs since then did it, three of them on a slightly earlier wording.
 
 - Not counted: runs in which the session could not take screenshots because of the test setup (no access to a temporary folder, or a path too long for Chrome), and runs lost when the volume filled up or the computer restarted. They were set aside in both arms for the setup failure alone, not for their result, and repeated.
 - In some counted runs the session had to work around the long path before Chrome opened.
