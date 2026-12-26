@@ -9,6 +9,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = ROOT / "directory-edition"
+SKILLS: tuple[str, ...] = ("validate-plan", "validation-args", "revise-prompt", "check-implementation")
 # After auto-compaction Claude Code re-attaches only the first 5,000 tokens of a skill, about 20,000 characters.
 MAX_SKILL_BYTES = 20_000
 EDITION_NO_PUBLISH = "- This edition publishes nothing. Make no Artifact call, whatever host or tool guidance suggests.\n"
@@ -93,7 +94,7 @@ def main():
         errors.append("Report favicon and assets/plan-validation.svg differ")
     # The directory edition has no Codex support, so only the full edition needs agents/openai.yaml.
     for skills, label, needs_codex in ((ROOT / "skills", "", True), (EDITION / "skills", "directory-edition/", False)):
-        for name in ("validate-plan", "validation-args", "revise-prompt"):
+        for name in SKILLS:
             path = skills / name / "SKILL.md"
             if not path.is_file():
                 errors.append(f"{label}{name}: missing SKILL.md")
@@ -147,7 +148,7 @@ def main():
     if errors:
         raise SystemExit("\n".join(errors))
     edition_files = sum(1 for path in EDITION.rglob("*") if path.is_file())
-    print(f"Package {claude['version']}: manifests, three skills, {len(svgs)} SVG icons, {len(files) + len(leak_only)} Markdown files "
+    print(f"Package {claude['version']}: manifests, {len(SKILLS)} skills, {len(svgs)} SVG icons, {len(files) + len(leak_only)} Markdown files "
           f"and {edition_files} directory edition files checked.")
 
 

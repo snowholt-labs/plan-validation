@@ -44,6 +44,16 @@ For **Ready after approvals**, phases run in order, so a waiting phase holds bac
 
 For **Not ready**, use one short remediation prompt instead of phase prompts. Name the blocker and point to the same documents/report/context for its evidence, permissions and required checks. Include `Do not start dependent implementation.` Use no `implement`, `implements` or `implementing` (also with a `re` or `re-` prefix), except right after `not`, `cannot`, `n't` (straight or curly apostrophe) or `never` on the same line (such as `Do not implement`), or inside a backtick-quoted absolute path with no spaces (a path that starts with `/` needs a first segment without a colon and, without a file extension, a second segment, so a quoted slash command such as `/feature-dev:implement` or `/implement/` is not a path; a quoted span with spaces is text, except a PLAN or SPEC path, or this run's `report.md` or `context.json`, quoted exactly). Preserve these rules for historical reports without rewriting their saved prompts.
 
+## The check after the last phase
+
+When the plan's last phase has a prompt in this report, section 8 names the check of the finished work. Write this line once, unfenced, after the done-check lines and before the between-phases note, when there is one, and the prompts:
+
+```text
+When the last phase is merged into `<plan branch>`, run `/plan-validation:check-implementation` there: PLAN: "<absolute path>" SPEC: "<absolute path>" REPORT: "<absolute path of report.md>".
+```
+
+`<plan branch>` is the branch that the phases are delivered to. Write the command as the user's host invokes it; this is the form for Claude Code. Leave the line out of a Not ready report, of a report whose last phase waits, and of a validation that stops before the plan's last phase. It is never part of a prompt.
+
 ## Suggested effort
 
 Before the fenced prompts, add one line suggesting a reasoning effort for the next sessions (implementation or remediation), with a short reason; one line covers all phases. For example: `Suggested effort: medium. Two small tasks with focused tests.` Recommend the lowest level that fits: low for documentation-only or mechanical edits, medium for routine tasks with clear tests, and high for migrations, security boundaries, concurrency or several dependent phases. Suggest a higher host-specific level only when the evidence shows high would not be enough. This is advice: the user sets the effort in their host. Do not put it inside the prompt, set it in skill metadata or require it.

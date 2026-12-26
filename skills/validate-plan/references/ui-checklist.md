@@ -1,6 +1,6 @@
 # User interface checklist
 
-What a plan must settle before screens are built, and how the user sees the first one before the others. "Step" and "section" numbers name the workflow steps in `SKILL.md` and the sections of the report.
+What a plan must settle before screens are built, how the user sees the first one before the others, and what finished screens are checked for. "Step" and "section" numbers name the workflow steps in the `SKILL.md` of `validate-plan` and the sections of its report. `check-implementation` uses only "When it applies", the forms under "Look decision", "Checklist", "Using the checklist" and "In the implementation check".
 
 ## When it applies
 
@@ -112,13 +112,13 @@ When the spec records delegated choices, add this line after them, with the name
 
 ## Checklist
 
-| # | Item | Before the build | It fails when |
-|---|---|---|---|
-| 1 | Each part that shows data has a decided look for loading, first use, no results and error. First use says what will appear and offers one action | Finding | The plan only says "a table of the user's orders" |
-| 2 | Loading, failed and unknown never look like empty or 0. Stored codes never reach the screen | Finding | The server is down and the card says "0 roles" |
-| 6 | Every shown value names its source, what creates its first record, and what a new user sees on day one | Finding | Cards count roles, and nothing creates a role before launch |
-| 7 | Each screen is opened with no data, one record, and long or awkward real data | Finding when no task does it | Only the full sample data was looked at |
-| 8 | The look decision exists in one of the three valid forms | Finding that needs the user's approval | "Clean, modern and user-friendly" |
+| # | Item | Before the build | After the build | It fails when |
+|---|---|---|---|---|
+| 1 | Each part that shows data has a decided look for loading, first use, no results and error. First use says what will appear and offers one action | Finding | Fault | The plan only says "a table of the user's orders" |
+| 2 | Loading, failed and unknown never look like empty or 0. Stored codes never reach the screen | Finding | Fault | The server is down and the card says "0 roles" |
+| 6 | Every shown value names its source, what creates its first record, and what a new user sees on day one | Finding | Fault | Cards count roles, and nothing creates a role before launch |
+| 7 | Each screen is opened with no data, one record, and long or awkward real data | Finding when no task does it | "Not checked" for each screen nobody opened | Only the full sample data was looked at |
+| 8 | The look decision exists in one of the three valid forms | Finding that needs the user's approval | A stated value that is not followed is a fault. Whether the result is attractive is a question | "Clean, modern and user-friendly" |
 
 In row 1, a screen without controls, such as a display, needs no action; saying what will appear is enough.
 
@@ -126,10 +126,10 @@ In row 6, something creates the first record when the code or a plan task adds i
 
 ## Using the checklist
 
-- The result of a row is one of: passes, finding, question, not checked, does not apply. Say once for the whole scope what does not apply, not for every screen.
-- Judge only what the scope adds or changes. An older problem elsewhere on the screen is at most a question.
-- A finding needs a fix or an answer. A question goes on the watch list; it never blocks and never lowers the verdict. Whether a look is attractive is never a finding.
-- Write one finding for the same gap on several screens. Name the screens in it.
+- The result of a row is one of: passes, finding (before the build) or fault (after it), question, not checked, does not apply. Say once for the whole scope what does not apply, not for every screen.
+- Judge only what the scope adds or changes; after the build, only what the work changed. An older problem elsewhere on the screen is at most a question.
+- A finding or a fault needs a fix or an answer. A question is only asked; it never blocks, and it lowers neither a verdict nor a result line. In validation it goes on the watch list. Whether a look is attractive is never a finding or a fault.
+- Write one finding or fault for the same gap on several screens. Name the screens in it.
 
 ## In validation
 
@@ -173,3 +173,14 @@ With option 1, two more things go in the same question:
 - **Option 3:** when the reply names no screen and the menu did not suggest exactly one, the decision stays pending until the user names it.
 - **Options 3 and 4:** write the form into the spec with everything that form asks for, and the date of the reply.
 - After an answer that settles the look, check rows 1 to 7 again for the screens it covers, and add what "Look lines" and "First screen" still ask for. The settled decision does not tick the first-screen box.
+
+## In the implementation check
+
+The work is finished, so the column "After the build" counts. Check each screen that the plan, the spec or the diff names, and only for what the work changed there. A screen that is named only as the look to follow, and that the work did not change, is for comparison and is not counted. Without a base, judge only what the plan and the spec name; anything else is at most a question. Name the size of the scope in the result.
+
+- Say for each result how it was checked: in the code, on a screenshot, or by using the screen.
+- A fault breaks a row of the checklist or a promise of the spec or the plan. Anything else is at most a question. One cause that breaks several rows is one fault; name the rows in it.
+- **Rows 1 and 2:** follow each state through the code as well: what the screen shows while it waits, and when the answer is an error. A fault that the code confirms needs no screenshot, and it counts even when the spec never mentioned the state. A state that the spec never mentioned is no fault when the screen handles it well.
+- **Row 6:** a plan task no longer counts. The finished code creates the first record, or a person or a system that the documents name already does.
+- **Row 7:** name each screen that nobody opened in this check. For a screen that was opened, name the data states that nobody saw. Neither is a fault.
+- **Row 8:** compare with the values and the order that the look decision, the approved mockup or screen and the approved-look file state. When the spec holds none of the three forms under "Look decision", this row does not apply: say so once, and ask for no decision about finished screens.

@@ -1,0 +1,140 @@
+/* Juniper Street Bakery: butter-yellow walls, damson ink, paper order tags. */
+
+:root {
+  color-scheme: light dark;
+  --wall: #fbe3a4;
+  --paper: #fffdf7;
+  --ink: #3a1630;
+  --ink-soft: #69405a;
+  --damson: #7a2b55;
+  --on-damson: #fff6df;
+  --stripe: #fffaf0;
+  --crust: #d08a3a;
+  --score: #8a4f17;
+  --sugar: #fffaf0;
+  --fruit: #7a2b55;
+  --alarm: #9c2116;
+  --alarm-paper: #ffe9e0;
+  --shade: rgb(90 45 20 / 0.28);
+  --round: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", Quicksand, Nunito, Ubuntu, Calibri, sans-serif;
+  --plain: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "Noto Sans", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wall: #26121f;
+    --paper: #40243a;
+    --ink: #fdedc9;
+    --ink-soft: #dcbccb;
+    --damson: #f4c066;
+    --on-damson: #331428;
+    --stripe: #e9d3a4;
+    --crust: #d9974a;
+    --score: #75400f;
+    --sugar: #fff3d6;
+    --fruit: #b8588a;
+    --alarm: #ffb3a1;
+    --alarm-paper: #571f1c;
+    --shade: rgb(0 0 0 / 0.45);
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 1.0625rem/1.5 var(--plain); }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1, h2, .customer, .shop-name, .pickup { font-family: var(--round); font-weight: 700; line-height: 1.15; }
+ul { list-style: none; }
+main, .shop-name { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+main { padding-bottom: 4rem; }
+:focus-visible { outline: 3px solid var(--damson); outline-offset: 3px; border-radius: 0.5rem; }
+.for-screen-readers { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Drawings */
+.drawings { position: absolute; width: 0; height: 0; }
+.crust { fill: var(--crust); }
+.fruit { fill: var(--fruit); }
+.score, .sugar, .handle, .slats { fill: none; stroke: var(--score); stroke-width: 3; stroke-linecap: round; }
+.sugar { stroke: var(--sugar); stroke-width: 4; }
+.handle { stroke-width: 6; }
+.frame { fill: var(--paper); stroke: var(--alarm); stroke-width: 4; stroke-linejoin: round; }
+.slats { stroke: var(--alarm); }
+
+/* The awning over the shop door. One scallop hangs under each stripe. */
+.awning { filter: drop-shadow(0 3px 3px var(--shade)); }
+.awning::before {
+  --stripe-width: 2.5rem;
+  content: ""; display: block; height: 4.25rem;
+  background: repeating-linear-gradient(90deg, #7a2b55 0 var(--stripe-width), var(--stripe) 0 calc(var(--stripe-width) * 2));
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 1.25rem) no-repeat,
+    radial-gradient(circle at 50% 0, #000 1.22rem, transparent 1.25rem) bottom left / var(--stripe-width) 1.25rem repeat-x;
+}
+.shop-name { padding-top: 1.25rem; font-size: 1.25rem; color: var(--damson); }
+
+/* Page heading and buttons */
+.page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin: 1.5rem 0 2.5rem; }
+h1 { font-size: clamp(2.75rem, 9vw, 4.25rem); letter-spacing: -0.02em; }
+.page-head p { margin-top: 0.35rem; color: var(--ink-soft); }
+.button {
+  min-height: 2.875rem; padding: 0.6rem 1.25rem; border: 0; border-radius: 1.5rem; cursor: pointer;
+  background: var(--damson); color: var(--on-damson); font: 700 1rem/1.2 var(--round);
+}
+.button:hover { background: color-mix(in srgb, var(--damson) 85%, var(--ink)); }
+.button:active { transform: translateY(1px); }
+.button:focus-visible { border-radius: 1.5rem; }
+.button[aria-disabled] { opacity: 0.6; cursor: progress; }
+
+/* One pickup day: the date and what to bake beside its order tags */
+.day { display: grid; grid-template-columns: 13rem 1fr; gap: 1.5rem 2.5rem; }
+.day + .day { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 3px dotted color-mix(in srgb, var(--ink) 30%, transparent); }
+.day-label { min-width: 0; overflow-wrap: anywhere; align-self: start; position: sticky; top: 1.5rem; }
+.weekday { display: block; font-size: 1.9rem; }
+.date { font: 1.0625rem/1.4 var(--plain); color: var(--ink-soft); }
+.day-label h3 { margin-top: 1.1rem; font: 700 1rem/1.5 var(--round); }
+.to-bake { color: var(--ink-soft); }
+
+/* A paper order tag with cut corners and a hole for the string */
+.tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.1rem; filter: drop-shadow(0 2px 2px var(--shade)); }
+.ticket {
+  display: flex; gap: 0.9rem; min-height: 7.75rem; padding: 1.1rem 1.1rem 1.2rem 2.6rem; background: var(--paper);
+  clip-path: polygon(1.3rem 0, 100% 0, 100% 100%, 1.3rem 100%, 0 calc(100% - 1.6rem), 0 1.6rem);
+  mask: radial-gradient(circle at 1.25rem 50%, transparent 0.42rem, #000 0.46rem);
+}
+.ticket svg { flex: none; width: 4rem; height: 4rem; }
+.ticket-text { min-width: 0; overflow-wrap: anywhere; }
+.pickup { font-size: 1.6rem; color: var(--damson); font-variant-numeric: tabular-nums; }
+.customer { margin-top: 0.3rem; font-size: 1.125rem; }
+.note { margin-top: 0.4rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.4; }
+
+/* Loading, empty and failed */
+.loading-text { margin-bottom: 1.1rem; font: 700 1.125rem/1.4 var(--round); }
+.blank { animation: wait 1.4s ease-in-out infinite alternate; }
+@keyframes wait { from { opacity: 0.75; } to { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .blank { animation: none; opacity: 0.5; } }
+.message { max-width: 34rem; margin: 3rem auto 0; text-align: center; }
+.message svg { width: 11rem; height: 7.4rem; }
+.message h2 { margin-top: 1rem; font-size: 1.75rem; }
+.message p { margin-top: 0.5rem; text-wrap: balance; }
+.message .button { margin-top: 1.25rem; }
+.message-error { padding: 2rem 1.5rem; border: 2px solid var(--alarm); border-radius: 1rem; background: var(--alarm-paper); }
+.message-error h2 { color: var(--alarm); }
+
+@media (max-width: 46rem) {
+  .day { grid-template-columns: 1fr; }
+  .day-label { position: static; }
+  .page-head { margin-bottom: 2rem; }
+}
+
+/* Today: one large number */
+.big-number { font: 700 1.5rem/1.2 var(--round); }
+.big-number strong { display: block; font-size: clamp(6rem, 26vw, 11rem); line-height: 1; color: var(--damson); }
+.pickups { margin-top: 1.5rem; font-size: 1.25rem; overflow-wrap: anywhere; }
+.pickups li { padding-block: 0.5rem; border-top: 3px dotted color-mix(in srgb, var(--ink) 30%, transparent); }
+
+/* Prices and takings: one line for each item or day */
+.amounts { max-width: 34rem; font-size: 1.25rem; }
+.amounts li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; padding-block: 0.6rem; border-top: 3px dotted color-mix(in srgb, var(--ink) 30%, transparent); }
+.amounts span { min-width: 0; overflow-wrap: anywhere; }
+.amounts strong { color: var(--damson); font-variant-numeric: tabular-nums; }
+.amounts small { flex-basis: 100%; font-size: 1rem; color: var(--ink-soft); overflow-wrap: anywhere; }

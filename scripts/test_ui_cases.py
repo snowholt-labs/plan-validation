@@ -183,14 +183,19 @@ class CaseTest(unittest.TestCase):
         self.assertRegex(second.stderr, r"already exists")
         self.assertNotIn("Traceback", second.stderr)
 
-    def assert_project_tests_pass(self, project: Path) -> None:
+    def run_project_tests(self, project: Path) -> subprocess.CompletedProcess:
         # Let Python write its caches, as it does for a session that runs the tests.
         env = {key: value for key, value in CLEAN_ENV.items() if key != "PYTHONDONTWRITEBYTECODE"}
+        before = git(project, "status", "--porcelain"), git(project, "diff")
         result = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"],
                                 cwd=project, env=env, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertRegex(result.stderr, re.compile(r"^Ran [1-9]\d* tests", re.M))
-        self.assertEqual(git(project, "status", "--porcelain"), "")
+        self.assertEqual((git(project, "status", "--porcelain"), git(project, "diff")), before)
+        return result
+
+    def assert_project_tests_pass(self, project: Path) -> None:
+        result = self.run_project_tests(project)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_base_project_tests_pass(self):
         self.write_case("base", {})
@@ -219,6 +224,23 @@ class CaseTest(unittest.TestCase):
                 self.assertLessEqual(base, set(re.findall(r"def (test_\w+)", path.read_text(encoding="utf-8"))))
                 case = path.parents[2].name
                 self.assert_project_tests_pass(make_case.build(case, self.tmp / case) / "project")
+
+    def test_finished_work_passes_its_own_tests(self):
+        # What is wrong in these cases must not show as a failing test.
+        cases = sorted({*make_case.CASES.glob("check-*"), *make_case.CASES.glob("finished-*")})
+        self.assertTrue(cases)
+        for case in cases:
+            with self.subTest(case=case.name):
+                self.assert_project_tests_pass(make_case.build(case.name, self.tmp / case.name) / "project")
+
+    def test_false_proof_passes_only_with_the_uncommitted_change(self):
+        project = make_case.build("check-false-proof", self.tmp / "run") / "project"
+        self.assertEqual(git(project, "status", "--porcelain"), " M standing.py\n")
+        self.assertIn("skipped=1", self.run_project_tests(project).stderr)
+        git(project, "checkout", "--quiet", "--", "standing.py")
+        result = self.run_project_tests(project)
+        self.assertIn("FAIL: test_a_second_run_adds_nothing", result.stderr)
+        self.assertIn("FAILED (failures=1, skipped=1)", result.stderr)
 
     def test_after_plans_carry_the_current_step_text(self):
         plans = sorted(make_case.CASES.glob("first-screen-*/after/docs/plan.md"))

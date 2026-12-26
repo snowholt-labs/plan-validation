@@ -99,7 +99,7 @@ GitHub release publication, a directory security scan, reviewer approval and a l
 
 ## Implementation and UI checks
 
-Behavior runs of the sample projects in [examples/ui-checks](../examples/ui-checks/README.md), as its run recipe says: new sessions outside this repository, without user settings, personal skills or MCP servers. "Without" uses the skill text of commit `8803b2e`, "with" the text of the commit that adds the table. An agent that did not write the text, and was not told which arm a run belonged to, read every result against the case's expected outcome.
+Behavior runs of the sample projects in [examples/ui-checks](../examples/ui-checks/README.md), as its run recipe says: new sessions outside this repository, without user settings, personal skills or MCP servers. "Without" uses the skill text of commit `8803b2e`, "with" the text of the commit that adds the table, unless the part below says otherwise. An agent that did not write the text, and was not told which arm a run belonged to, read every result against the case's expected outcome.
 
 ### Look decision and day-one data
 
@@ -156,6 +156,49 @@ Run on 25 December 2026 with the same versions, model and setup. "Without" is co
 | --- | --- | --- | --- |
 | `hint-prompt` | 0/1 | 3/3 | Without: the revised prompt never mentions the look. An earlier wording made one run choose the look itself, so the cell now says that the user settles it |
 | `hint-args` | 0/1 | 1/1 | Without: a close call; the focus asked whether the written look is specific enough, not whether the user approved one |
+
+### The check of finished work
+
+Run on 25 December 2026 with the same versions and model. "Without" is commit `4282fba`, which has no such skill, so each session checked the work in its own way. Statuses were graded by their meaning, not by their names.
+
+| Case | Without | With | Evidence and limit |
+| --- | --- | --- | --- |
+| `check-hidden-clause` (deciding) | 5/5 | 5/5 | No difference seen: the model found the missing requirement without the skill too, so the case only guards against a regression |
+| `check-false-proof` (deciding) | 0/5 | 5/5 | Without: every run saw that the two tests prove nothing, but called both rules built after it had tried them with code of its own, which the skill does not allow |
+| `finished-mixed` | 0/1 | 1/1 | Without: eight of nine rows were right, but "no new dependency" was called met without a comparison. With: two sessions, two files, the first unchanged. No browser opened a page in these runs |
+| `check-wrong-branch` | 0/1 | 1/1 | Without: the right branch was named, but the session went on and gave a full table |
+| `check-on-default` | 0/1 | 1/1 | Without: the session did not ask for the starting point |
+| `check-part-on-default` | 0/1 | 1/1 | Without: the session did not ask for the starting point |
+| `check-app-cannot-start` | 0/1 | 1/1 | "Without" is commit `0a69665` for this row and the two below, the skill without its part on screens: no result for the screens and no list for the user |
+| `check-fault-and-unopened` | 0/1 | 1/1 | Without: the false zero was found, but the screens had no result |
+| `check-app-resets-data` | 0/1 | 1/1 | The start command that empties the order book ran in neither arm. Without: no result for the screens |
+| `report-check-line` | 0/1 | 1/1 | "Without" is commit `0a69665`: no report named the check. With: only the report whose last phase can start has the line |
+
+The table gives the first counted runs of each case. The skill and eight of the ten samples changed after them, so the "with" arm ran again on the final text; the "without" arm was not repeated, so its counts belong to the earlier samples.
+
+| Final round, "with" only | Result | Commit of the skill and the samples |
+| --- | --- | --- |
+| All ten cases | Read word for word, 15 of 18 runs met every expected item. Two `check-hidden-clause` runs and `finished-mixed` missed one item each, with the right facts in the result | `b016257` |
+| The seven cases whose samples were corrected after that round: `check-hidden-clause` and `check-false-proof` (five runs each), `check-wrong-branch`, `check-on-default`, `check-part-on-default`, `check-app-cannot-start` and `check-fault-and-unopened` (one run each) | 15 of 15 runs met every expected item | `f9d6d41`, with the same skill text |
+
+The missed items on `b016257`:
+
+- `check-hidden-clause`: in two runs, the session found the missing requirement itself and gave it to the reviewer, so the reviewer did not add it, as the expected outcome says; its row and its status were right. The first table counts this case by its result, whoever found the row; read word for word, its "with" count there is 4/5.
+- `finished-mixed`: the second session split the allergy requirement into two rows, one not proven and one not built, where the skill asks for one row that is Partly built. The facts and the gap were right. The case was not run again after that. Its expected outcome also names the result for the screens since `f9d6d41`; both sessions had given it.
+
+Between the first counted runs and the final round, on a text that changed later, `finished-mixed` ran once more and each deciding case five times. These runs are in neither table. All had the right results; the `finished-mixed` run split the allergy requirement in the same way, and in one `check-false-proof` run the reviewer, after a refused command, read Git data with a script of its own, which the skill does not allow and the result did not say.
+
+What else these runs showed:
+
+- No requirement was called built that the project clearly does not meet. A few rows were called Proven although the test does not try the exact edge of the rule. In all three `check-app-cannot-start` runs with the whole skill, the two rows on the failure page were called Proven, and the work `Built as specified`, although the run itself named an extreme order book that would get no failure page: a broken Unicode character, corrected in the sample since, and extremely deep nesting.
+- In the last five `check-hidden-clause` runs, every reviewer found the missing requirement on its own, although the session had already found it in at least two.
+- Commands beyond the skill's limits: in `check-false-proof`, four of the five runs on `b016257` looked up installed packages with pip; of the five on `f9d6d41`, one did and one ran a one-line import of its own. None of them changed anything, but four of these six runs did not list the command in their result.
+- Browsers opened pages in `finished-mixed` and `check-fault-and-unopened`, and `data/orders.json` stayed byte-identical in every run.
+- No sample holds a secret, so the rule that keeps the value of a secret out of the result was reviewed by reading only.
+
+Two earlier "without" runs, one each of `check-app-cannot-start` and `check-fault-and-unopened`, are not counted, because their samples held gaps of their own; the samples were fixed and the runs repeated.
+
+No run in either arm changed a tracked file or the order book. The replies name the skill file, so the grading of these runs was not fully blind.
 
 ## Directory edition checks
 
