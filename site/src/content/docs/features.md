@@ -37,7 +37,7 @@ The result starts with one line, or two for a plan with screens:
 - **Specification:** `Built as specified`, `Gaps found` or `Not fully checked`.
 - **Screens:** `No faults found`, `Faults found` or `Not fully checked`.
 
-When the plan and the specification disagree, the specification wins, unless the plan records a later decision of yours. Write the date beside such a decision: without it, the specification wins. The result names both lines.
+When the plan and the specification disagree, the specification wins, unless the plan records a later decision of yours. Write a date beside such a decision and in the specification: the decision wins only when its date is later. The result names both lines.
 
 Of your project's commands, it runs only tests, done-check commands and the documented command that starts the app on your machine. It asks before anything that could change data. It changes nothing in the repository, fixes nothing and does not repeat a code review. It can miss things, so `Built as specified` is not a guarantee. For when to run it, see [After the last phase](/plan-validation/phased-implementation/#after-the-last-phase).
 
