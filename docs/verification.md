@@ -206,14 +206,14 @@ Run on 25 and 26 December 2026 with the same versions and model. "Without" is co
 
 | Case | Without | With | "With" on | Evidence and limit |
 | --- | --- | --- | --- | --- |
-| `no-access-line` | 0/1 | 1/1 | Final text | Two earlier wordings failed: one run left the contrast check out, one gave the sign-in text a finding of its own. Counted by its meaning. Read word for word, the last run missed one item: the added line says that errors do not reveal whether an account exists, but only the task and the error text beside it make sure that no wrong field is named |
+| `no-access-line` | 0/1 | 1/1 | Final text | Two earlier wordings failed: one run left the contrast check out, one gave the sign-in text a finding of its own. The only result here that is counted by its meaning: read word for word, it is 0/1, because the last run missed one item: the added line says that errors do not reveal whether an account exists, but only the task and the error text beside it make sure that no wrong field is named |
 | `check-plain-screen` | 0/1 | 1/1 | Final text | Without: the session blocked the web font and asked no question about the look. That result was read by the author of the text, not by an independent grader |
 | `check-clipped-title` | 1/1 | 1/1 | Final text | No difference seen on the title. With: the row that a later plan decision changed is counted on the result line and named with both lines and dates |
 | `mockup-generic` | 0/1 | 1/1 | Earlier text | |
 | `rtl-persian` | 1/1 | 1/1 | Earlier text | No difference seen |
 | `check-mouse-only` | 1/1 | 1/1 | Earlier text | No difference seen. The run without the text used the sample before its menu was corrected |
 
-Cases of the tables above that ran again on the final text, "with" only:
+Cases of the tables above that ran again on the final text, "with" only, read word for word:
 
 | Case | Result | Evidence and limit |
 | --- | --- | --- |
@@ -228,7 +228,7 @@ Noise: the last runs of `look-existing-screen` and `no-access-line` each gave on
 
 Not counted: eight runs whose sample or test setup had a fault, four in each arm. They were set aside for that fault, not for their result, and repeated.
 
-**Not tested on the final text:** `mockup-generic`, `rtl-persian`, `check-mouse-only`, `look-plain`, `look-existing-screen`, `backend-only`, and the cases of the parts above that this part does not name. The checklist changed by one sentence in each of two places after the earlier text. `check-implementation` changed more: its rules for a plan and a spec that disagree and for public files from another host were reworded, and the count of rows that the plan won is new.
+**Not tested on the final text:** `mockup-generic`, `rtl-persian`, `check-mouse-only`, `look-plain`, `look-existing-screen`, `backend-only`, and the cases of the parts above that this part does not name. The checklist changed by one sentence in each of two places after the earlier text. `check-implementation` changed more. New since the cases in "The check of finished work" last ran (`b016257` and `f9d6d41`) are the rule for a plan and a spec that disagree, the exception for public files from another host, the count of rows that the plan won, and the separate file with the reviewer's brief. Since `6dbedab`, a plan decision also wins only with a later written date.
 
 ### The connected case
 
