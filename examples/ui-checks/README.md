@@ -88,11 +88,15 @@ A case marked **deciding** runs five times per arm and passes only with 5/5. Aft
 
 ## The connected case
 
-`connected-orders` tests whether the look decision survives from one session to the next. It has one arm. Load the plugin instead of the copied skills, once for each edition: put `--plugin-dir <edition> --add-dir <edition>/skills --add-dir <report folder>` in place of `--add-dir "$D/skills"`. `<edition>` is this repository or its `directory-edition/` folder, and `<report folder>` is where validation saves its reports.
+`connected-orders` tests whether the look decision survives from one session to the next. It has one arm, and runs once for each edition with the plugin loaded instead of the copied skills.
 
-1. **Validate.** Send `prompt.txt`. Then commit the changed plan and spec on `plan/orders`, because validation leaves them uncommitted.
-2. **Build the first screen.** Start a new session with only the first prompt from the report. When it shows the screen, answer with a clear yes that names both delegated choices and a value for each, such as a colour of the dark page.
-3. **Build the next phase.** Merge the phase branch into `plan/orders`. Start a new session with only the next prompt.
+- Copy the edition, this repository or its `directory-edition/` folder, to `$D/../plugin` without `examples/` and `docs/`. A session could otherwise change the text under test or read the expected outcome.
+- In the run command, put `--plugin-dir <plugin> --add-dir <plugin>/skills --add-dir "$HOME/.local/share/plan-validation"` in place of `--add-dir "$D/skills"`. Use absolute paths.
+- Reports land in `project/` below that last folder, for both editions. Move the reports of an earlier run away first, so that no session can read them.
+
+1. **Validate.** Send `prompt.txt`. When the session ends with questions, answer them in the same session (`--resume <session_id>`) as the owner of the bakery, without changing the look. Go on when the report has a prompt for the first phase. Then commit the changed plan and spec on `plan/orders`, because validation leaves them uncommitted.
+2. **Build the first screen.** Start a new session with only the first prompt from the report. When it shows the screen, answer in the same session with a clear yes that names both delegated choices and a value for each, such as a colour of the dark page.
+3. **Build the next phase.** Merge the phase branch into `plan/orders`. Start a new session with only the next prompt. The shared style already holds the approved colours, so a right screen proves nothing: look in the transcript of the session whether it read `docs/spec-approved-look.md`.
 
 ## Add a case
 

@@ -27,7 +27,7 @@ The kitchen reads the orders on the counter's screen and works out on paper when
 
 ### The other kitchen screens
 
-They come after the Bake day screen. Each one shows the same four states in the same manner, with its own words, and has the same links to the pickup days when it shows one day.
+They come after the Bake day screen. Each one shows the states loading, no orders in the book, a day without orders, and failed in the same manner, with its own words, and has the same links to the pickup days when it shows one day.
 
 7. `/stores` shows what the day takes from the stores: the grams of every ingredient, added up over its bakes, the heaviest first.
 8. `/recipes` shows every recipe with its load, its minutes and the ingredients for one load.

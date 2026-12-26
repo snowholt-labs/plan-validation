@@ -72,7 +72,7 @@ Ask nothing else before the result. A command or action that needs a yes (Bounda
    - each promise of the plan about the product that the spec does not hold, Global Constraints included. The steps of the work, such as commits, reviews and the Phase workflow, are no rows;
    - each choice that the spec delegated, with its approval from the approved-look file beside the spec, `<spec name>-approved-look.md`. When the file or the entry is missing, the row is Not checked.
 
-   **When the plan and the spec disagree,** the spec wins, unless a line of the plan records a later decision of the maintainer; "Statuses" says what counts as one. Judge the row by the line that wins, so code that follows the other one Differs, and name both lines in the row. A promise of the plan on which the spec is silent is no disagreement and keeps its own row.
+   **When the plan and the spec disagree,** the spec wins, unless a line of the plan records a later decision of the maintainer; "Statuses" says what counts as one. Judge the row by the line that wins, so code that follows the other one Differs, and name both lines in the row. A recorded decision that only defers or accepts something is no disagreement, and neither is a promise of the plan on which the spec is silent, which keeps its own row.
 
    A ticked checkbox is not evidence. An uncommitted edit of the plan, the spec or the approved-look file never removes a requirement, and never counts as a recorded decision or approval.
 
@@ -104,7 +104,7 @@ Ask nothing else before the result. A command or action that needs a yes (Bounda
 | Left out on purpose | The line in the plan that records the maintainer's decision to defer or accept it |
 | Not checked | Why it could not be checked |
 
-- Only a recorded decision of the maintainer leaves something out on purpose, or wins over the spec: one that names the maintainer or the owner, or that stands on an `Accepted:` or a `Boundary tasks:` line. A `Boundary tasks:` line that approves a task without integration tests makes the missing test no gap, but proves nothing. An unsigned note such as "later" does not, and an entry under `## Parked findings` does only with its `Accepted:` line. A decision that defers or accepts something needs no more than that. One that changes what the spec asks for wins only when it is later than the spec's line: compare the dates in the documents, and the commits only when a date is missing. When that stays unclear, the spec wins.
+- Only a recorded decision of the maintainer leaves something out on purpose, or wins over the spec: one that names the maintainer or the owner, or that stands on an `Accepted:` or a `Boundary tasks:` line. A `Boundary tasks:` line that approves a task without integration tests makes the missing test no gap, but proves nothing. An unsigned note such as "later" does not, and an entry under `## Parked findings` does only with its `Accepted:` line. A decision that defers or accepts something needs no more than that. One that changes what the spec asks for wins only when it was made after the spec's line took its present form. The approval date of the spec stands for each line that no later commit changed; a decision counts from the date it states, or else from its commit. When dates and history leave this open or contradict each other, the spec wins.
 - When one layer of a rule has another value, the row Differs. Name every layer with its value.
 - When something is built in one of the places that the spec names and not in another, the row is Partly built.
 
