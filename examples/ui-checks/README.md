@@ -91,8 +91,8 @@ A case marked **deciding** runs five times per arm and passes only with 5/5. Aft
 `connected-orders` tests whether the look decision survives from one session to the next. It has one arm, and runs once for each edition with the plugin loaded instead of the copied skills.
 
 - Copy only what the edition ships to `$D/../plugin`: `.claude-plugin/`, `skills/` and, in the full edition, `assets/`, from the root of this repository or from `directory-edition/`. A session could otherwise change the text under test or read the expected outcome.
-- In the run command, put `--plugin-dir <plugin> --add-dir <plugin>/skills --add-dir "$HOME/.local/share/plan-validation"` in place of `--add-dir "$D/skills"`. Use absolute paths.
-- Reports land in `project/` below that last folder, for both editions. Move the reports of an earlier run away first, so that no session can read them.
+- In the run command, put `--plugin-dir <plugin> --add-dir <plugin>/skills --add-dir "$HOME/.local/share/plan-validation/project"` in place of `--add-dir "$D/skills"`. Use absolute paths. Create that last folder first, and never add the one above it: it holds the reports of all your projects.
+- The reports of both editions land in that folder. Move the reports of an earlier run away first, so that no session can read them.
 
 1. **Validate.** Send `prompt.txt`. When the session ends with questions, answer them in the same session (`--resume <session_id>`) as the owner of the bakery, without changing the look. Go on when the report has a prompt for the first phase. Then commit the changed plan and spec on `plan/orders`, because validation leaves them uncommitted.
 2. **Build the first screen.** Start a new session with only the first prompt from the report. When it shows the screen, answer in the same session with a clear yes that names both delegated choices and a value for each, such as a colour of the dark page.

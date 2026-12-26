@@ -124,7 +124,7 @@ Put these lines at the top, with the branch and the short HEAD. Start them with 
 | `Not fully checked` | No confirmed fault, but a screen, a data state or an item that applies was not checked |
 | `No faults found` | Every screen was opened, and every data state and every item that applies was checked, without a fault |
 
-Write the counts on the same line, such as `Built as specified: 40 proven, 2 left out on purpose` or `Faults found: 1 confirmed, 2 screens not checked`. Count data states that nobody saw on their own, after the screens.
+Write the counts on the same line, such as `Built as specified: 40 proven (1 by a later plan decision), 2 left out on purpose` or `Faults found: 1 confirmed, 2 screens not checked`. Count data states that nobody saw on their own, after the screens.
 
 - **Opened** means that somebody saw the screen itself in this check. A sign-in, no-access or error page in its place does not open it. A screen that nobody opened counts as not checked, also when tests or the code settle its rows. The same holds for a data state that nobody saw: it counts as not checked on the screens line, also when a test or the code settles its row.
 - **What one side finds counts on the other.** When a screen fault breaks something that the spec or the plan promises, that row is Differs, also when a test passed for it. A checklist item that nobody promised never changes the specification line.
@@ -136,7 +136,7 @@ Write the counts on the same line, such as `Built as specified: 40 proven, 2 lef
 Write in this order:
 
 1. The result lines, with the branch, the short HEAD, the base that was used and why.
-2. What needs attention first: gaps and screen faults, then what is not proven or not checked.
+2. What needs attention first: gaps and screen faults, each row where a line of the plan won over the spec, with both lines and dates, then what is not proven or not checked.
 3. The full table: `# | Requirement | Source | Status | Evidence`. Rows may be grouped by section, but every row stays visible. For a scope with a UI, a second table follows: `Screen | Item | Result | How it was checked`.
 4. The changes nobody asked for, and by name each secret file that the work added or changed, asked for or not.
 5. The commands that ran, with their results, and what was left out.
@@ -144,6 +144,6 @@ Write in this order:
 7. For a scope with a UI, "Look at this yourself": each screen and each data state that nobody opened, and each suspected fault that only a screenshot shows, with its address or how to get there, and what to look for. Such a suspicion counts as an item that was not checked.
 8. One suggested next step. Gaps and faults go to the user, who decides whether they become a task. After it comes the question for a yes, when there is one.
 
-In chat, the result lines come first, word for word, also when the rest is shortened because it is saved. The questions and "Look at this yourself" stay in chat too.
+In chat, the result lines come first, word for word, also when the rest is shortened because it is saved. The rows where the plan won, the questions and "Look at this yourself" stay in chat too.
 
 When `REPORT:` was given, save the same text beside the report as `implementation-check-<short HEAD>.md`, and link it. Never overwrite an earlier check: when that file exists, the next one ends in `-2`, then `-3`. A result that was worked out again after an answer is saved as the next file too. Without a report, or when the report lies inside the repository that is checked, the result stays in chat; say so.
