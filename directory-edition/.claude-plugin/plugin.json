@@ -1,6 +1,6 @@
 {
   "name": "plan-validation",
-  "version": "0.9.3",
+  "version": "0.10.0",
   "description": "Validate plans with focused dependency review and Markdown evidence reports; check finished work against its specification; revise prompts without executing them. Directory edition.",
   "author": {
     "name": "Nariman Jafari (Lumina)",

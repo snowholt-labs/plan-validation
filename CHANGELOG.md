@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.10.0 — 2026-12-26
+
+- New skill `check-implementation`, in both editions. After the last phase is merged, it lists every requirement of the specification with its evidence in the current code and tests, or says what is missing, and for a plan with screens it also checks the finished screens. It changes nothing in the repository and starts only when you invoke it. Of your project's commands it runs only tests, done-check commands and the documented command that starts the app on your machine; anything that could change data needs your explicit yes. It can miss things, so `Built as specified` is not a guarantee.
+- A screen that `check-implementation` opens may load its public fonts, styles and scripts from another host. Every other external service stays off limits, also with a yes.
+- For a plan with new or restyled screens, `validate-plan` now asks you to decide the look before the build: a mockup you approved for its look, an existing screen to follow, or plain on purpose. While that is open, the phases that draw screens wait, and so does every phase after them. Tasks that draw something name the look, and the session that builds shows you the first finished screen and waits for your yes before it draws the others. To make that possible, validation may split or move tasks; section 5 of the report lists each change.
+- Validation also checks a plan with screens for loading, empty and error states, keyboard use, contrast, small screens, right-to-left languages and values that nothing creates on day one. Whether a screen is attractive is only ever a question. A plan without screens gets none of this.
+- When the plan's last phase has a prompt in the report, section 8 names the `check-implementation` command to run after it. `revise-prompt` and `validation-args` point out a look that is still open.
+- Superpowers 7.1.0 hid a plan's Global Constraints from its implementers when the Phase workflow block stood above them. Validation now adds the block directly before the first task. A plan that already has the block keeps it where it is, and the report names a block that sits above Global Constraints.
+- `validate-plan`'s `SKILL.md` was longer than Claude Code keeps after compaction, so later rules could be lost in a long run. Its longer parts moved to `references/`, and `check_package.py` keeps every `SKILL.md` under 20,000 bytes.
+- `examples/ui-checks/` holds small invented sample projects for trying the new behavior. `docs/verification.md` has the results and what was not tested, such as the connected case in the directory edition.
+- The renderer and the report format are unchanged, and saved reports render as before. Upgrading: a manual installation with symlinks needs one more link, for `check-implementation`; the setup guide has the command. The directory edition's known issue (#91) is still open, and Anthropic's plugin directory may refuse 0.10.0, because its text changed.
+
 ## 0.9.3 — 2026-12-15
 
 - Anthropic's plugin directory refused 0.9.2 and named one file, `validate-plan`'s `references/markdown-report.md`, for a "shell command, variable, or character code". Its security scan had passed. The refusal does not say which text matched, so the directory edition now rewords the likely text in that file: home, temporary and drive paths, a file name wildcard, and the dash in two warning lines. Other files may have such text too, so the directory may still refuse 0.9.3.
