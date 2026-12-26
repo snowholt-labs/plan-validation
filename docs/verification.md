@@ -228,7 +228,7 @@ Noise: the last runs of `look-existing-screen` and `no-access-line` each gave on
 
 Not counted: eight runs whose sample or test setup had a fault, four in each arm. They were set aside for that fault, not for their result, and repeated.
 
-**Not tested on the final text:** `mockup-generic`, `rtl-persian`, `check-mouse-only`, `look-plain`, `look-existing-screen`, `backend-only`, and the cases of the parts above that this part does not name. The checklist changed by one sentence in each of two places after the earlier text. `check-implementation` changed more. New since the cases in "The check of finished work" last ran (`b016257` and `f9d6d41`) are the rule for a plan and a spec that disagree, the exception for public files from another host, the count of rows that the plan won, and the separate file with the reviewer's brief. Since `6dbedab`, a plan decision also wins only with a later written date.
+**Not tested on the final text:** `mockup-generic`, `rtl-persian`, `check-mouse-only`, `look-plain`, `look-existing-screen`, `backend-only`, and the cases of the parts above that this part does not name. The checklist changed by one sentence in each of two places after the earlier text. `check-implementation` changed more, both since the cases in "The check of finished work" last ran (`b016257` and `f9d6d41`) and since `6dbedab`; `git diff <commit> -- skills/check-implementation` shows all of it. Among the changes are the rule for a plan and a spec that disagree, the exception for public files from another host and its limits, what counts as not checked, the result line, and the reviewer's brief in a file of its own.
 
 ### The connected case
 
