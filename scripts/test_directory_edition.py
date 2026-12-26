@@ -255,9 +255,15 @@ class CheckEditionTest(unittest.TestCase):
         )
         self.assert_one("frontmatter-fields", "skills/validate-plan/SKILL.md")
 
-    def test_frontmatter_fields_validate_plan_needs_flag(self):
-        write(self.root / "skills/validate-plan/SKILL.md", SKILL.replace("disable-model-invocation: true\n", ""))
-        self.assert_one("frontmatter-fields", "skills/validate-plan/SKILL.md")
+    def test_frontmatter_fields_explicit_only_skills_need_flag(self):
+        for name in ("validate-plan", "check-implementation"):
+            with self.subTest(skill=name), tempfile.TemporaryDirectory() as tmp:
+                self.root = make_edition(Path(tmp))
+                skill = SKILL.replace("name: validate-plan", f"name: {name}")
+                write(self.root / f"skills/{name}/SKILL.md", skill)
+                self.assertEqual(check_edition(self.root), [])
+                write(self.root / f"skills/{name}/SKILL.md", skill.replace("disable-model-invocation: true\n", ""))
+                self.assert_one("frontmatter-fields", f"skills/{name}/SKILL.md")
 
     def test_frontmatter_fields_name_matches_directory(self):
         write(self.root / "skills/revise-prompt/SKILL.md", "---\nname: other\ndescription: x\n---\n")

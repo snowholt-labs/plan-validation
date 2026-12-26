@@ -11,6 +11,14 @@ Validation edits only the named planning documents in the source repository and 
 
 The handoff must preserve actual permissions. A repository can opt into its own branch/review process through its instructions; this package does not impose automatic merges or a fixed `main`/plan-branch strategy.
 
+`check-implementation` is read-only for the repository. Of your project's commands, it runs only tests, done-check commands and the documented command that starts the app on your machine, and it reads what each one does first. Its limits:
+
+- **Only after your yes, for that command or action:** anything that could fill, reset, save, delete or otherwise change data.
+- **Never, not even with a yes:** anything that could install something, use credentials, do something else destructive, or reach production, a shared database or another external service. It signs in nowhere.
+- **One exception:** a screen that it opens may load its public fonts, styles and scripts from another host, as any visitor's browser would, so that host sees the request. It does not open a screen that sends data to another host, measures visitors there, calls an interface there or loads anything else from there when it loads.
+
+The result names what was left out. These limits are instructions to an agent, not a sandbox.
+
 ## A worktree is not a sandbox
 
 A separate Git checkout still runs with the process's access to the machine, network, shared databases and services. Inspect commands before running them. Skip unapproved external calls, production operations, destructive actions and commands requiring secrets. Report the resulting limitation accurately.
@@ -43,6 +51,8 @@ Research never authorizes package downloads, dependency execution/replacement, m
 
 - Renderer tests validate structural and security-related rendering behavior, not the agent's reasoning.
 - A fresh reviewer can miss defects. A Ready verdict is not a guarantee of correctness, security or successful deployment.
+- `check-implementation` can miss a requirement, a gap or a screen fault. `Built as specified` says what it found in one check; it is not a guarantee.
+- The look rules make sure that you decide the look and see a screen early. They cannot make a screen attractive.
 - Rehearsal may duplicate meaningful implementation effort and model cost. No general net savings have been measured.
 - The supplied demonstration is a controlled authored fixture, not an independent evaluation or a real customer result.
 - The public portable workflow has not been benchmarked against a plain review, Superpowers or other tools.

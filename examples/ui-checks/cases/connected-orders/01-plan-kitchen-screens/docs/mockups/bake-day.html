@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Mockup: Bake day</title>
+<style>
+:root {
+  color-scheme: light;
+  --tile: #dde8e4;
+  --grout: #cbdad5;
+  --tray: #fdfefe;
+  --rim: #1f3f8f;
+  --ink: #16233f;
+  --ink-soft: #46557a;
+  --glow: #ffb52e;
+  --on-glow: #16233f;
+  --shade: rgb(22 35 63 / 0.22);
+  --plate: "Avenir Next Condensed", "Roboto Condensed", "Ubuntu Condensed", "Arial Narrow", "Liberation Sans Narrow", sans-serif;
+  --plain: "Avenir Next", "Segoe UI", Ubuntu, "Noto Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; color: var(--ink); font: 1.0625rem/1.5 var(--plain); background-color: var(--tile);
+  background-image: linear-gradient(var(--grout) 2px, transparent 2px), linear-gradient(90deg, var(--grout) 2px, transparent 2px);
+  background-size: 5.5rem 5.5rem;
+}
+h1, h2, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, .plate, .time { font-family: var(--plate); font-weight: 700; line-height: 1.1; }
+a { color: var(--rim); }
+:focus-visible { outline: 3px solid var(--rim); outline-offset: 3px; border-radius: 0.5rem; }
+
+/* The enamel sign over the door */
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding: 0.9rem 1.25rem; background: var(--tray); border-bottom: 5px solid var(--rim); }
+.plate { font-size: 1.375rem; }
+header a { padding: 0.35rem 0; }
+main { max-width: 74rem; margin-inline: auto; padding: 2rem 1.25rem 4rem; }
+h1 { font-size: clamp(2.25rem, 7vw, 3.5rem); text-wrap: balance; }
+
+/* Pickup days */
+.days { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 2rem; }
+.days a { padding: 0.45rem 1rem; border: 2px solid var(--rim); border-radius: 0.7rem; background: var(--tray); color: var(--ink); text-decoration: none; }
+.days a:hover { text-decoration: underline; }
+.days a[aria-current] { background: var(--rim); color: var(--tray); font-weight: 700; }
+
+/* The next thing to do glows like the oven; the trays wait beside it */
+.bench { display: grid; grid-template-columns: 21rem 1fr; gap: 1.75rem; align-items: start; }
+.first { position: sticky; top: 1.25rem; padding: 1.5rem 1.6rem 1.7rem; border-radius: 1.4rem; background: var(--glow); color: var(--on-glow); box-shadow: 0 0 2.75rem color-mix(in srgb, var(--glow) 55%, transparent); }
+.first .time { display: block; font-size: 6.5rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.first h2 { margin-top: 0.4rem; font-size: 2rem; overflow-wrap: anywhere; }
+
+/* An enamel tray: white, with a blue rim */
+.trays { display: grid; gap: 1.1rem; }
+.tray { padding: 1.2rem 1.4rem 1.3rem; border: 4px solid var(--rim); border-radius: 1.4rem; background: var(--tray); box-shadow: 0 3px 5px var(--shade); }
+.tray-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1.25rem; }
+.tray h2 { min-width: 0; font-size: 1.75rem; overflow-wrap: anywhere; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0.9rem 0; }
+.steps li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; }
+.steps .time { display: block; font-size: 1.75rem; font-variant-numeric: tabular-nums; }
+.soft { color: var(--ink-soft); }
+
+@media (max-width: 54rem) {
+  .bench { grid-template-columns: 1fr; }
+  .first { position: static; }
+}
+@media (max-width: 34rem) {
+  .steps li { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <p class="plate">Juniper Street Bakery kitchen</p>
+  <a href="#">Orders at the counter</a>
+</header>
+
+<main>
+  <h1>Bake day, Friday 5 March</h1>
+  <nav class="days" aria-label="Pickup days"><a href="#" aria-current="date">Fri 5 Mar</a> <a href="#">Sat 6 Mar</a> <a href="#">Mon 8 Mar</a></nav>
+  <div class="bench">
+    <section class="first">
+      <p>First into the bowl</p>
+      <span class="time">03:45</span>
+      <h2>Rye loaf</h2>
+      <p>2 pieces in 1 load</p>
+    </section>
+    <ol class="trays">
+      <li class="tray">
+        <div class="tray-head"><h2>Rye loaf</h2><p>2 pieces in 1 load</p></div>
+        <ol class="steps">
+          <li><div>Mix <span class="time">03:45</span></div></li>
+          <li><div>Prove <span class="time">04:10</span></div></li>
+          <li><div>Oven <span class="time">07:10</span></div></li>
+        </ol>
+        <p class="soft">Out by 08:00, first pickup at 08:30</p>
+      </li>
+      <li class="tray">
+        <div class="tray-head"><h2>Cardamom bun</h2><p>24 pieces in 1 load</p></div>
+        <ol class="steps">
+          <li><div>Mix <span class="time">04:25</span></div></li>
+          <li><div>Prove <span class="time">04:45</span></div></li>
+          <li><div>Oven <span class="time">06:15</span></div></li>
+        </ol>
+        <p class="soft">Out by 06:30, first pickup at 07:00</p>
+      </li>
+      <li class="tray">
+        <div class="tray-head"><h2>Butter croissant</h2><p>12 pieces in 1 load</p></div>
+        <ol class="steps">
+          <li><div>Mix <span class="time">05:15</span></div></li>
+          <li><div>Prove <span class="time">05:55</span></div></li>
+          <li><div>Oven <span class="time">08:25</span></div></li>
+        </ol>
+        <p class="soft">Out by 08:45, first pickup at 09:15</p>
+      </li>
+    </ol>
+  </div>
+</main>
+</body>
+</html>

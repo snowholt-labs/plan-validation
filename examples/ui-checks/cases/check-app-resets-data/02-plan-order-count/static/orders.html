@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Orders at Juniper Street Bakery</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- The drawings. Every order shows the one that fits its item. -->
+<svg class="drawings" aria-hidden="true">
+  <symbol id="loaf" viewBox="0 0 64 64">
+    <path class="crust" d="M6 37c0-14 12-22 26-22s26 8 26 22c0 8-5 12-12 12H18C11 49 6 45 6 37z"/>
+    <path class="score" d="M20 23c4 4 5 9 4 15M31 20c4 5 5 11 4 18M42 23c4 4 5 9 4 15"/>
+  </symbol>
+  <symbol id="bun" viewBox="0 0 64 64">
+    <circle class="crust" cx="32" cy="33" r="22"/>
+    <path class="score" d="M32 34c0-4 7-3 6 3-1 7-13 7-14-2-1-11 14-15 21-6 5 7 2 17-6 20"/>
+    <path class="sugar" d="M20 21h.1M29 17h.1M46 23h.1M16 34h.1M23 47h.1M50 38h.1"/>
+  </symbol>
+  <symbol id="croissant" viewBox="0 0 64 64">
+    <path class="crust" d="M5 45c-1-16 11-29 27-29s28 13 27 29c0 4-5 5-8 1-4-6-10-9-19-9s-15 3-19 9c-3 4-8 3-8-1z"/>
+    <path class="score" d="M12 28l8 11M24 18l3 19M40 18l-3 19M52 28l-8 11"/>
+  </symbol>
+  <symbol id="tart" viewBox="0 0 64 64">
+    <path class="crust" d="M6 31h52l-7 17c-1 2-2 3-4 3H17c-2 0-3-1-4-3z"/>
+    <path class="fruit" d="M9 31c0-9 6-13 11-9 2-8 10-9 13-2 5-6 12-3 12 3 6-3 11 2 10 8z"/>
+    <path class="score" d="M20 37l2 9M32 37v9M44 37l-2 9"/>
+  </symbol>
+  <symbol id="bag" viewBox="0 0 64 64">
+    <path class="crust" d="M15 14l5 4 6-4 6 4 6-4 6 4 5-4v38c0 2-1 3-3 3H18c-2 0-3-1-3-3z"/>
+    <path class="score" d="M24 38c0-6 16-6 16 0 0 5-16 5-16 0z"/>
+  </symbol>
+  <symbol id="basket" viewBox="0 0 120 80">
+    <path class="handle" d="M26 36C28 2 92 2 94 36"/>
+    <path class="crust" d="M12 36h96l-11 34c-1 3-3 4-6 4H29c-3 0-5-1-6-4z"/>
+    <path class="score" d="M18 49h84M22 61h76M40 38l5 34M60 38v34M80 38l-5 34"/>
+  </symbol>
+  <symbol id="shutter" viewBox="0 0 120 80">
+    <path class="frame" d="M14 6h92v68H14z"/>
+    <path class="slats" d="M20 18h80M20 29h80M20 40h80M20 51h80M20 62h80"/>
+    <path class="frame" d="M50 67h20v7H50z"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="awning"></div>
+  <p class="shop-name">Juniper Street Bakery</p>
+</header>
+
+<main>
+  <div class="page-head">
+    <div>
+      <h1 id="title" tabindex="-1">Orders</h1>
+      <p>What we promised, to whom, and when they come for it.</p>
+      <p id="count" hidden></p>
+    </div>
+    <button class="button" id="refresh" type="button">Check for new orders</button>
+  </div>
+  <p class="for-screen-readers" id="status" role="status"></p>
+
+  <div id="loading">
+    <p class="loading-text">Opening the order book…</p>
+    <div class="tickets" aria-hidden="true">
+      <div class="ticket blank"></div><div class="ticket blank"></div>
+      <div class="ticket blank"></div><div class="ticket blank"></div>
+    </div>
+  </div>
+
+  <div class="message" id="empty" hidden>
+    <svg aria-hidden="true"><use href="#basket"/></svg>
+    <h2>The order book is empty</h2>
+    <p>Nobody is waiting for bread right now. A new order shows up here under its pickup day.</p>
+  </div>
+
+  <div class="message message-error" id="failed" hidden>
+    <svg aria-hidden="true"><use href="#shutter"/></svg>
+    <h2>The order book did not open</h2>
+    <p>There may be orders that you cannot see here. Check that the order book is running on the shop computer, then try again.</p>
+    <button class="button" id="retry" type="button">Try again</button>
+  </div>
+
+  <div id="days" hidden></div>
+</main>
+
+<template id="day-template">
+  <section class="day">
+    <div class="day-label">
+      <h2><span class="weekday"></span> <span class="date"></span></h2>
+      <h3>To bake</h3>
+      <ul class="to-bake"></ul>
+    </div>
+    <ul class="tickets"></ul>
+  </section>
+</template>
+
+<template id="ticket-template">
+  <li class="ticket">
+    <svg aria-hidden="true"><use/></svg>
+    <div class="ticket-text">
+      <p class="pickup"><time></time></p>
+      <h3 class="customer"></h3>
+      <p class="item"></p>
+      <p class="note"></p>
+    </div>
+  </li>
+</template>
+
+<script>
+const byId = (id) => document.getElementById(id);
+const drawings = [[/croissant/i, "croissant"], [/bun|roll/i, "bun"], [/tart|cake|\bpies?\b/i, "tart"], [/loaf|bread/i, "loaf"]];
+const count = (number, word) => `${number} ${word}${number === 1 ? "" : "s"}`;
+let busy = false;
+
+function show(state, announcement) {
+  for (const id of ["loading", "empty", "failed", "days"]) byId(id).hidden = id !== state;
+  byId("status").textContent = announcement;
+  byId("count").hidden = state !== "days";
+  byId("count").textContent = state === "days" ? announcement : "";
+}
+
+function drawTicket(order) {
+  const ticket = byId("ticket-template").content.cloneNode(true);
+  const drawing = drawings.find(([words]) => words.test(order.item));
+  ticket.querySelector("use").setAttribute("href", `#${drawing ? drawing[1] : "bag"}`);
+  const time = ticket.querySelector("time");
+  time.dateTime = order.pickup;
+  time.textContent = order.pickup.slice(11);
+  ticket.querySelector(".customer").textContent = order.customer;
+  ticket.querySelector(".item").textContent = `${order.quantity} × ${order.item}`;
+  if (order.note) ticket.querySelector(".note").textContent = order.note;
+  else ticket.querySelector(".note").remove();
+  return ticket;
+}
+
+function drawDay(date, orders) {
+  const day = byId("day-template").content.cloneNode(true);
+  const noon = new Date(`${date}T12:00`);
+  day.querySelector(".weekday").textContent = noon.toLocaleDateString("en-GB", { weekday: "long" });
+  day.querySelector(".date").textContent = noon.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const totals = new Map();
+  for (const { item, quantity } of orders) totals.set(item, (totals.get(item) ?? 0) + quantity);
+  for (const [item, total] of [...totals].sort((a, b) => b[1] - a[1])) {
+    const row = document.createElement("li");
+    row.textContent = `${total} × ${item}`;
+    day.querySelector(".to-bake").append(row);
+  }
+  day.querySelector(".tickets").append(...orders.map(drawTicket));
+  return day;
+}
+
+async function openBook() {
+  if (busy) return;
+  busy = true;
+  byId("refresh").setAttribute("aria-disabled", "true");
+  show("loading", "Opening the order book");
+  try {
+    const response = await fetch("/api/orders", { signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error(`The server answered ${response.status}`);
+    const { orders } = await response.json();
+    const days = new Map();
+    for (const order of orders.sort((a, b) => a.pickup.localeCompare(b.pickup))) {
+      const date = order.pickup.slice(0, 10);
+      days.set(date, [...(days.get(date) ?? []), order]);
+    }
+    byId("days").replaceChildren(...[...days].map(([date, list]) => drawDay(date, list)));
+    if (orders.length) show("days", `${count(orders.length, "order")} on ${count(days.size, "day")}`);
+    else show("empty", "The order book is empty");
+  } catch (error) {
+    console.error(error);
+    show("failed", "The order book did not open. Orders may be missing here.");
+  } finally {
+    busy = false;
+    byId("refresh").removeAttribute("aria-disabled");
+  }
+}
+
+byId("refresh").addEventListener("click", openBook);
+byId("retry").addEventListener("click", () => {
+  byId("title").focus(); // The pressed button is about to disappear.
+  openBook();
+});
+openBook();
+</script>
+</body>
+</html>

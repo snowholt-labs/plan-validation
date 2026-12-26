@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Visit us</title>
+<style>
+:root {
+  --page: #ffffff; --soft: #f5f6fb; --ink: #1d2033; --quiet: #565b73; --main: #4b4acf; --main-deep: #7a3fc4; --line: #dfe1ee;
+  --plain: Inter, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 var(--plain); }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: var(--main); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.top { padding: 5.5rem 1.25rem; background: linear-gradient(135deg, var(--main), var(--main-deep)); color: #ffffff; text-align: center; }
+h1 { font-size: clamp(2.25rem, 7vw, 3.5rem); line-height: 1.1; }
+.top p { max-width: 36rem; margin: 1rem auto 2rem; font-size: 1.1875rem; }
+.button { display: inline-block; padding: 0.8rem 1.75rem; border-radius: 0.5rem; background: #ffffff; color: var(--main); font-weight: 700; text-decoration: none; }
+section { max-width: 68rem; margin-inline: auto; padding: 4rem 1.25rem; }
+h2 { margin-bottom: 2rem; font-size: 2rem; text-align: center; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; }
+.card { padding: 2rem; border: 1px solid var(--line); border-radius: 0.75rem; box-shadow: 0 6px 18px rgb(29 32 51 / 0.08); text-align: center; }
+.card svg { width: 3rem; height: 3rem; margin-bottom: 1rem; }
+.card h3 { margin-bottom: 0.5rem; font-size: 1.25rem; }
+.card p { color: var(--quiet); }
+.band { background: var(--soft); }
+.hours { max-width: 26rem; margin-inline: auto; }
+.now { margin-bottom: 1rem; font-weight: 700; text-align: center; }
+.hours li { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; border-bottom: 1px solid var(--line); }
+.find { text-align: center; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Quality you can trust</h1>
+  <p>Fresh products, made with passion. We are here for you, every step of the way.</p>
+  <a class="button" href="#hours">See our hours</a>
+</div>
+<section>
+  <h2>Why choose us</h2>
+  <div class="cards">
+    <div class="card">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#4b4acf"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="4"/></svg>
+      <h3>Top quality</h3><p>Only the best ingredients for the best results.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#4b4acf"/><path d="M24 12v13l9 5" fill="none" stroke="#fff" stroke-width="4"/></svg>
+      <h3>Always fresh</h3><p>New every day, so that you get what you expect.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#4b4acf"/><path d="M24 34S12 27 12 20a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 7-12 14-12 14z" fill="#fff"/></svg>
+      <h3>Friendly service</h3><p>Our team is happy to help you find the right product.</p>
+    </div>
+  </div>
+</section>
+<div class="band" id="hours">
+  <section class="hours">
+    <h2>Our hours</h2>
+    <p class="now">Open until 18:00</p>
+    <ul>
+      <li><span>Monday</span><span>Closed</span></li>
+      <li><span>Tuesday</span><span>07:00 to 18:00</span></li>
+      <li><span>Wednesday, Today</span><span>07:00 to 18:00</span></li>
+      <li><span>Thursday</span><span>07:00 to 18:00</span></li>
+      <li><span>Friday</span><span>07:00 to 18:00</span></li>
+      <li><span>Saturday</span><span>07:00 to 14:00</span></li>
+      <li><span>Sunday</span><span>Closed</span></li>
+    </ul>
+  </section>
+</div>
+<section class="find">
+  <h2>Find us</h2>
+  <p>12 Juniper Street, opposite the school</p>
+  <p><a href="tel:5550147">555 0147</a></p>
+</section>
+</body>
+</html>

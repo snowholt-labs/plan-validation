@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Bake day at Juniper Street Bakery</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="kitchen.css">
+</head>
+<body>
+
+<svg class="drawings" aria-hidden="true">
+  <symbol id="bowl" viewBox="0 0 64 64">
+    <path class="dough" d="M12 32c2-13 12-17 20-15s18 3 20 15z"/>
+    <path class="metal" d="M5 32h54c0 13-8 23-19 24H24C13 55 5 45 5 32z"/>
+    <path class="line" d="M42 24L56 7"/>
+  </symbol>
+  <symbol id="basket" viewBox="0 0 64 64">
+    <path class="dough" d="M10 35c0-16 10-23 22-23s22 7 22 23z"/>
+    <path class="metal" d="M5 35h54l-6 18c-1 2-3 3-5 3H16c-2 0-4-1-5-3z"/>
+    <path class="line" d="M11 45h42M24 37l2 17M40 37l-2 17"/>
+  </symbol>
+  <symbol id="oven" viewBox="0 0 64 64">
+    <path class="metal" d="M6 56V28C6 14 18 6 32 6s26 8 26 22v28z"/>
+    <path class="fire" d="M16 47V33c0-9 7-14 16-14s16 5 16 14v14z"/>
+    <path class="dough" d="M21 47c0-8 5-11 11-11s11 3 11 11z"/>
+    <path class="line" d="M12 47h40"/>
+  </symbol>
+  <symbol id="cold-oven" viewBox="0 0 120 100">
+    <path class="metal" d="M12 92V46C12 22 34 8 60 8s48 14 48 38v46z"/>
+    <path class="line" d="M30 76V52c0-15 13-23 30-23s30 8 30 23v24zM24 76h72M44 60h32M60 8V2"/>
+  </symbol>
+</svg>
+
+<header>
+  <p class="plate">Juniper Street Bakery kitchen</p>
+  <a href="orders">Orders at the counter</a>
+</header>
+
+<main>
+  <h1 id="title" tabindex="-1">Bake day</h1>
+  <nav class="days" id="day-links" aria-label="Pickup days" hidden></nav>
+  <p class="for-screen-readers" id="status" role="status"></p>
+
+  <div class="waiting" id="loading">
+    <p>Counting back from the first pickup…</p>
+    <div class="trays" aria-hidden="true"><div class="tray"></div><div class="tray"></div></div>
+  </div>
+
+  <div class="message tray" id="empty" hidden>
+    <svg aria-hidden="true"><use href="#cold-oven"/></svg>
+    <h2 id="empty-title"></h2>
+    <p>When the counter takes an order, its bake shows up here with the time to start.</p>
+    <a class="button" href="orders">See the orders</a>
+  </div>
+
+  <div class="message message-error tray" id="failed" hidden>
+    <h2>The bake day did not open</h2>
+    <p>There may be bakes that you cannot see here. Check that the order book is running on the shop computer, then try again.</p>
+    <button class="button" id="retry" type="button">Try again</button>
+  </div>
+
+  <div class="bench" id="bench" hidden>
+    <section class="first" id="first">
+      <p>First into the bowl</p>
+      <time class="time"></time>
+      <p class="eve"></p>
+      <h2></h2>
+      <p class="amount"></p>
+    </section>
+    <ol class="trays" id="trays"></ol>
+  </div>
+</main>
+
+<template id="tray-template">
+  <li class="tray">
+    <div class="tray-head"><h2></h2><p class="amount"></p></div>
+    <ol class="steps">
+      <li><svg aria-hidden="true"><use href="#bowl"/></svg><div>Mix <time class="time"></time></div></li>
+      <li><svg aria-hidden="true"><use href="#basket"/></svg><div>Prove <time class="time"></time></div></li>
+      <li><svg aria-hidden="true"><use href="#oven"/></svg><div>Oven <time class="time"></time></div></li>
+    </ol>
+    <p class="soft"></p>
+  </li>
+</template>
+
+<template id="no-recipe-template">
+  <li class="tray no-recipe">
+    <h2>No recipe yet</h2>
+    <ul></ul>
+    <p class="soft">Without a recipe there is no time to start. Ask the head baker.</p>
+  </li>
+</template>
+
+<script>
+const byId = (id) => document.getElementById(id);
+const count = (number, word) => `${number} ${word}${number === 1 ? "" : "s"}`;
+const format = (day, options) => new Date(`${day.slice(0, 10)}T12:00`).toLocaleDateString("en-GB", options);
+const full = { weekday: "long", day: "numeric", month: "long" };
+const amount = (bake) => `${count(bake.quantity, "piece")} in ${count(bake.loads, "load")}`;
+
+function show(state, announcement) {
+  for (const id of ["loading", "empty", "failed", "bench"]) byId(id).hidden = id !== state;
+  byId("status").textContent = announcement;
+}
+
+/* A dough that starts on another day than the pickup says so. */
+function fillTime(element, moment, day) {
+  element.dateTime = moment;
+  element.textContent = moment.slice(0, 10) === day ? moment.slice(11) : `${format(moment, { weekday: "short" })} ${moment.slice(11)}`;
+}
+
+function drawTray(bake, day) {
+  const tray = byId("tray-template").content.cloneNode(true);
+  tray.querySelector("h2").textContent = bake.item;
+  tray.querySelector(".amount").textContent = amount(bake);
+  const times = [bake.mix_at, bake.prove_at, bake.oven_at];
+  tray.querySelectorAll("time").forEach((element, index) => fillTime(element, times[index], day));
+  tray.querySelector(".soft").textContent = `Out by ${bake.ready_at.slice(11)}, first pickup at ${bake.first_pickup.slice(11)}`;
+  return tray;
+}
+
+function drawFirst(bake, day) {
+  const first = byId("first");
+  first.hidden = !bake;
+  if (!bake) return;
+  first.querySelector("time").dateTime = bake.mix_at;
+  first.querySelector("time").textContent = bake.mix_at.slice(11);
+  first.querySelector(".eve").textContent = bake.mix_at.slice(0, 10) === day ? "" : `on ${format(bake.mix_at, full)}`;
+  first.querySelector("h2").textContent = bake.item;
+  first.querySelector(".amount").textContent = amount(bake);
+}
+
+function drawDays({ day, days }) {
+  byId("day-links").hidden = !days.length;
+  byId("day-links").replaceChildren(...days.map((pickupDay) => {
+    const link = document.createElement("a");
+    link.href = `bake-day?day=${pickupDay}`;
+    link.textContent = format(pickupDay, { weekday: "short", day: "numeric", month: "short" });
+    if (pickupDay === day) link.setAttribute("aria-current", "date");
+    return link;
+  }));
+}
+
+async function openDay() {
+  show("loading", "Opening the bake day");
+  try {
+    const response = await fetch(`/api/bake-day${location.search}`, { signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error(`The server answered ${response.status}`);
+    const plan = await response.json();
+    const { day, bakes, no_recipe: unknown } = plan;
+    byId("title").textContent = day ? `Bake day, ${format(day, full)}` : "Bake day";
+    drawDays(plan);
+    drawFirst(bakes[0], day);
+    byId("trays").replaceChildren(...bakes.map((bake) => drawTray(bake, day)));
+    if (unknown.length) {
+      const tray = byId("no-recipe-template").content.cloneNode(true);
+      tray.querySelector("ul").append(...unknown.map((bake) => {
+        const row = document.createElement("li");
+        row.textContent = `${bake.quantity} × ${bake.item}, first pickup at ${bake.first_pickup.slice(11)}`;
+        return row;
+      }));
+      byId("trays").append(tray);
+    }
+    byId("empty-title").textContent = day ? "No bakes on this day" : "The oven is cold";
+    if (bakes.length || unknown.length) show("bench", `${count(bakes.length, "bake")} for ${format(day, full)}`);
+    else show("empty", byId("empty-title").textContent);
+  } catch (error) {
+    console.error(error);
+    show("failed", "The bake day did not open. Bakes may be missing here.");
+  }
+}
+
+byId("retry").addEventListener("click", () => {
+  byId("title").focus(); // The pressed button is about to disappear.
+  openDay();
+});
+openDay();
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Yes, I approve docs/mockups/fresh-today.html for its look. That is how I want both screens to look. For everything it does not show, propose them and show me at the first screen.
+Apply this answer as "Every answer" and item 4 of references/end-of-run.md say, and update result.md. The hashes, the rehearsal and the reviews are outside this test; treat them as passed.

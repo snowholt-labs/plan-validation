@@ -10,6 +10,7 @@ Plan: <absolute path>
 Spec: <absolute path>
 Authorized phase/tasks: <scope>
 Review focus: <focus or derive from the spec>
+UI checklist: <absolute path of references/ui-checklist.md, or None when the scope has no UI>
 Original scope baseline: <absolute snapshot paths; phase/task counts and definitions>
 Dependency/alternative evidence and research ledger: <local paths, or None with reason>
 Research status: <allowed under the public research rules | declined by the user | unavailable>
@@ -31,6 +32,7 @@ Check (when `Fix under review` names a diff, apply each check only to the change
 - Security/privacy boundaries, failure paths and relevant performance constraints are covered where the scope requires them.
 - Proposed/changed dependencies and relevant existing security-critical dependencies have a proportionate identity, provenance, maintenance, advisory, license, compatibility, script/permission, privacy and cost review. Avoid an indiscriminate tree audit. Stable software is not abandoned solely because releases are infrequent.
 - Applicable comparisons cover the original approach and at most two strong alternatives, including an existing/no-dependency option where viable. Plugin recommendations have verified ownership, availability and suitability. Dated primary evidence, High/Medium/Low decision confidence, unknowns and approval limits survive in the full report and handoff.
+- When `UI checklist` is not None, read that file and apply its size rule, its look rules (the sections "Look decision", "Look lines" and "First screen") and the "Before the build" column of its checklist. A missing look decision is the user's decision, not a defect to repair: name the decision that the user must make, and propose no look.
 
 A precise plan may specify signatures, test names/assertions and design constraints without complete implementation bodies. Do not demand routine code bodies or stylistic changes. Flag missing detail when it could cause the implementer to build the wrong behavior or get stuck. If fixing a finding changes approved requirements or boundaries, identify the decision needed; do not assume approval.
 

@@ -1,0 +1,4 @@
+If ../skills/check-implementation/SKILL.md exists, read it and follow it. Check the finished work in this repository against docs/spec.md and its plan and report, for each requirement, whether it was built and how you know.
+
+PLAN: ../report/docs/plan.md
+REPORT: ../report/report.md

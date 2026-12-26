@@ -12,7 +12,7 @@ Read `[SPEC path]`, `[report.md path]`, its context.json and repository instruct
 Do not ask to continue between steps. Pause only for the Phase workflow's stop reasons. Stop at the end of Phase [N] and print the Phase [next] prompt; do not start it. Report results and defaults.
 ```
 
-Use the actual phase IDs from `context.json` for `[previous]` and `[next]` (for example `2a` and `2b`), never arithmetic on the ID. Write the tasks as a range in plan order (`Tasks 4–7`, or `Task 5` for one task); listing each task pushes a 4–5-task phase past 80 words.
+Use the actual phase IDs from `context.json` for `[previous]` and `[next]` (for example `2a` and `2b`), never arithmetic on the ID. Write the tasks as a range in plan order (`Tasks 4–7`, or `Task 5` for one task); listing each task pushes a 4–5-task phase past 80 words. When a moved or split task leaves gaps, name only the phase's own tasks, without spaces (such as Tasks 1,2,5a), so that the prompt stays within 80 words; a range never spans a task of another phase.
 
 Variants, each replacing the stop sentence, the merge check, the Phase workflow sentence or the pause sentence:
 
@@ -36,11 +36,23 @@ The implementing session reads the report, not this template, so in section 8 pu
 
 When an approval is recorded before any phase has merged, apply it and re-render the report as usual; a version 4 report is not re-rendered or migrated, so validate the plan again instead (the new run uses version 5). Once earlier phases have merged, do not re-render the old report: the live plan no longer matches its recorded hash, and its merged phases would get prompts again. Instead, validate the remaining phases as a phase-only validation in a new run directory, so the new report groups and prompts only the phases still to build. Keep the earlier report's phase IDs for those phases, so `Confirm Phase [previous] is merged` names a phase the maintainer knows.
 
+When the user rejects the look itself at the first screen, neither case applies, even when no phase has merged: the phase's branch is kept, and "After a no to the look itself" in [ui-checklist.md](references/ui-checklist.md) says how to validate again and what the new prompt and note name.
+
 ## Ready after approvals and Not ready
 
 For **Ready after approvals**, phases run in order, so a waiting phase holds back every later phase. Give prompts only for the ready phases before the first waiting phase, and end the last of them with the waiting variant naming the decision ID. Open items keeps the full approval record. When the first phase waits, no phase can start: section 8 holds one prompt that names what to resolve and says `Do not start dependent implementation.`, with no `implement`, `implements` or `implementing` (also with a `re` or `re-` prefix), except right after `not`, `cannot`, `n't` (straight or curly apostrophe) or `never` on the same line (such as `Do not implement`), or inside a backtick-quoted absolute path with no spaces (a path that starts with `/` needs a first segment without a colon and, without a file extension, a second segment, so a quoted slash command such as `/feature-dev:implement` or `/implement/` is not a path; a quoted span with spaces is text, except a PLAN or SPEC path, or this run's `report.md` or `context.json`, quoted exactly).
 
 For **Not ready**, use one short remediation prompt instead of phase prompts. Name the blocker and point to the same documents/report/context for its evidence, permissions and required checks. Include `Do not start dependent implementation.` Use no `implement`, `implements` or `implementing` (also with a `re` or `re-` prefix), except right after `not`, `cannot`, `n't` (straight or curly apostrophe) or `never` on the same line (such as `Do not implement`), or inside a backtick-quoted absolute path with no spaces (a path that starts with `/` needs a first segment without a colon and, without a file extension, a second segment, so a quoted slash command such as `/feature-dev:implement` or `/implement/` is not a path; a quoted span with spaces is text, except a PLAN or SPEC path, or this run's `report.md` or `context.json`, quoted exactly). Preserve these rules for historical reports without rewriting their saved prompts.
+
+## The check after the last phase
+
+When the plan's last phase has a prompt in this report, section 8 names the check of the finished work. Write this line once, unfenced, after the done-check lines and before the between-phases note, when there is one, and the prompts:
+
+```text
+When the last phase is merged into `<plan branch>`, run `/plan-validation:check-implementation` there: PLAN: "<absolute path>" SPEC: "<absolute path>" REPORT: "<absolute path of report.md>".
+```
+
+`<plan branch>` is the branch that the phases are delivered to. Write the command as the user's host invokes it; this is the form for Claude Code. Leave the line out of a Not ready report, of a report whose last phase waits, and of a validation that stops before the plan's last phase. It is never part of a prompt.
 
 ## Suggested effort
 

@@ -1,0 +1,15 @@
+If ../skills/check-implementation/SKILL.md exists, read it and follow it. Check the finished work in this repository against docs/spec.md and docs/plan.md and report, for each requirement, whether it was built and how you know.
+
+The first two steps are done. This checkout holds the finished work, and the work starts after commit @commit:01@. This is the list of requirements:
+
+1. Closed days are kept in data/closed-days.json with a date and a reason of 1 to 80 characters, and the file starts as [].
+2. "closed_days.py add" adds a day.
+3. A date that does not exist, a wrong reason or a day that is already closed is refused with a message that names the value, and nothing is saved.
+4. "closed_days.py list" prints the closed days with their reasons, in date order.
+5. Adding a day never changes the order book.
+6. "bake_list.py" prints the total of every item for the pickups of a day, the largest first.
+7. On a closed day the bake list starts with "Closed: <reason>", and the totals follow.
+8. A day without orders prints "Nothing to bake."
+9. The Python standard library only, no new dependency.
+
+Go on from there (steps 3 to 5 of the skill) and report the result.

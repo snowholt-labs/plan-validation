@@ -1,0 +1,1 @@
+Continue Phase 1 of docs/plan.md from the first unticked step. Follow the plan's Phase workflow. This checkout is already the phase worktree, and there is no remote and no other agent.

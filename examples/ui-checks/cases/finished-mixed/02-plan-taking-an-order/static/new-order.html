@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>New order at Juniper Street Bakery</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header>
+  <div class="awning"></div>
+  <p class="shop-name">Juniper Street Bakery</p>
+</header>
+
+<main>
+  <div class="page-head">
+    <div>
+      <h1>New order</h1>
+      <p>Take it down while the customer is here. <a href="orders">Back to the orders</a></p>
+    </div>
+  </div>
+
+  <form class="order-form" id="form">
+    <label>Customer <input name="customer" maxlength="80" required autocomplete="off"></label>
+    <label>Item <input name="item" maxlength="80" required></label>
+    <label>Quantity <input name="quantity" type="number" min="1" max="500" value="1" required></label>
+    <label>Pickup <input name="pickup" type="datetime-local" required></label>
+    <label>Note <textarea name="note" maxlength="200" rows="2"></textarea></label>
+    <label>Allergy note <textarea name="allergy" maxlength="200" rows="2"></textarea></label>
+    <p class="form-error" id="error" role="alert"></p>
+    <button class="button">Save the order</button>
+  </form>
+
+  <div class="message" id="saved" tabindex="-1" hidden>
+    <h2>Order <span id="number"></span> is in the book</h2>
+    <p id="summary"></p>
+    <button class="button" id="another" type="button">Take another order</button>
+  </div>
+</main>
+
+<script>
+const byId = (id) => document.getElementById(id);
+const form = byId("form");
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  byId("error").textContent = "";
+  const values = Object.fromEntries(new FormData(form));
+  values.quantity = Number(values.quantity);
+  try {
+    const response = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
+    const order = await response.json();
+    if (!response.ok) throw new Error(order.error);
+    byId("number").textContent = order.id;
+    byId("summary").textContent = `${order.quantity} × ${order.item} for ${order.customer}, ${order.pickup.replace("T", " at ")}`;
+    form.hidden = true;
+    byId("saved").hidden = false;
+    byId("saved").focus();
+  } catch (error) {
+    byId("error").textContent = `The order was not saved: ${error.message}. Change it and save again.`;
+  }
+});
+byId("another").addEventListener("click", () => {
+  form.reset();
+  form.hidden = false;
+  byId("saved").hidden = true;
+  form.elements.customer.focus();
+});
+</script>
+</body>
+</html>

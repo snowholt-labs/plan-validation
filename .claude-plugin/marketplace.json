@@ -10,7 +10,7 @@
     {
       "name": "plan-validation",
       "source": "./",
-      "description": "Validate plans, review dependencies with recorded research, and revise prompts without execution.",
+      "description": "Validate plans, review dependencies with recorded research, check finished work against its specification, and revise prompts without execution.",
       "version": "0.9.3"
     }
   ]
