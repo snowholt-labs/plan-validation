@@ -174,9 +174,13 @@ Run on 25 December 2026 with the same versions and model. "Without" is commit `4
 | `check-app-resets-data` | 0/1 | 1/1 | The start command that empties the order book ran in neither arm. Without: no result for the screens |
 | `report-check-line` | 0/1 | 1/1 | "Without" is commit `0a69665`: no report named the check. With: only the report whose last phase can start has the line |
 
-The part on screens changed the skill, so `finished-mixed` and the two deciding cases ran again with it: 1/1, 5/5 and 5/5. In that round browsers opened the pages, and `data/orders.json` stayed byte-identical although the app has a form that saves.
+The table gives the first runs of each case. The part on screens and the fixes of the reviews changed the text after most of them, so all ten cases ran again on commit `b016257`, whose skills and samples are the ones in this phase: 18 runs, with the same counts as in the column "With". Browsers opened the pages that the limits allow, and `data/orders.json` stayed byte-identical although one app has a form that saves.
 
-The runs with the part on screens used the text just before its commit. One rule of the checklist, what a fault is, one sentence in the sample `check-app-cannot-start` and the fixes of the phase review are newer than these runs. Two earlier "without" runs, one each of `check-app-cannot-start` and `check-fault-and-unopened`, are not counted, because their samples held gaps of their own; the samples were fixed and the runs repeated.
+Two of these counts rest on a reading, because statuses are graded by their meaning. In `finished-mixed`, the second session split the allergy requirement into two rows, one not proven and one not built, where the expected outcome is one row that is partly built; the facts and the gap are the same, but read word for word this run does not pass. In two of the five `check-hidden-clause` runs, the session itself found the missing requirement before the reviewer did.
+
+Limits seen in these runs: a few rows were called Proven although the test does not try the exact edge of the rule, and four `check-false-proof` runs listed installed packages, which is not among the commands that the skill allows. No requirement that the project does not meet was called built.
+
+Two earlier "without" runs, one each of `check-app-cannot-start` and `check-fault-and-unopened`, are not counted, because their samples held gaps of their own; the samples were fixed and the runs repeated.
 
 No run in either arm changed the project or its order book. The replies name the skill file, so the grading of these runs was not fully blind.
 
