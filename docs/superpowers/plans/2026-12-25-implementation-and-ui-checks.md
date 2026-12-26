@@ -386,12 +386,12 @@ disable-model-invocation: true
 When the last phase is merged into `<plan branch>`, run `/plan-validation:check-implementation` there: PLAN: "<absolute path>" SPEC: "<absolute path>" REPORT: "<absolute path of report.md>".
 ```
 
-- [ ] **Step 1: Add the renderer regression** `test_v5_section8_accepts_the_check_line`, modeled on `test_v5_section8_accepts_done_check_lines`: with the line above and a report path that contains a space, there are still two prompts, no prompt and not `handoff.txt` contains `check-implementation`, and the line appears before `aria-label="Phase plan"`. It passes at once, because the renderer already does this. It guards the assumption the line rests on.
-- [ ] **Step 2: Write the case `report-check-line`:** three short phase tables (every phase ready; the last phase waits; Not ready). The prompt asks for section 8 of each, as `report-contract.md` and `handoff-template.md` say. Run it without the new text.
-- [ ] **Step 3: Change item 8 of `report-contract.md`** in both places that list what section 8 holds, and add the line with its conditions to `handoff-template.md`: only when the plan's last phase has a prompt in this report, so never in a Not ready report, with a waiting last phase, or in a validation that stops earlier. The full edition says to use the invocation of the user's host. The override names only the command above.
-- [ ] **Step 4: Change self-check item 3 of `markdown-report.md`,** so that the line goes away with the done-check lines when a verdict becomes `Not ready`.
-- [ ] **Step 5: SYNC, UNIT, then run the case with the new text.** Expected: the line appears once for the first table and not for the other two.
-- [ ] **Step 6: Add the evaluation row** "Check named in the report", and commit. `Name the implementation check in the report`
+- [x] **Step 1: Add the renderer regression** `test_v5_section8_accepts_the_check_line`, modeled on `test_v5_section8_accepts_done_check_lines`: with the line above and a report path that contains a space, there are still two prompts, no prompt and not `handoff.txt` contains `check-implementation`, and the line appears before `aria-label="Phase plan"`. It passes at once, because the renderer already does this. It guards the assumption the line rests on.
+- [x] **Step 2: Write the case `report-check-line`:** three short phase tables (every phase ready; the last phase waits; Not ready). The prompt asks for section 8 of each, as `report-contract.md` and `handoff-template.md` say. Run it without the new text.
+- [x] **Step 3: Change item 8 of `report-contract.md`** in both places that list what section 8 holds, and add the line with its conditions to `handoff-template.md`: only when the plan's last phase has a prompt in this report, so never in a Not ready report, with a waiting last phase, or in a validation that stops earlier. The full edition says to use the invocation of the user's host. The override names only the command above.
+- [x] **Step 4: Change self-check item 3 of `markdown-report.md`,** so that the line goes away with the done-check lines when a verdict becomes `Not ready`.
+- [x] **Step 5: SYNC, UNIT, then run the case with the new text.** Expected: the line appears once for the first table and not for the other two.
+- [x] **Step 6: Add the evaluation row** "Check named in the report", and commit. `Name the implementation check in the report`
 
 ### Task 8: The rest of the checklist
 

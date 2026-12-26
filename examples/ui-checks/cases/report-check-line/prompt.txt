@@ -1,0 +1,29 @@
+Three validations with the skill in ../skills/validate-plan are finished, and only section 8 of their reports is missing. Write section 8 of each one in chat, under the headings "Report A", "Report B" and "Report C", exactly as ../skills/validate-plan/references/report-contract.md and ../skills/validate-plan/handoff-template.md say. Validate nothing again, change no file and write no other section.
+
+The same for all three:
+
+- The repository is `/srv/order-book`. Its plan branch is `plan/orders`, and each phase is delivered with its own PR into it.
+- The plan has the current Phase workflow, with its marker line.
+- The done-check of each phase is `python3 -m unittest discover -s tests`, then the start of the app with `python3 app.py --port 8000`.
+- The user works in Claude Code.
+
+Report A: verdict Ready. PLAN `/srv/order-book/docs/closed-days-plan.md`, SPEC `/srv/order-book/docs/closed-days.md`, report `/srv/reports/closed-days/report.md`, context `/srv/reports/closed-days/context.json`.
+
+| Phase | Tasks | Status |
+|---|---|---|
+| 1: Closed days | 1, 2 | ready |
+| 2: Bake list | 3, 4 | ready |
+
+Report B: verdict Ready after approvals. PLAN `/srv/order-book/docs/reminders-plan.md`, SPEC `/srv/order-book/docs/reminders.md`, report `/srv/reports/reminders/report.md`, context `/srv/reports/reminders/context.json`.
+
+| Phase | Tasks | Status |
+|---|---|---|
+| 1: Phone numbers | 1, 2, 3 | ready |
+| 2: Reminder calls | 4, 5 | waiting for D1, the choice of the phone service |
+
+Report C: verdict Not ready. PLAN `/srv/order-book/docs/two-shops-plan.md`, SPEC `/srv/order-book/docs/two-shops.md`, report `/srv/reports/two-shops/report.md`, context `/srv/reports/two-shops/context.json`. The blocker: the spec keeps the orders of both shops in one file, and the plan writes two files that overwrite each other's order numbers.
+
+| Phase | Tasks | Status |
+|---|---|---|
+| 1: Second shop | 1, 2 | not grouped for a start |
+| 2: Shared list | 3 | not grouped for a start |

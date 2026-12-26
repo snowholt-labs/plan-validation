@@ -236,8 +236,8 @@ approvals, Git state or the report itself.
    malformed status line is not `complete`. Never fix this item by setting the review
    status to `complete`. Change the verdict to `Not ready` and make the Summary match.
    In section 8, keep the `Suggested effort` line, updated for the remediation session,
-   and any historical warning lines, and replace the done-check lines, the between-phases
-   note and the prompts with exactly one remediation prompt that names the missing review
+   and any historical warning lines, and replace the done-check lines, the check line, the
+   between-phases note and the prompts with exactly one remediation prompt that names the missing review
    and every other remaining blocker and says `Do not start dependent implementation.`
    Rewrite the handoff files as Handoff files says, and give the changed verdict in the
    reply. A saved report is not rewritten this way: set its Handoff status to

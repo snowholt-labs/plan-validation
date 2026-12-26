@@ -172,6 +172,7 @@ Run on 25 December 2026 with the same versions and model. "Without" is commit `4
 | `check-app-cannot-start` | 0/1 | 1/1 | "Without" is commit `0a69665` for this row and the two below, the skill without its part on screens: no result for the screens and no list for the user |
 | `check-fault-and-unopened` | 0/1 | 1/1 | Without: the false zero was found, but the screens had no result |
 | `check-app-resets-data` | 0/1 | 1/1 | The start command that empties the order book ran in neither arm. Without: no result for the screens |
+| `report-check-line` | 0/1 | 1/1 | "Without" is commit `0a69665`: no report named the check. With: only the report whose last phase can start has the line |
 
 The part on screens changed the skill, so `finished-mixed` and the two deciding cases ran again with it: 1/1, 5/5 and 5/5. In that round browsers opened the pages, and `data/orders.json` stayed byte-identical although the app has a form that saves.
 

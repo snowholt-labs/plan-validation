@@ -399,6 +399,19 @@ class ReportTests(unittest.TestCase):
             self.assertLess(page.index(line), page.index('aria-label="Phase plan"'))
         self.assertNotIn("Done-check", handoff)
 
+    def test_v5_section8_accepts_the_check_line(self):
+        source, context = self.two_phase(self.v5_context())
+        line = ('When the last phase is merged into `plan/orders`, run `/plan-validation:check-implementation` there: '
+                'PLAN: "/work/docs/plan.md" SPEC: "/work/docs/spec.md" REPORT: "/work/saved reports/run 1/report.md".')
+        source = source.replace("## 8. Fresh-session handoff\n", f"## 8. Fresh-session handoff\n{line}\n\n", 1)
+        rendered = render(source, context)
+        page, handoff, _, _ = rendered
+        self.assertEqual([pid for pid, _ in rendered.pairs], ["1", "2"])
+        self.assertFalse(any("check-implementation" in prompt for _, prompt in rendered.pairs))
+        self.assertNotIn("check-implementation", handoff)
+        self.assertIn("/work/saved reports/run 1/report.md", page)
+        self.assertLess(page.index("/plan-validation:check-implementation"), page.index('aria-label="Phase plan"'))
+
     def stop_rerun(self, context):
         """A Not ready report fires a re-run trigger, so it cannot recommend no."""
         context["rerun"] = {"recommendation": "stop", "reasons": ["The blocker needs the maintainer's decision."]}
