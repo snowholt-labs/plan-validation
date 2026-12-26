@@ -1,6 +1,6 @@
 # Plan Validation: directory edition
 
-This folder is the directory edition of Plan Validation, a Claude Code plugin with three skills: `validate-plan` reviews, rehearses and revises an implementation plan against its approved specification, `validation-args` prepares the inputs for a validation run, and `revise-prompt` reviews and improves a prompt without executing it. The edition is generated from the full plugin's skill sources, so both editions follow the same validation workflow and the same eight-section report contract.
+This folder is the directory edition of Plan Validation, a Claude Code plugin with four skills: `validate-plan` reviews, rehearses and revises an implementation plan against its approved specification, `validation-args` prepares the inputs for a validation run, `revise-prompt` reviews and improves a prompt without executing it, and `check-implementation` checks finished work against its specification, one requirement at a time, without changing the repository. The edition is generated from the full plugin's skill sources, so both editions follow the same validation workflow and the same eight-section report contract.
 
 ## What this edition leaves out
 

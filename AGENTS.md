@@ -4,7 +4,7 @@ Guidance for coding agents (Codex, Claude Code and others) working in this repos
 
 ## What this is
 
-A dual-host agent plugin (Claude Code plugin + Codex skills) shipping four skills: `validate-plan`, `validation-args`, `revise-prompt` and `check-implementation`. Most of the product is Markdown instructions in `skills/*/SKILL.md` and `skills/validate-plan/references/`. The executable product code is the stdlib-only report renderer, `skills/validate-plan/scripts/render_report.py` with its diagram module `diagrams.py`, and the scripts inlined into generated reports: `skills/validate-plan/assets/report.js` (versions 1–3) and `report-v4.js` (versions 4 and 5).
+A dual-host agent plugin (Claude Code plugin + Codex skills) shipping four skills: `validate-plan`, `validation-args`, `revise-prompt` and `check-implementation`. Most of the product is Markdown instructions in `skills/*/SKILL.md` and the `references/` folders of `validate-plan` and `check-implementation`. The executable product code is the stdlib-only report renderer, `skills/validate-plan/scripts/render_report.py` with its diagram module `diagrams.py`, and the scripts inlined into generated reports: `skills/validate-plan/assets/report.js` (versions 1–3) and `report-v4.js` (versions 4 and 5).
 
 ## Commands
 

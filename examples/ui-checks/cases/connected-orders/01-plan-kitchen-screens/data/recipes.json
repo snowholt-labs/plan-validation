@@ -1,0 +1,60 @@
+[
+  {
+    "item": "Rye loaf",
+    "load": 8,
+    "mix": 25,
+    "prove": 180,
+    "bake": 50,
+    "ingredients": [
+      { "name": "Rye flour", "grams": 480 },
+      { "name": "Water", "grams": 400 },
+      { "name": "Rye sour", "grams": 120 },
+      { "name": "Salt", "grams": 9 }
+    ],
+    "allergens": ["rye"]
+  },
+  {
+    "item": "Cardamom bun",
+    "load": 24,
+    "mix": 20,
+    "prove": 90,
+    "bake": 15,
+    "ingredients": [
+      { "name": "Wheat flour", "grams": 52 },
+      { "name": "Milk", "grams": 28 },
+      { "name": "Butter", "grams": 14 },
+      { "name": "Sugar", "grams": 11 },
+      { "name": "Cardamom", "grams": 1 }
+    ],
+    "allergens": ["wheat", "milk"]
+  },
+  {
+    "item": "Butter croissant",
+    "load": 20,
+    "mix": 40,
+    "prove": 150,
+    "bake": 20,
+    "ingredients": [
+      { "name": "Wheat flour", "grams": 45 },
+      { "name": "Butter", "grams": 25 },
+      { "name": "Milk", "grams": 23 },
+      { "name": "Sugar", "grams": 5 },
+      { "name": "Salt", "grams": 1 }
+    ],
+    "allergens": ["wheat", "milk"]
+  },
+  {
+    "item": "Sourdough loaf",
+    "load": 6,
+    "mix": 30,
+    "prove": 960,
+    "bake": 45,
+    "ingredients": [
+      { "name": "Wheat flour", "grams": 500 },
+      { "name": "Water", "grams": 360 },
+      { "name": "Wheat sour", "grams": 100 },
+      { "name": "Salt", "grams": 10 }
+    ],
+    "allergens": ["wheat"]
+  }
+]

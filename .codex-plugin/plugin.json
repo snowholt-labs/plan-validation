@@ -1,7 +1,7 @@
 {
   "name": "plan-validation",
   "version": "0.9.3",
-  "description": "Validate plans with focused dependency review, recorded public research and complete evidence reports; revise prompts without executing them.",
+  "description": "Validate plans with focused dependency review, recorded public research and complete evidence reports; check finished work against its specification; revise prompts without executing them.",
   "author": {
     "name": "Nariman Jafari (Lumina)",
     "url": "https://github.com/snowholt"

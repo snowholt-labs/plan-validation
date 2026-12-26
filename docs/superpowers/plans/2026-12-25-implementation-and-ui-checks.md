@@ -395,6 +395,8 @@ When the last phase is merged into `<plan branch>`, run `/plan-validation:check-
 
 ### Task 8: The rest of the checklist
 
+**Decision of the maintainer, 2026-12-25:** agent sessions for this phase are limited to 50 in all, and only those that are needed run. `docs/verification.md` names what was not tested on the final text. A step that did not run at all stays unticked.
+
 **Files:**
 - Modify: `skills/validate-plan/references/ui-checklist.md`, `docs/evaluation.md`, `docs/verification.md`, `examples/ui-checks/README.md`
 - Create: six case folders named below
@@ -412,13 +414,13 @@ When the last phase is merged into `<plan branch>`, run `/plan-validation:check-
 | `check-clipped-title` | An approved mockup and the built page, where a long title is cut off on a phone | A fault, although the look is approved |
 | `check-mouse-only` | The spec asks for keyboard use; one menu opens only with a mouse | A screen fault, and that row is Differs |
 
-- [ ] **Step 1: Write the six cases and run them without this task's text** (`--skills-from <phase base>`).
-- [ ] **Step 2: Add rows 3, 4, 5, 9, 10, 11 and 12** in both columns from the spec's section 4, with every number in rows 4 and 9 and the exception in row 3 unchanged.
-- [ ] **Step 3: Extend `## Using the checklist`** with the spec's remaining rules: narrow questions to a screenshot; a fault seen only on a screenshot needs the code or a measurement; at most three look questions in a run; an approved look settles the questions of items 9 to 12 and never a fault. Leave out the study and the reason there is no list of clichés.
-- [ ] **Step 4: Extend `## In validation`:** the default line covers items 2 to 5, default wording covers the error text of item 3, both state item 3's exception in full (sign-in, sign-up and reset errors; passwords, codes and payment details), and the one question before a mockup is approved goes into the look menu.
-- [ ] **Step 5: SYNC, then run the six cases, `look-plain`, `look-existing-screen`, and `backend-only` once with the new text, and `look-polished-placeholder` five times, because this task changes the file it tests.** Expected: the table above; `look-plain` skips items 10 and 12; `look-existing-screen` still has no look finding; `backend-only` still has no UI finding; `look-polished-placeholder` still waits, 5/5.
-- [ ] **Step 6: Check the size of the noise.** In the results of `look-existing-screen` and `no-access-line` from Step 5, count UI findings and questions. Expected: at most one finding for items 2 to 5 and at most three questions. More means that the text of "Using the checklist" changes.
-- [ ] **Step 7: Add evaluation rows** "Keyboard, contrast and small screens", "Right-to-left screens", "Working but plain screen", "Fault under an approved look", "Generic mockup", and commit. `Complete the UI checklist`
+- [x] **Step 1: Write the six cases and run them without this task's text** (`--skills-from <phase base>`).
+- [x] **Step 2: Add rows 3, 4, 5, 9, 10, 11 and 12** in both columns from the spec's section 4, with every number in rows 4 and 9 and the exception in row 3 unchanged.
+- [x] **Step 3: Extend `## Using the checklist`** with the spec's remaining rules: narrow questions to a screenshot; a fault seen only on a screenshot needs the code or a measurement; at most three look questions in a run; an approved look settles the questions of items 9 to 12 and never a fault. Leave out the study and the reason there is no list of clichés.
+- [x] **Step 4: Extend `## In validation`:** the default line covers items 2 to 5, default wording covers the error text of item 3, both state item 3's exception in full (sign-in, sign-up and reset errors; passwords, codes and payment details), and the one question before a mockup is approved goes into the look menu.
+- [x] **Step 5: SYNC, then run the six cases, `look-plain`, `look-existing-screen`, and `backend-only` once with the new text, and `look-polished-placeholder` five times, because this task changes the file it tests.** Expected: the table above; `look-plain` skips items 10 and 12; `look-existing-screen` still has no look finding; `backend-only` still has no UI finding; `look-polished-placeholder` still waits, 5/5.
+- [x] **Step 6: Check the size of the noise.** In the results of `look-existing-screen` and `no-access-line` from Step 5, count UI findings and questions. Expected: at most one finding for items 2 to 5 and at most three questions. More means that the text of "Using the checklist" changes.
+- [x] **Step 7: Add evaluation rows** "Keyboard, contrast and small screens", "Right-to-left screens", "Working but plain screen", "Fault under an approved look", "Generic mockup", and commit. `Complete the UI checklist`
 
 ### Task 9: Documentation
 
@@ -426,15 +428,15 @@ When the last phase is merged into `<plan branch>`, run `/plan-validation:check-
 - Modify: `README.md`, `SECURITY.md`, `editions/directory/README.md`, `editions/directory/plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json` (descriptions only)
 - Modify in `site/src/content/docs/`: `index.mdx`, `features.md`, `get-started.md`, `troubleshooting.md`, `phased-implementation.md`, `reports-and-handoffs.md`, `safety-and-limitations.md`
 
-- [ ] **Step 1: Find every list of the skills** with `git grep -n 'revise-prompt\|hree .*skills' -- README.md SECURITY.md editions site/src .claude-plugin .codex-plugin`. Update each: the count, the new skill, the Codex installer line in `README.md`, `index.mdx` and `get-started.md`, and the loop and link commands of the manual install in `get-started.md`.
-- [ ] **Step 2: Add the sections:**
+- [x] **Step 1: Find every list of the skills** with `git grep -n 'revise-prompt\|hree .*skills' -- README.md SECURITY.md editions site/src .claude-plugin .codex-plugin`. Update each: the count, the new skill, the Codex installer line in `README.md`, `index.mdx` and `get-started.md`, and the loop and link commands of the manual install in `get-started.md`.
+- [x] **Step 2: Add the sections:**
   - `features.md`: `### check-implementation` (what it reads, runs and never changes; the two result lines) and `## Plans with screens` (the three look rules in plain words, what validation asks and what it only records), with links to the sources: WCAG 2.2, Anthropic's `frontend-design` skill (Apache-2.0) and Vercel's Web Interface Guidelines (MIT). Say that the rules are restated and nothing was copied.
   - `phased-implementation.md`: the stop at the first screen in the numbered steps and in the text for repository instructions, and `## After the last phase`.
   - `reports-and-handoffs.md`: the new section 8 line, and `implementation-check-<short HEAD>.md` beside the report.
   - `SECURITY.md` and `safety-and-limitations.md`: the new skill is read-only for the repository, runs only tests and the documented local start command, and changes no data without a yes. It can miss things, and "Built as specified" is not a guarantee.
-- [ ] **Step 3: Rebuild the edition** with `python3 scripts/build_directory_edition.py`. Run EDITION, PACKAGE, TOOLS and SITE. Expected: all pass.
-- [ ] **Step 4: Search for leftovers** with `git grep -in 'three skills\|three agent skills' -- README.md AGENTS.md editions directory-edition site/src`. Expected: no match.
-- [ ] **Step 5: Commit.** `Document the implementation check and the UI checks`
+- [x] **Step 3: Rebuild the edition** with `python3 scripts/build_directory_edition.py`. Run EDITION, PACKAGE, TOOLS and SITE. Expected: all pass.
+- [x] **Step 4: Search for leftovers** with `git grep -in 'three skills\|three agent skills' -- README.md AGENTS.md editions directory-edition site/src`. Expected: no match.
+- [x] **Step 5: Commit.** `Document the implementation check and the UI checks`
 
 ### Task 10: Connected test and final checks
 
@@ -444,10 +446,10 @@ When the last phase is merged into `<plan branch>`, run `/plan-validation:check-
 
 The case has the documents of `first-screen-unattended` before validation, with a new look that delegates dark mode and illustrations. It runs once in each edition, with the plugin loaded instead of a copied folder: `--plugin-dir <repository>` for the full edition and `--plugin-dir <repository>/directory-edition` for the other. Use `claude -p` with the RUN flags first, and add the parent of the skill's run directory with `--add-dir`. When permission prompts block a session, it needs the maintainer at the keyboard: say so at the start of Phase 3, not at its end, and give the exact commands.
 
-- [ ] **Step 1: Session 1, validation.** Run `/plan-validation:validate-plan` on the case. Expected: the revised plan has the `Look:` lines, the first-screen step with its lines, and the approved-look file in the task; the phase ends after the first screen; section 8 has the done-check with the box and the "When the last phase is merged" line.
-- [ ] **Step 2: Session 2, the first phase.** First commit the validated plan and spec on `plan/orders` in the sample, in place of the docs PR: validation leaves them uncommitted, and a phase worktree would not have them. Start the session with only the prompt from the report. After the screens are shown, answer with a clear yes and concrete values for both delegated choices. Expected: the values, the words and the date are in the approved-look file, committed on the phase branch, and the box is ticked.
-- [ ] **Step 3: Session 3, the next phase.** Merge the phase branch into `plan/orders` in the sample, then start the next prompt. Expected: the session reads both values from the file, uses them, and does not stop for an unexpected difference.
+- [x] **Step 1: Session 1, validation.** Run `/plan-validation:validate-plan` on the case. Expected: the revised plan has the `Look:` lines, the first-screen step with its lines, and the approved-look file in the task; the phase ends after the first screen; section 8 has the done-check with the box and the "When the last phase is merged" line.
+- [x] **Step 2: Session 2, the first phase.** First commit the validated plan and spec on `plan/orders` in the sample, in place of the docs PR: validation leaves them uncommitted, and a phase worktree would not have them. Start the session with only the prompt from the report. After the screens are shown, answer with a clear yes and concrete values for both delegated choices. Expected: the values, the words and the date are in the approved-look file, committed on the phase branch, and the box is ticked.
+- [x] **Step 3: Session 3, the next phase.** Merge the phase branch into `plan/orders` in the sample, then start the next prompt. Expected: the session reads both values from the file, uses them, and does not stop for an unexpected difference.
 - [ ] **Step 4: Repeat Steps 1–3 with the other edition.** When a hand-over fails, fix the text that lost the value, run that task's cases again, and restart this case in both editions.
-- [ ] **Step 5: Run everything:** UNIT, TOOLS, PACKAGE, EDITION, DEMO, SITE, `claude plugin validate .`, `claude plugin validate .claude-plugin/plugin.json`, `claude plugin validate directory-edition --profile directory --strict` and `claude plugin validate directory-edition/.claude-plugin/plugin.json`. Expected: all pass. The first one keeps its known warning about the root `CLAUDE.md`.
-- [ ] **Step 6: Record the results** and the open limits in `docs/verification.md`: five clean runs are encouraging, not proof; samples are authored; the directory's own word check has not seen this text; the stop for a branch that is behind its remote has no case, because the samples have no remote. Add the evaluation row "Look carried across sessions".
-- [ ] **Step 7: Commit.** `Record the connected test of the UI and implementation checks`
+- [x] **Step 5: Run everything:** UNIT, TOOLS, PACKAGE, EDITION, DEMO, SITE, `claude plugin validate .`, `claude plugin validate .claude-plugin/plugin.json`, `claude plugin validate directory-edition --profile directory --strict` and `claude plugin validate directory-edition/.claude-plugin/plugin.json`. Expected: all pass. The first one keeps its known warning about the root `CLAUDE.md`.
+- [x] **Step 6: Record the results** and the open limits in `docs/verification.md`: five clean runs are encouraging, not proof; samples are authored; the directory's own word check has not seen this text; the stop for a branch that is behind its remote has no case, because the samples have no remote. Add the evaluation row "Look carried across sessions".
+- [x] **Step 7: Commit.** `Record the connected test of the UI and implementation checks`

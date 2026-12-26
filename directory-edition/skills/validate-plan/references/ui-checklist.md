@@ -27,7 +27,7 @@ New look work needs a look decision in the spec. The user makes it; you only wri
 
 A spec that holds one of these forms passes. Do not ask the user to confirm it again.
 
-A settled look stays as the user settled it. Add to its section only what the user decided or the approved mockup shows. In a new look, ask about a part from the list below that is neither there nor recorded as delegated; never fill it in. When a part is there but leaves out a detail, such as the focus colour on one coloured surface, choose no value: write in the task what has to hold, such as the contrast, and name it in section 5.
+A settled look stays as the user settled it. Add to its section only what the user decided or the approved mockup shows. In a new look, ask about a part from the list below that is neither there nor recorded as delegated; never fill it in. Dark mode when the product has it, a main screen, or the script of a supported language is such a part when the look leaves it out, not a detail. When a part is there but leaves out a detail, such as the focus colour on one coloured surface, choose no value: write in the task what has to hold, such as the contrast, and name it in section 5.
 
 The parts of a new look:
 
@@ -116,20 +116,32 @@ When the spec records delegated choices, add this line after them, with the name
 |---|---|---|---|---|
 | 1 | Each part that shows data has a decided look for loading, first use, no results and error. First use says what will appear and offers one action | Finding | Fault | The plan only says "a table of the user's orders" |
 | 2 | Loading, failed and unknown never look like empty or 0. Stored codes never reach the screen | Finding | Fault | The server is down and the card says "0 roles" |
+| 3 | An error says what happened and what to do next, beside the problem, and keeps what the user typed. Exception: sign-in, sign-up and reset errors do not reveal whether an account exists, and passwords, codes and payment details are not kept or shown again | Finding | Fault | A raw server message, or a cleared form |
+| 4 | Everything works by keyboard, with visible focus and named controls. Text has a contrast of 4.5:1, large text and control edges 3:1, in every mode. Colour is never the only signal. At 320 px nothing scrolls sideways except tables and maps, and zoom stays on. Targets are at least 24 px or have enough free space around them; links inside text are exempt. Motion follows the reduced-motion setting | Finding | Fault | Pale grey hint text, or a menu that opens only with a mouse |
+| 5 | With a right-to-left language only: direction and language are set, spacing uses start and end, phone numbers, links and codes are isolated, and arrows mirror while logos and digits do not. For Persian and Arabic script: no letter spacing, no capitals or fake italics as a signal, a font that has every letter in real weights, dots that are not cut off, a half-space that survives saving, and a stated choice of digits and calendar | Finding | Fault | The full stop sits on the right of a Persian sentence |
 | 6 | Every shown value names its source, what creates its first record, and what a new user sees on day one | Finding | Fault | Cards count roles, and nothing creates a role before launch |
 | 7 | Each screen is opened with no data, one record, and long or awkward real data | Finding when no task does it | "Not checked" for each screen nobody opened | Only the full sample data was looked at |
 | 8 | The look decision exists in one of the three valid forms | Finding that needs the user's approval | A stated value that is not followed is a fault. Whether the result is attractive is a question | "Clean, modern and user-friendly" |
+| 9 | Each main screen has one thing that is clearly seen first. Type sizes step clearly, space inside a group is smaller than between groups, and long text is at least 16 px | Finding when a new look does not name what is seen first. Does not apply to the other two forms | Question | An 18 px title over 16 px text, with the same gap everywhere |
+| 10 | The screen is not lifeless: one deliberate focal element, sections that differ when their jobs differ, a visible answer to hover, press and success, and a look that does not depend only on pictures from the content. Skipped when plain on purpose | Question | Question | Every section has the same weight, and saving changes nothing on the screen |
+| 11 | Finish: nothing overlaps, is clipped or is unreadable with real content. Shadows share one light direction, inner corners are not rounder than outer ones, and depth still shows in dark mode | Not checked | Fault for overlap, clipping and unreadable text. Question for the rest | A title runs under the price on a phone |
+| 12 | The look can be recognized: when the look decision names a distinctive quality, a detail that can be pointed at expresses it, without the product name or logo. Skipped when the look is conventional or plain on purpose | Question, asked before a mockup is approved | Question | The decision says "warm, like a neighbourhood bakery", and nothing on the screen can be named that does it |
 
 In row 1, a screen without controls, such as a display, needs no action; saying what will appear is enough.
 
 In row 6, something creates the first record when the code or a plan task adds it, or when the documents name a person or a system that already can, such as a till that sends every order. A text for the empty case, or a file that somebody could fill by hand, does not create it.
+
+In row 9, what is seen first is a part of the look. When it is missing, ask for it with the other missing parts; never choose it.
 
 ## Using the checklist
 
 - The result of a row is one of: passes, finding (before the build) or fault (after it), question, not checked, does not apply. Say once for the whole scope what does not apply, not for every screen.
 - Judge only what the scope adds or changes; after the build, only what the work changed. An older problem elsewhere on the screen is at most a question.
 - A finding or a fault needs a fix or an answer. A question is only asked; it never blocks, and it lowers neither a verdict nor a result line. In validation it goes on the watch list. Whether a look is attractive is never a finding or a fault.
-- Write one finding or fault for the same gap on several screens. Name the screens in it.
+- Write one finding or fault for the same gap on several screens. Name the screens in it. In validation, everything that the documents leave out on rows 2 to 5, missing error texts included, is one finding for the whole plan. What the spec asks for and no task covers is an ordinary finding about coverage.
+- **Screenshots:** ask narrow questions about a fault that has a place, such as a cut title or two equal main buttons. Do not judge whether a screen is beautiful, warm, modern or right for the brand; only the user can say that. What only a screenshot shows becomes a fault when the code or a measurement confirms it. Until then it goes on the list of what the user should look at.
+- **Questions about the look** (rows 8 to 12): at most three in one run, the most important first. After the build, the user sees them with the screenshots, not among the faults.
+- **An approved look settles the questions of rows 9 to 12** about what it shows. When the user approved a purple gradient, the gradient is no question. After the build, one question of row 12 stays: whether the built screen still shows the quality that the look decision names. An approved look never excuses a fault, such as a price that is cut off on a phone, also when the approved mockup has the same fault.
 
 ## In validation
 
@@ -137,8 +149,8 @@ In step 3, decide the size, then check the look decision and the rows. In step 4
 
 | What is missing | What to do |
 |---|---|
-| Any word on row 2 | Add one line for the whole plan to its Global Constraints, or to the UI tasks when it has none, and the matching checks to those tasks. Record one finding in section 5, and one entry under "Decisions made without your reply". When it would change how something existing behaves, or what data is kept, it is a pending approval |
-| The look or text of a state in row 1 | On a screen whose look is decided, write short default wording for a state that the spec has or that the screen reaches anyway, such as a failed load, with the actions that the screen already has, and record it under "Decisions made without your reply". A new action, promise, factual claim or change in what the user can do is a pending approval |
+| Any word on rows 2 to 5, on row 5 only with a right-to-left language | For the screens that the scope adds or changes, add one line for the whole plan to its Global Constraints, or to the UI tasks when it has none. Add a check for each point of that line, contrast included, to the step of those tasks that opens the screen. Name only what the documents do not cover in their own words, such as keyboard use, contrast, small screens or showing a failure as a failure. When the line says anything about errors, it holds the exception of row 3 in full: sign-in, sign-up and reset errors do not reveal whether an account exists, and passwords, codes and payment details are not kept or shown again. Record one finding for the plan in section 5, not one for each screen or row, and one entry under "Decisions made without your reply". A product choice is a pending approval, on new screens too: which digits or calendar to use when the product has no convention yet, what data is kept, or a change in how something existing behaves |
+| The look or text of a state in row 1, or the text of an error in row 3 | On a screen whose look is decided, write short default wording for a state that the spec has or that the screen reaches anyway, such as a failed load, with the actions that the screen already has, and record it under "Decisions made without your reply". For an error text, write the exception of row 3 beside it in full, as in the line above; a missing error text belongs to the one finding of that line. A new action, promise, factual claim or change in what the user can do is a pending approval |
 | A source or day-one view in row 6 that the code answers and the spec does not say yet | Write it down in the spec. Section 5 |
 | Anything that creates the first record in row 6 | A pending approval, because a way to create it is new scope. Its menu has only these three options: add the way to create it, launch with prepared data, or leave the part out until data exists |
 | A task that opens the screens as row 7 says | Add the step to the tasks that draw them. Section 5 |
@@ -157,10 +169,11 @@ These options replace the options of the menu in step 7: "keep the original appr
 3. **Follow an existing screen.** Recommend it for internal and admin screens. You may suggest a screen by name; the user decides.
 4. **Plain on purpose.** Give the reason that would be recorded.
 
-With option 1, two more things go in the same question:
+With option 1, three more things go in the same question:
 
 - List every part of the look that the mockup does not show and the spec does not hold, such as dark mode, another main screen, the idea or the direction. Offer one answer for all of them: "propose them and show me at the first screen". Say that a part without an answer keeps the phase waiting. A missing state is not such a part; the row 1 line of the table covers it.
 - When the spec quotes no words of the user about the look, ask for them, or whether there is nothing to add.
+- The question of row 12. Look in the mockup for a visible choice that comes from the audience, the purpose or the character of this product. When you find none, or when something prominent looks dated, name what you see and ask whether it is intended, such as "Another product could use this page by changing the photograph and the heading. Is that on purpose?" This question changes no recommendation and holds nothing back: an approval counts without an answer to it. Skip it when the look is conventional or plain on purpose.
 
 ### The answer to the look menu
 
@@ -181,6 +194,11 @@ The work is finished, so the column "After the build" counts. Check each screen 
 - Say for each result how it was checked: in the code, on a screenshot, or by using the screen.
 - A fault breaks a row of the checklist or a promise of the spec or the plan. Anything else is at most a question. One cause that breaks several rows is one fault; name the rows in it.
 - **Rows 1 and 2:** follow each state through the code as well: what the screen shows while it waits, and when the answer is an error. A fault that the code confirms needs no screenshot, and it counts even when the spec never mentioned the state. A state that the spec never mentioned is no fault when the screen handles it well.
+- **Row 3:** follow each error through the code: which text reaches the screen, and what happens to the fields. A sign-in form that names neither field as the wrong one and empties the password is right.
+- **Row 4:** the code can confirm a fault, such as a menu that opens only on hover, a focus outline that is removed, a control without a name, or a contrast worked out from the stated colours. It cannot show that keyboard use passes, and neither can a screenshot: that passes only when somebody used the keyboard in this check, and is not checked otherwise.
+- **Row 5:** read the direction, the language and the isolation of numbers, links and codes in the code of each screen in a right-to-left language.
 - **Row 6:** a plan task no longer counts. The finished code creates the first record, or a person or a system that the documents name already does.
 - **Row 7:** name each screen that nobody opened in this check. For a screen that was opened, name the data states that nobody saw. Neither is a fault.
 - **Row 8:** compare with the values and the order that the look decision, the approved mockup or screen and the approved-look file state. When the spec holds none of the three forms under "Look decision", this row does not apply: say so once, and ask for no decision about finished screens.
+- **Rows 9 to 12:** in new look work whose spec holds none of the three forms, these questions are open. A screen that works but looks plain gets one question that names what is on it, and never a fault.
+- **Row 11:** a browser without a window may lay a page out no narrower than about 500 px and cut the picture off at the right. Text that is cut off only at the edge of such a picture is no fault; the style rules decide.

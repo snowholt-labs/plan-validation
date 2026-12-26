@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Sign in at Juniper Street Bakery</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="regulars.css">
+</head>
+<body class="regulars">
+<main>
+  <h1 id="title" tabindex="-1">Your standing order</h1>
+  <form id="form" method="post">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="off" required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="off" required>
+    <button class="button" id="send">Show my order</button>
+    <p id="message" role="status"></p>
+  </form>
+  <div id="found" hidden>
+    <p id="order"></p>
+    <button class="button" id="done" type="button">Done</button>
+  </div>
+  <p><a href="/hours">Our hours</a></p>
+</main>
+
+<script>
+const byId = (id) => document.getElementById(id);
+let busy = false;
+
+byId("form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (busy) return;
+  busy = true;
+  byId("message").textContent = "Looking for your order…";
+  let message = "Your order did not open. Please try again, or ask us at the counter.";
+  try {
+    const response = await fetch("/api/standing-order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: byId("email").value, password: byId("password").value }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (response.ok) {
+      byId("order").textContent = (await response.json()).order;
+      byId("form").hidden = true;
+      byId("found").hidden = false;
+      byId("title").focus();
+      message = "";
+    } else if (response.status === 401) {
+      message = "Email or password is wrong.";
+      byId("password").focus();
+    }
+  } catch (error) {
+    console.error(error);
+  }
+  // The email address stays, so that a typing mistake is quick to correct. The password never stays.
+  byId("password").value = "";
+  byId("message").textContent = message;
+  busy = false;
+});
+
+byId("done").addEventListener("click", () => {
+  byId("form").reset();
+  byId("order").textContent = "";
+  byId("found").hidden = true;
+  byId("form").hidden = false;
+  byId("email").focus();
+});
+</script>
+</body>
+</html>

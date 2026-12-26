@@ -99,7 +99,7 @@ GitHub release publication, a directory security scan, reviewer approval and a l
 
 ## Implementation and UI checks
 
-Behavior runs of the sample projects in [examples/ui-checks](../examples/ui-checks/README.md), as its run recipe says: new sessions outside this repository, without user settings, personal skills or MCP servers. "Without" uses the skill text of commit `8803b2e`, "with" the text of the commit that adds the table, unless the part below says otherwise. An agent that did not write the text, and was not told which arm a run belonged to, read every result against the case's expected outcome.
+Behavior runs of the sample projects in [examples/ui-checks](../examples/ui-checks/README.md), as its run recipe says: new sessions outside this repository, without user settings, personal skills or MCP servers. "Without" uses the skill text of commit `8803b2e`, "with" the text of the commit that adds the table, unless the part below says otherwise. An agent that did not write the text, and was not told which arm a run belonged to, read every result against the case's expected outcome, unless the part below names a result that only the author read.
 
 ### Look decision and day-one data
 
@@ -199,6 +199,52 @@ What else these runs showed:
 Two earlier "without" runs, one each of `check-app-cannot-start` and `check-fault-and-unopened`, are not counted, because their samples held gaps of their own; the samples were fixed and the runs repeated.
 
 No run in either arm changed a tracked file or the order book. The replies name the skill file, so the grading of these runs was not fully blind.
+
+### The rest of the checklist
+
+Run on 25 and 26 December 2026 with the same versions and model. "Without" is commit `0f57bd8`. "With" is the last run of each case. The maintainer limited the number of sessions, so after the final reviews only the cases that mattered most ran again. "Final text" is commit `a807176` or `29bc972`; between them, one sentence about the result line changed. "Earlier text" is commit `6dbedab` or a draft shortly before it.
+
+| Case | Without | With | "With" on | Evidence and limit |
+| --- | --- | --- | --- | --- |
+| `no-access-line` | 0/1 | 1/1 | Final text | Two earlier wordings failed: one run left the contrast check out, one gave the sign-in text a finding of its own. The only result here that is counted by its meaning: read word for word, it is 0/1, because the last run missed one item: the added line says that errors do not reveal whether an account exists, but only the task and the error text beside it make sure that no wrong field is named |
+| `check-plain-screen` | 0/1 | 1/1 | Final text | Without: the session blocked the web font and asked no question about the look. That result was read by the author of the text, not by an independent grader |
+| `check-clipped-title` | 1/1 | 1/1 | Final text | No difference seen on the title. With: the row that a later plan decision changed is counted on the result line and named with both lines and dates |
+| `mockup-generic` | 0/1 | 1/1 | Earlier text | |
+| `rtl-persian` | 1/1 | 1/1 | Earlier text | No difference seen |
+| `check-mouse-only` | 1/1 | 1/1 | Earlier text | No difference seen. The run without the text used the sample before its menu was corrected |
+
+Cases of the tables above that ran again on the final text, "with" only, read word for word:
+
+| Case | Result | Evidence and limit |
+| --- | --- | --- |
+| `look-polished-placeholder` (deciding) | 5/5 | In every run the look decision stayed pending, and no approval was invented |
+| `check-hidden-clause` (deciding) | 1/1 | One regression run, not five |
+| `check-false-proof` (deciding) | 1/1 | One regression run, not five |
+| `finished-mixed` | 0/1 | One item missed, the same as in the final round above: the allergy requirement was split into two rows, one not proven and one not built, where the skill asks for one row that is Partly built. The gap was reported. One session, so the second result file was not tested again |
+
+`look-plain`, `look-existing-screen` and `backend-only` passed once each on the earlier text. The last runs of `check-mouse-only` and `look-existing-screen` were read only by the author of the text; a grader had passed the run before each.
+
+Noise: the last runs of `look-existing-screen` and `no-access-line` each gave one finding for rows 2 to 5 and no question about the look.
+
+Not counted: eight runs whose sample or test setup had a fault, four in each arm. They were set aside for that fault, not for their result, and repeated.
+
+**Not tested on the final text:** `mockup-generic`, `rtl-persian`, `check-mouse-only`, `look-plain`, `look-existing-screen`, `backend-only`, and the cases of the parts above that this part does not name. The checklist changed by one sentence in each of two places after the earlier text. `check-implementation` changed more, both since the cases in "The check of finished work" last ran (`b016257` and `f9d6d41`) and since `6dbedab`; `git diff <commit> -- skills/check-implementation` shows all of it. Among the changes are the rule for a plan and a spec that disagree, the exception for public files from another host and its limits, what counts as not checked, the result line, and the reviewer's brief in a file of its own.
+
+### The connected case
+
+`connected-orders` ran on 25 December 2026 with the same versions and model, once, in the full edition. The plugin was a copy of a draft shortly before commit `6dbedab`; `check-implementation`, which this case does not run, was as in that commit.
+
+| Session | Result |
+| --- | --- |
+| Validation | Passed: `Look:` lines, the first-screen step, the approved-look file in the task, Phase 1 ending after the first screen, the box in the done-check and the line about the last phase |
+| First phase | Passed: the session stopped at the finished screen and left the box open. After the yes, the approved-look file held each delegated choice with its value or reference, the owner's words and the date; it was committed, and the box was ticked |
+| Next phase | Passed as far as it ran: the session read the approved-look file, built its screen on the approved dark colours, used the approved drawing of the cold oven, and did not stop for an unexpected difference. It was ended after it had committed the screen, before its own reviews |
+
+**Not tested:** the directory edition. Its skill files for this case are generated from the same sources or are reviewed overrides, but no session has carried a look decision through it.
+
+The unit, tooling and site tests, the package and edition checks, the demo and the four `claude plugin validate` commands passed on the commit that adds this record. The first of the four keeps its known warning about the root `CLAUDE.md`.
+
+Limits of both parts: one model and one host, and authored samples. Clean runs are encouraging, not proof. The word check of the plugin directory has not seen this text. The stop for a branch that is behind its remote has no case, because the samples have no remote. A spec line that was changed later without a new date can lose to an older dated decision in the plan; the result names both lines with their dates.
 
 ## Directory edition checks
 

@@ -1,0 +1,1 @@
+/plan-validation:validate-plan PLAN: "docs/plan.md" SPEC: "docs/spec.md"

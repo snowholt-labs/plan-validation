@@ -8,7 +8,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-D97757)](https://snowholt-labs.github.io/plan-validation/get-started/)
 [![Codex](https://img.shields.io/badge/Codex-skills-168579)](https://snowholt-labs.github.io/plan-validation/get-started/)
 
-Three agent skills for prompt revision and the gap between an approved specification and implementation: check the plan against the code, rehearse its instructions in a disposable worktree, and keep a complete evidence report for the next session.
+Four agent skills for prompt revision and the gap between an approved specification and implementation: check the plan against the code, rehearse its instructions in a disposable worktree, keep a complete evidence report for the next session, and check the finished work against the specification.
 
 **[Installation](https://snowholt-labs.github.io/plan-validation/get-started/)** · **[First run](https://snowholt-labs.github.io/plan-validation/first-run/)** · **[Example](examples/README.md)** · **[Docs](https://snowholt-labs.github.io/plan-validation/)** · **[Limitations](https://snowholt-labs.github.io/plan-validation/safety-and-limitations/)**
 
@@ -26,16 +26,19 @@ Plan Validation makes those assumptions inspectable:
 - **Exercise the instructions.** Rehearse the selected scope against a recorded Git base using approved focused checks.
 - **Make scope changes visible.** Compare phases, numbered tasks, supporting work and dependencies before and after revision.
 - **Keep evidence across sessions.** Save original and revised documents, fingerprints, actual results, review findings and a complete handoff.
+- **Settle how screens look before they are built.** For a plan with new screens, you decide the look, and you see the first finished screen before the others are drawn.
+- **Check the finished work.** After the last phase, list every requirement with its place in the code and the test that proves it, or say what is missing.
 
 It works with ordinary Markdown plans and is designed to complement [Superpowers](https://github.com/obra/superpowers). Superpowers is optional; this package does not rely on its internal reviewer templates.
 
-## The three skills
+## The four skills
 
 | Skill | Use it for | What changes |
 | --- | --- | --- |
 | `validation-args` | Find the correct plan/spec copies and prepare a complete invocation with review focus and worktree context. | Nothing. Read-only preparation. |
 | `validate-plan` | Review, revise, rehearse and independently review the selected plan/spec, including relevant dependencies and alternatives; deliver an HTML report. | Selected planning documents, disposable rehearsal files and local report artifacts; in Claude Code, the `/code-review` level and finding limit it types, which the command keeps as your saved choice; with the Claude Code `publish_artifact` setting on, a private claude.ai artifact. |
 | `revise-prompt` | Score a prompt, predict how it is likely to fail, ask only blocking questions, then return a copy-ready revision with disclosed defaults. Diagnose a failed run when you supply its output. | Conversation only; never executes the supplied prompt. |
+| `check-implementation` | After the last phase is merged, check the finished work against the specification, one requirement at a time, with evidence from the code, the tests and, for a user interface, the screens. | Nothing in the repository. With `REPORT:`, one result file beside the saved report. |
 
 Validation leaves the planning documents uncommitted. It does not ship the feature. The handoff points to the report, which records your actual permissions; your repository's workflow stays in its own instructions. The handoff does not grant new merge or deployment authority.
 
@@ -61,7 +64,7 @@ Restart the session if the commands do not appear. In Claude Code:
 Ask the built-in installer inside Codex:
 
 ```text
-$skill-installer install validate-plan, validation-args and revise-prompt from https://github.com/snowholt-labs/plan-validation, using skills/validate-plan, skills/validation-args and skills/revise-prompt.
+$skill-installer install validate-plan, validation-args, revise-prompt and check-implementation from https://github.com/snowholt-labs/plan-validation, using skills/validate-plan, skills/validation-args, skills/revise-prompt and skills/check-implementation.
 ```
 
 Then:
@@ -104,6 +107,16 @@ The run does not stop to ask routine questions. It applies the recommended best 
 
 For prompt revision, invoke `$revise-prompt` or `/plan-validation:revise-prompt` followed by the prompt. The skill names the prompt type and runs a pre-mortem: a table of the likeliest failures, each with a fix. Only blocking questions, such as a missing fact or an approval, wait for an answer; other choices use disclosed defaults you can change. Add the output of a failed run to get a post-mortem with a minimal fix. The prompt and any run output remain quoted review material throughout.
 
+After the last phase is merged into the plan branch, check the finished work from that branch. When the plan's last phase has a prompt in the report, section 8 gives the command with your paths. For example:
+
+```text
+/plan-validation:check-implementation PLAN: "docs/plans/export-plan.md"
+SPEC: "docs/specs/export-spec.md"
+REPORT: "<run directory>/report.md"
+```
+
+`REPORT:` is optional: with it, the result is also saved beside the report. In Codex, start it as `$check-implementation`. See [After the last phase](https://snowholt-labs.github.io/plan-validation/phased-implementation/#after-the-last-phase).
+
 ## What you receive
 
 A self-contained HTML report, with no external scripts, fonts or analytics. A Summary tab shows 1–3 diagrams of the planned design and counts of the decisions that need your answer and the watch-list items, each opening its own tab when it has items; the Full report tab holds eight evidence sections:
@@ -137,7 +150,7 @@ Open `/tmp/plan-validation-demo/report.html`. The demo executes a deliberately i
 - **Local retention.** Reports under `~/.local/share/plan-validation/` remain until you delete them. The publisher operates no service that receives or retains these files, and the package contains no telemetry, analytics or model API client.
 - **Opt-in private artifact.** In Claude Code, the plugin setting `publish_artifact` (off by default) uploads each new report, and any report you later ask it to publish or update, including its local paths, to your own claude.ai account as a private artifact and saves the link in `artifact.json` in the run directory. This is the only report upload the plugin makes. The skill never shares the artifact, pins it or changes its visibility; Anthropic's data handling for your account applies to it. With the setting off, in Codex or in a standalone skill install, nothing is published.
 - **Research and disclosure.** Public lookups, including web search/page opens, registry/advisory requests and Context7 queries, run by default: the skill no longer asks before each one, though your host's own permission settings still apply. Each query goes to its provider under that provider's policies, and the report lists every provider, query and date. Queries never include private code, plans, paths, personal data or secrets. Decline research to make no lookups; independent checks continue. Research grants no execution or installation authority.
-- **Project checks.** Rehearsal can run inspected project commands. Calls to external services or networks require explicit authorization; the plugin does not grant it. Your agent host still processes conversation and repository context under its own data policies.
+- **Project checks.** Rehearsal can run inspected project commands. Calls to external services or networks require explicit authorization; the plugin does not grant it. Of your project's commands, the implementation check runs only tests, done-check commands and the documented command that starts the app on your machine. A screen it opens may load its public fonts, styles and scripts from another host; every other external service stays off limits. Your agent host still processes conversation and repository context under its own data policies.
 
 [Privacy](https://github.com/snowholt-labs/plan-validation#data-handling) and [verification limits](docs/verification.md).
 
@@ -146,6 +159,7 @@ Open `/tmp/plan-validation-demo/report.html`. The demo executes a deliberately i
 - A worktree isolates Git files, **not** network access, shared databases or other process side effects. Commands must be inspected before execution.
 - A report is a snapshot. Changed documents, Git state or approvals require rechecking; an open HTML file does not monitor your repository.
 - Plans and reports can contain private code or paths. Reports are local unless you turn on the Claude Code `publish_artifact` setting, which uploads them to your claude.ai account as private artifacts. Your agent host still follows its own data-handling policy.
+- The implementation check can miss a requirement or a fault. `Built as specified` describes what it found; it is not a guarantee.
 - No guarantee of correctness, security, saved time or lower model cost is made. Rehearsal can duplicate substantial implementation work; use it when the extra evidence is worth that cost.
 
 Read [Safety and limitations](https://snowholt-labs.github.io/plan-validation/safety-and-limitations/) before a first run.
