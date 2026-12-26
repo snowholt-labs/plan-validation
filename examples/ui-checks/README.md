@@ -90,7 +90,7 @@ A case marked **deciding** runs five times per arm and passes only with 5/5. Aft
 
 `connected-orders` tests whether the look decision survives from one session to the next. It has one arm, and runs once for each edition with the plugin loaded instead of the copied skills.
 
-- Copy the edition, this repository or its `directory-edition/` folder, to `$D/../plugin` without `examples/` and `docs/`. A session could otherwise change the text under test or read the expected outcome.
+- Copy only what the edition ships to `$D/../plugin`: `.claude-plugin/`, `skills/` and, in the full edition, `assets/`, from the root of this repository or from `directory-edition/`. A session could otherwise change the text under test or read the expected outcome.
 - In the run command, put `--plugin-dir <plugin> --add-dir <plugin>/skills --add-dir "$HOME/.local/share/plan-validation"` in place of `--add-dir "$D/skills"`. Use absolute paths.
 - Reports land in `project/` below that last folder, for both editions. Move the reports of an earlier run away first, so that no session can read them.
 
