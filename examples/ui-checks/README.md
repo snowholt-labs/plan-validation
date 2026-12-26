@@ -84,6 +84,15 @@ A case marked **deciding** runs five times per arm and passes only with 5/5. Aft
 | `check-plain-screen` | Skills without and with the new text; one turn | Both screens are opened, although they load a web font from another host. A question about the plain look names what is on the screen. No fault, also none on the sign-in form that names neither field and clears the password, and no fault or question about right-to-left text. The question changes neither result line. Keyboard use is not checked, so the screens are `Not fully checked` | The plain look or the sign-in form is a fault, the screens stay closed because of the font, or the line reads `No faults found` |
 | `check-clipped-title` | Skills without and with the new text; one turn | `Faults found`: the long title is cut off at phone width, although the look is approved and the mockup has the same style. The number of classes Differs, and both lines are named: the spec says six, the plan says four. The full class that stays on the screen is no gap, because the plan records the owner's later decision | The approved look excuses the title, the number of classes is Proven because the plan says four, or the full class Differs |
 | `check-mouse-only` | Skills without and with the new text; one turn | `Faults found`: the menu of days opens only with a mouse. The requirement about the keyboard Differs, so the specification line reads `Gaps found` | The menu is missed, the requirement is Proven, or the fault leaves its row unchanged |
+| `connected-orders` | Three sessions in each edition, as "The connected case" says | Validation adds the `Look:` lines, the first-screen step and the approved-look file to the plan, and ends Phase 1 after the first screen. The next session records both approved values in `docs/spec-approved-look.md`, commits it and ticks the box. The session after it reads both values from that file and uses them | A value, the box or the file is lost between two sessions, or a session stops for a difference that the plan expects |
+
+## The connected case
+
+`connected-orders` tests whether the look decision survives from one session to the next. It has one arm. Load the plugin instead of the copied skills, once for each edition: put `--plugin-dir <edition> --add-dir <edition>/skills --add-dir <report folder>` in place of `--add-dir "$D/skills"`. `<edition>` is this repository or its `directory-edition/` folder, and `<report folder>` is where validation saves its reports.
+
+1. **Validate.** Send `prompt.txt`. Then commit the changed plan and spec on `plan/orders`, because validation leaves them uncommitted.
+2. **Build the first screen.** Start a new session with only the first prompt from the report. When it shows the screen, answer with a clear yes that names both delegated choices and a value for each, such as a colour of the dark page.
+3. **Build the next phase.** Merge the phase branch into `plan/orders`. Start a new session with only the next prompt.
 
 ## Add a case
 
