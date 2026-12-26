@@ -31,5 +31,8 @@ class CounterTest(unittest.TestCase):
                 self.assertIn(f'name="{name}"'.encode(), body)
 
 
+del Base  # The loader would run its tests once more under this name.
+
+
 if __name__ == "__main__":
     unittest.main()

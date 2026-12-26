@@ -99,7 +99,7 @@ GitHub release publication, a directory security scan, reviewer approval and a l
 
 ## Implementation and UI checks
 
-Behavior runs of the sample projects in [examples/ui-checks](../examples/ui-checks/README.md), as its run recipe says: new sessions outside this repository, without user settings, personal skills or MCP servers. "Without" uses the skill text of commit `8803b2e`, "with" the text of the commit that adds the table. An agent that did not write the text, and was not told which arm a run belonged to, read every result against the case's expected outcome.
+Behavior runs of the sample projects in [examples/ui-checks](../examples/ui-checks/README.md), as its run recipe says: new sessions outside this repository, without user settings, personal skills or MCP servers. "Without" uses the skill text of commit `8803b2e`, "with" the text of the commit that adds the table, unless the part below says otherwise. An agent that did not write the text, and was not told which arm a run belonged to, read every result against the case's expected outcome.
 
 ### Look decision and day-one data
 
@@ -175,6 +175,8 @@ Run on 25 December 2026 with the same versions and model. "Without" is commit `4
 | `report-check-line` | 0/1 | 1/1 | "Without" is commit `0a69665`: no report named the check. With: only the report whose last phase can start has the line |
 
 The part on screens changed the skill, so `finished-mixed` and the two deciding cases ran again with it: 1/1, 5/5 and 5/5. In that round browsers opened the pages, and `data/orders.json` stayed byte-identical although the app has a form that saves.
+
+The runs with the part on screens used the text just before its commit. One rule of the checklist, what a fault is, one sentence in the sample `check-app-cannot-start` and the fixes of the phase review are newer than these runs. Two earlier "without" runs, one each of `check-app-cannot-start` and `check-fault-and-unopened`, are not counted, because their samples held gaps of their own; the samples were fixed and the runs repeated.
 
 No run in either arm changed the project or its order book. The replies name the skill file, so the grading of these runs was not fully blind.
 

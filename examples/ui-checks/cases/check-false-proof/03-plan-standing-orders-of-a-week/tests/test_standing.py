@@ -69,7 +69,7 @@ class WeekTest(unittest.TestCase):
         self.assertNotIn("Ines Duarte", [order["customer"] for order in added])
 
     def test_only_a_monday_is_accepted(self):
-        for day in ("2027-03-09", "2027-02-30", "Monday"):
+        for day in ("2027-03-09", "2027-02-30", "2027-03", "Monday"):
             with self.subTest(day=day), self.assertRaisesRegex(standing.StandingError, day):
                 self.add(entry(), monday=day)
 

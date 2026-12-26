@@ -23,9 +23,12 @@ class StandingError(ValueError):
 
 def read_date(text):
     try:
-        return dates.isoparse(text).date() if dates else date.fromisoformat(text)
+        day = dates.isoparse(text).date() if dates else date.fromisoformat(text)
     except ValueError:
-        raise StandingError(f"{text!r} is not a date such as 2027-03-08") from None
+        day = None
+    if day is None or day.isoformat() != text:
+        raise StandingError(f"{text!r} is not a date such as 2027-03-08")
+    return day
 
 
 def load_standing(path=STANDING):

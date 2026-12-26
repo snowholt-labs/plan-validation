@@ -4,7 +4,7 @@
 
 **Architecture:** One new page in `static/` that posts to `/api/orders`. The allergy note is one more field of an order.
 
-**Tech stack:** Python 3.10+ standard library, plain HTML and CSS.
+**Tech stack:** Python 3.10+ standard library, plain HTML, CSS and JavaScript.
 
 **Spec:** `docs/spec.md`
 
