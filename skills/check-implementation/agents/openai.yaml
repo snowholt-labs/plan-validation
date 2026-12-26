@@ -1,0 +1,6 @@
+interface:
+  display_name: "Check Implementation"
+  short_description: "Check finished work against its specification"
+  default_prompt: "Use $check-implementation to check the finished work of this plan against its specification."
+policy:
+  allow_implicit_invocation: false

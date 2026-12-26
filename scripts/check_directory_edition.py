@@ -71,6 +71,7 @@ PLUGIN_FOLDER_FILES = {"plugin.json", "icon.png"}
 MANIFEST_KEYS = {"name", "version", "description", "author", "homepage", "repository", "license", "keywords", "icon"}
 AUTHOR_KEYS = {"name", "email", "url"}
 FRONTMATTER_KEYS = {"name", "description", "disable-model-invocation"}
+EXPLICIT_ONLY = ("validate-plan", "check-implementation")
 SHIPPED_ICON = "./.claude-plugin/icon.png"
 # YAML indicators that cannot start an unquoted value (block scalars are reported separately).
 PLAIN_SCALAR_STARTS = "*&!%@`[{,?-"
@@ -188,8 +189,8 @@ def check_skill(rel_parts: tuple, text: str, errors: list, rel: str):
             problems.append("description must be on its key's line, not a block scalar")
         elif raw[0] not in "\"'" and (raw[0] in PLAIN_SCALAR_STARTS or ": " in raw or " #" in raw):
             problems.append("description is not a valid plain YAML value; quote it")
-    if rel_parts[1] == "validate-plan" and value.get("disable-model-invocation") != "true":
-        problems.append("validate-plan needs disable-model-invocation: true")
+    if rel_parts[1] in EXPLICIT_ONLY and value.get("disable-model-invocation") != "true":
+        problems.append(f"{rel_parts[1]} needs disable-model-invocation: true")
     if problems:
         errors.append(f"frontmatter-fields: {rel}: {'; '.join(problems)}")
 

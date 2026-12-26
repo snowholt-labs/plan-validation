@@ -85,7 +85,7 @@ class EditionManifestTest(unittest.TestCase):
                 self.assertEqual(len(lines), 2 if case == "no manifest" else 1, lines)
 
     def test_skill_past_the_compaction_limit_is_reported(self):
-        for name in ("validate-plan", "validation-args", "revise-prompt"):
+        for name in check_package.SKILLS:
             for size, reported in ((check_package.MAX_SKILL_BYTES - 1, False), (check_package.MAX_SKILL_BYTES, True)):
                 with self.subTest(skill=name, size=size):
                     edition = self.copy_edition(f"{name}-{size}")
@@ -108,9 +108,14 @@ class EditionManifestTest(unittest.TestCase):
         with mock.patch.object(check_package, "MAX_SKILL_BYTES", 1):
             lines = self.run_main(check_package.EDITION).splitlines()
         for label in ("", "directory-edition/"):
-            for name in ("validate-plan", "validation-args", "revise-prompt"):
+            for name in check_package.SKILLS:
                 with self.subTest(skill=label + name):
                     self.assertTrue(any(line.startswith(f"{label}{name}: SKILL.md is ") for line in lines))
+
+    def test_missing_skill_is_reported(self):
+        edition = self.copy_edition()
+        shutil.rmtree(edition / "skills/check-implementation", ignore_errors=True)
+        self.assertEqual(self.run_main(edition).splitlines(), ["directory-edition/check-implementation: missing SKILL.md"])
 
     def test_link_leaving_the_edition_is_reported(self):
         edition = self.copy_edition()

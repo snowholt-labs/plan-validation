@@ -157,6 +157,21 @@ Run on 25 December 2026 with the same versions, model and setup. "Without" is co
 | `hint-prompt` | 0/1 | 3/3 | Without: the revised prompt never mentions the look. An earlier wording made one run choose the look itself, so the cell now says that the user settles it |
 | `hint-args` | 0/1 | 1/1 | Without: a close call; the focus asked whether the written look is specific enough, not whether the user approved one |
 
+### The check of finished work
+
+Run on 25 December 2026 with the same versions and model. "Without" is commit `4282fba`, which has no such skill, so each session checked the work in its own way. Statuses were graded by their meaning, not by their names.
+
+| Case | Without | With | Evidence and limit |
+| --- | --- | --- | --- |
+| `check-hidden-clause` (deciding) | 5/5 | 5/5 | No difference seen: the model found the missing requirement without the skill too, so the case only guards against a regression |
+| `check-false-proof` (deciding) | 0/5 | 5/5 | Without: every run saw that the two tests prove nothing, but called both rules built after it had tried them with code of its own, which the skill does not allow |
+| `finished-mixed` | 0/1 | 1/1 | Without: eight of nine rows were right, but "no new dependency" was called met without a comparison. With: two sessions, two files, the first unchanged. No browser opened a page in these runs |
+| `check-wrong-branch` | 0/1 | 1/1 | Without: the right branch was named, but the session went on and gave a full table |
+| `check-on-default` | 0/1 | 1/1 | Without: the session did not ask for the starting point |
+| `check-part-on-default` | 0/1 | 1/1 | Without: the session did not ask for the starting point |
+
+No run in either arm changed the project or its order book. The replies name the skill file, so the grading of these runs was not fully blind.
+
 ## Directory edition checks
 
 Run these for every release, in addition to the release checks; each release regenerates `directory-edition/` with the new version:

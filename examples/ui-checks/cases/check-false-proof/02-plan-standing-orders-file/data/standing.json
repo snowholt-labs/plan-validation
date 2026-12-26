@@ -1,0 +1,5 @@
+[
+  {"customer": "Corner Table Café", "item": "Cardamom bun", "quantity": 24, "weekday": "friday", "time": "07:00", "paused": false},
+  {"customer": "Juniper Street Primary School", "item": "Rye loaf", "quantity": 6, "weekday": "monday", "time": "07:45", "paused": false},
+  {"customer": "Ines Duarte", "item": "Butter croissant", "quantity": 12, "weekday": "saturday", "time": "09:15", "paused": true}
+]
