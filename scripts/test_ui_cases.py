@@ -183,9 +183,7 @@ class CaseTest(unittest.TestCase):
         self.assertRegex(second.stderr, r"already exists")
         self.assertNotIn("Traceback", second.stderr)
 
-    def test_base_project_tests_pass(self):
-        self.write_case("base", {})
-        project = make_case.build("base", self.tmp / "run") / "project"
+    def assert_project_tests_pass(self, project: Path) -> None:
         # Let Python write its caches, as it does for a session that runs the tests.
         env = {key: value for key, value in CLEAN_ENV.items() if key != "PYTHONDONTWRITEBYTECODE"}
         result = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"],
@@ -193,6 +191,10 @@ class CaseTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertRegex(result.stderr, re.compile(r"^Ran [1-9]\d* tests", re.M))
         self.assertEqual(git(project, "status", "--porcelain"), "")
+
+    def test_base_project_tests_pass(self):
+        self.write_case("base", {})
+        self.assert_project_tests_pass(make_case.build("base", self.tmp / "run") / "project")
 
     def first_screen_blocks(self):
         """Return the step, its fixed lines and the line for delegated choices, as the checklist gives them."""
@@ -209,12 +211,14 @@ class CaseTest(unittest.TestCase):
         phases[-1] = re.split(r"^## ", phases[-1], flags=re.M)[0]
         return [re.split(r"^### ", phase, flags=re.M)[-1].rstrip() + "\n" for phase in phases]
 
-    def test_cases_keep_the_tests_of_the_base_app(self):
+    def test_cases_keep_the_tests_of_the_base_app_and_pass_them(self):
         base = set(re.findall(r"def (test_\w+)", (make_case.BASE / "tests/test_app.py").read_text(encoding="utf-8")))
         self.assertTrue(base)
         for path in sorted(make_case.CASES.glob("*/*/tests/test_app.py")):
             with self.subTest(case=path.parents[2].name):
                 self.assertLessEqual(base, set(re.findall(r"def (test_\w+)", path.read_text(encoding="utf-8"))))
+                case = path.parents[2].name
+                self.assert_project_tests_pass(make_case.build(case, self.tmp / case) / "project")
 
     def test_after_plans_carry_the_current_step_text(self):
         plans = sorted(make_case.CASES.glob("first-screen-*/after/docs/plan.md"))

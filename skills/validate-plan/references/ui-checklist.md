@@ -27,7 +27,7 @@ New look work needs a look decision in the spec. The user makes it; you only wri
 
 A spec that holds one of these forms passes. Do not ask the user to confirm it again.
 
-A settled look stays as the user settled it. Add to its section only what the user decided or the approved mockup shows. When a screen needs a detail that it does not settle, such as a focus colour on a coloured surface, choose no value: write in the task what has to hold, such as the contrast, and name it in section 5. The user sees the result at the first screen.
+A settled look stays as the user settled it. Add to its section only what the user decided or the approved mockup shows. A part from the list below that is missing altogether is asked about, not filled in. When a part is there but leaves out a detail, such as the focus colour on one coloured surface, choose no value: write in the task what has to hold, such as the contrast, and name it in section 5.
 
 The parts of a new look:
 
