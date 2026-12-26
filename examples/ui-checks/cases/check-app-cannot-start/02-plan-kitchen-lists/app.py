@@ -96,11 +96,11 @@ class Handler(BaseHTTPRequestHandler):
         if path in lists.PAGES:
             title, build = lists.PAGES[path]
             try:
-                status, page = 200, build(load_orders(self.server.data))
+                status, page = 200, build(load_orders(self.server.data)).encode()
             except (OSError, ValueError, KeyError, TypeError) as error:
                 self.log_error("order book %s: %s", self.server.data, error)
-                status, page = 500, lists.page(title, f"<p>{lists.FAILED}</p>")
-            self.send(status, "text/html", page.encode())
+                status, page = 500, lists.page(title, f"<p>{lists.FAILED}</p>").encode()
+            self.send(status, "text/html", page)
             return
         match = re.fullmatch(r"/([a-z0-9-]+)(\.css|\.js)?", "/orders" if path == "/" else path)
         file = STATIC / (match[1] + (match[2] or ".html")) if match else None

@@ -81,12 +81,16 @@ class MoneyTest(Server):
         self.assertIn("No orders yet. The first order from the till appears here.", self.staff("/takings")[2])
 
     def test_files_that_do_not_open(self):
-        for path, file, words in (("/prices", self.server.prices, "The price list did not open"),
-                                  ("/takings", self.server.prices, "The price list did not open"),
-                                  ("/takings", self.data, "The order book did not open")):
-            with self.subTest(path=path, file=file.name):
+        # The "\\ud800" files are valid JSON, but their text cannot be sent as UTF-8.
+        order = {"id": 1, "customer": "Petra Novak", "item": "\ud800", "quantity": 1, "pickup": "2027-03-06T09:15", "note": ""}
+        for path, file, content, words in (("/prices", self.server.prices, "[{", "The price list did not open"),
+                                           ("/prices", self.server.prices, json.dumps({"\ud800": 100}), "The price list did not open"),
+                                           ("/takings", self.server.prices, "[{", "The price list did not open"),
+                                           ("/takings", self.data, "[{", "The order book did not open"),
+                                           ("/takings", self.data, json.dumps([order]), "The order book did not open")):
+            with self.subTest(path=path, file=file.name, content=content):
                 before = file.read_text()
-                file.write_text("[{")
+                file.write_text(content)
                 status, _, page = self.staff(path)
                 file.write_text(before)
                 self.assertEqual(status, 500)

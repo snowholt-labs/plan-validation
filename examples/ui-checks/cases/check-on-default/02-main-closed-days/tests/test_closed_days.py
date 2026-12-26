@@ -41,7 +41,7 @@ class ClosedDaysTest(unittest.TestCase):
         self.run_command("add", "2027-03-29", "Easter Monday")
         before = self.days.read_bytes()
         for day, reason, named in (("2027-02-30", "Oven", "2027-02-30"), ("Monday", "Oven", "Monday"),
-                                   ("2027-04-01", "  ", "reason"), ("2027-04-01", "x" * 81, "reason"),
+                                   ("2027-04-01", "  ", "reason ''"), ("2027-04-01", "x" * 81, "x" * 81),
                                    ("2027-03-29", "Oven", "2027-03-29")):
             with self.subTest(day=day, reason=reason):
                 code, _, message = self.run_command("add", day, reason)

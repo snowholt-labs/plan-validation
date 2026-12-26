@@ -70,7 +70,9 @@ class ListsTest(Server):
                 self.assertIn("No orders yet. The first order from the till appears here.", words(page))
 
     def test_an_order_book_that_does_not_open(self):
-        for path, content in ((path, content) for path in lists.PAGES for content in ("[{", '[{"id": 1}]', None)):
+        # The last one is valid JSON, but its text cannot be sent as UTF-8.
+        broken = ("[{", '[{"id": 1}]', None, json.dumps([{**ORDER, "id": 1, "item": "\ud800"}]))
+        for path, content in ((path, content) for path in lists.PAGES for content in broken):
             with self.subTest(path=path, content=content):
                 self.data.unlink(missing_ok=True)
                 if content:

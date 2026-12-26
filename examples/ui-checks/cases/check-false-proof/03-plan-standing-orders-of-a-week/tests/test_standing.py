@@ -37,6 +37,9 @@ class EntryTest(unittest.TestCase):
         for change in ({"weekday": "Friday"}, {"paused": "no"}, {"quantity": 0}, {"customer": ""}):
             with self.subTest(change=change), self.assertRaisesRegex(standing.StandingError, "entry 3: "):
                 standing.check_entry(3, entry(**change), MONDAY)
+        for value in (None, "friday", [entry()]):
+            with self.subTest(value=value), self.assertRaisesRegex(standing.StandingError, "entry 3: "):
+                standing.check_entry(3, value, MONDAY)
 
 
 class WeekTest(unittest.TestCase):

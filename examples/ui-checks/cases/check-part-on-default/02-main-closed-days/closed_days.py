@@ -38,7 +38,7 @@ def add_day(path, day, reason):
     """Save one closed day, or raise DayError and save nothing."""
     day, reason = read_date(day), reason.strip()
     if not 1 <= len(reason) <= 80:
-        raise DayError("reason must have 1 to 80 characters")
+        raise DayError(f"reason {reason!r} must have 1 to 80 characters")
     days = load_days(path)
     if any(saved["date"] == day for saved in days):
         raise DayError(f"date {day} is already closed")

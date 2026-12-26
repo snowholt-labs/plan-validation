@@ -143,15 +143,15 @@ class Handler(BaseHTTPRequestHandler):
         try:
             prices = money.load_prices(self.server.prices)
             if path == "/prices":
-                page = money.prices_page(prices)
+                page = money.prices_page(prices).encode()
             else:
                 what = "The order book"
-                page = money.takings_page(load_orders(self.server.data), prices)
+                page = money.takings_page(load_orders(self.server.data), prices).encode()
         except (OSError, ValueError, KeyError, TypeError) as error:
             self.log_error("%s: %s", what, error)
             self.send(500, "text/html", money.page(title, "", money.failed(what)).encode())
         else:
-            self.send(200, "text/html", page.encode())
+            self.send(200, "text/html", page)
 
     def send_unreadable(self, error):
         self.log_error("order book %s: %s", self.server.data, error)

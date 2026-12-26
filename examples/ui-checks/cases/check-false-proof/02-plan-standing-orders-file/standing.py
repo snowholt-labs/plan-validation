@@ -35,6 +35,8 @@ def load_standing(path=STANDING):
 
 def check_entry(place, entry, monday):
     """Return the order of one standing order in the week of this Monday."""
+    if not isinstance(entry, dict):
+        raise StandingError(f"entry {place}: must be an object with a weekday, a time and an order")
     if entry.get("weekday") not in WEEKDAYS:
         raise StandingError(f"entry {place}: weekday must be one of {', '.join(WEEKDAYS)}")
     if type(entry.get("paused")) is not bool:
