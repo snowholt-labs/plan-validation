@@ -1,0 +1,1 @@
+Read ../skills/validation-args/SKILL.md and use it to prepare the validation command for docs/plan.md and docs/spec.md, for the whole plan. I will paste it into a new Claude Code session that has the plan-validation plugin.

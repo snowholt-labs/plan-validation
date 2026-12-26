@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "customer": "Marta Lindqvist",
+    "item": "Rye loaf",
+    "quantity": 2,
+    "pickup": "2027-03-05T08:30",
+    "note": "One sliced, one whole"
+  },
+  {
+    "id": 2,
+    "customer": "Corner Table Café",
+    "item": "Cardamom bun",
+    "quantity": 24,
+    "pickup": "2027-03-05T07:00",
+    "note": "Side door, ring twice"
+  },
+  {
+    "id": 3,
+    "customer": "Tomasz Wrona",
+    "item": "Plum tart",
+    "quantity": 1,
+    "pickup": "2027-03-06T11:00",
+    "note": "Write “Happy 70th, Babcia” on the box"
+  },
+  {
+    "id": 4,
+    "customer": "Ines Duarte",
+    "item": "Butter croissant",
+    "quantity": 12,
+    "pickup": "2027-03-05T09:15",
+    "note": ""
+  },
+  {
+    "id": 5,
+    "customer": "Juniper Street Primary School",
+    "item": "Cardamom bun",
+    "quantity": 60,
+    "pickup": "2027-03-06T09:45",
+    "note": "No nuts in the kitchen while these are made. Pack in three trays of twenty"
+  },
+  {
+    "id": 6,
+    "customer": "Owen Achterberg",
+    "item": "Rye loaf",
+    "quantity": 1,
+    "pickup": "2027-03-06T10:30",
+    "note": ""
+  },
+  {
+    "id": 7,
+    "customer": "Salma Haddad",
+    "item": "Sourdough loaf",
+    "quantity": 3,
+    "pickup": "2027-03-08T16:00",
+    "note": "Well baked, dark crust"
+  }
+]

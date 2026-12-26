@@ -1,0 +1,1 @@
+Implement Phase 1 of docs/plan.md. This checkout is already the phase worktree, and there is no remote and no other agent.

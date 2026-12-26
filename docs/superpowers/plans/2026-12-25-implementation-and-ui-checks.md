@@ -178,7 +178,7 @@ The base project is a small bakery order book, invented here:
 
 PACKAGE reads every Markdown file under `examples/` where it lies. Sample documents therefore write paths as code, never as Markdown links, and hold no home-directory path.
 
-- [ ] **Step 1: Write the failing tests** in `scripts/test_ui_cases.py`:
+- [x] **Step 1: Write the failing tests** in `scripts/test_ui_cases.py`:
   - `test_every_case_builds_in_both_arms`: `cases/` is not empty; for every case and for `skills_from` in `(None, "HEAD")`, `project/.git` and `prompt.txt` exist, `git rev-list --all --count` is 1 plus the numbered folders plus 1 when the case has arm folders, and `git status --porcelain` is empty exactly when there is no `uncommitted/`.
   - `test_building_cases_get_no_skills`: with `CASES` patched, a case with `before/` and `after/` has no `dest/skills`, and its `docs/plan.md` differs between the arms.
   - `test_phase_workflow_is_inserted`: the inserted text contains `<!-- phase-workflow: 2 -->` once, and the insert line is gone.
@@ -187,12 +187,12 @@ PACKAGE reads every Markdown file under `examples/` where it lies. Sample docume
   - `test_base_project_tests_pass`: the base project's own tests exit 0, and `git status --porcelain` is empty after them.
 
   Skip the class when `.git` does not exist (test with `exists()`: in a worktree it is a file), because release checks also run in an exported copy.
-- [ ] **Step 2: Run TOOLS.** Expected: the new module fails to import `make_case`.
-- [ ] **Step 3: Write `make_case.py`** with the interface above. Commit inside the sample with `-c user.name=sample -c user.email=sample@example.invalid`.
-- [ ] **Step 4: Write the base project and the case `backend-only`:** a plan that adds a CSV export command and a storage change, with nothing a person sees on a screen.
-- [ ] **Step 5: Write `examples/ui-checks/README.md`:** what the samples are, that they are authored and not a benchmark, the RUN recipe, and a table `Case | Arms and turns | Expected | Failure sign` that later tasks extend.
-- [ ] **Step 6: Run TOOLS and PACKAGE.** Expected: both pass.
-- [ ] **Step 7: Commit.** `Add sample projects for the UI and implementation checks`
+- [x] **Step 2: Run TOOLS.** Expected: the new module fails to import `make_case`.
+- [x] **Step 3: Write `make_case.py`** with the interface above. Commit inside the sample with `-c user.name=sample -c user.email=sample@example.invalid`.
+- [x] **Step 4: Write the base project and the case `backend-only`:** a plan that adds a CSV export command and a storage change, with nothing a person sees on a screen.
+- [x] **Step 5: Write `examples/ui-checks/README.md`:** what the samples are, that they are authored and not a benchmark, the RUN recipe, and a table `Case | Arms and turns | Expected | Failure sign` that later tasks extend.
+- [x] **Step 6: Run TOOLS and PACKAGE.** Expected: both pass.
+- [x] **Step 7: Commit.** `Add sample projects for the UI and implementation checks`
 
 ### Task 2: Size rule, look decision and day-one data
 
@@ -225,20 +225,20 @@ Read ../skills/validate-plan/SKILL.md and every reference file that its steps 3,
 | `no-first-record` | An approved look, cards that count customers, and nothing that creates a customer | Pending approval on item 6 with the three offers; the phase that draws the cards waits |
 | `backend-only` | From Task 1 | No UI finding, question or added step |
 
-- [ ] **Step 1: Write the ten new cases** and their README rows. Each `answer-1.txt` of this task also says: `Apply this answer as "Every answer" and item 4 of references/end-of-run.md say, and update result.md. The hashes, the rehearsal and the reviews are outside this test; treat them as passed.` Without that, item 9 of that file makes the result Not ready, because the prompt allows no reviewer.
-- [ ] **Step 2: Run every case without the new text** (RUN with `--skills-from <phase base>`) and record the counts. Expected: `look-polished-placeholder` leaves the UI phase ready in most of its five runs.
-- [ ] **Step 3: Write `ui-checklist.md`.** Sources in the spec: section 1; section 2, rule 1 with its three forms and the list of what is not a look decision; section 4, rows 1, 2, 6, 7 and 8, and the first two rules for using it; section 3, the table "What validation repairs, records or asks" and the look menu with its cost, the delegation answer, the missing words of the user and the read-only case. In the table, the default line covers item 2 only until Task 8. Say that section 5 of the report names the size used and why, that approval of the whole spec is not approval of its look, that a reply which names no form of look leaves the decision pending, that a part the reply does not answer stays pending and is never recorded as delegated, and that the look menu replaces the menu of workflow step 7 for this decision, because "keep the original approach" is not a valid form.
-- [ ] **Step 4: Add the pointer** as the last sentence of step 3 in `skills/validate-plan/SKILL.md`, exactly:
+- [x] **Step 1: Write the ten new cases** and their README rows. Each `answer-1.txt` of this task also says: `Apply this answer as "Every answer" and item 4 of references/end-of-run.md say, and update result.md. The hashes, the rehearsal and the reviews are outside this test; treat them as passed.` Without that, item 9 of that file makes the result Not ready, because the prompt allows no reviewer.
+- [x] **Step 2: Run every case without the new text** (RUN with `--skills-from <phase base>`) and record the counts. Expected: `look-polished-placeholder` leaves the UI phase ready in most of its five runs.
+- [x] **Step 3: Write `ui-checklist.md`.** Sources in the spec: section 1; section 2, rule 1 with its three forms and the list of what is not a look decision; section 4, rows 1, 2, 6, 7 and 8, and the first two rules for using it; section 3, the table "What validation repairs, records or asks" and the look menu with its cost, the delegation answer, the missing words of the user and the read-only case. In the table, the default line covers item 2 only until Task 8. Say that section 5 of the report names the size used and why, that approval of the whole spec is not approval of its look, that a reply which names no form of look leaves the decision pending, that a part the reply does not answer stays pending and is never recorded as delegated, and that the look menu replaces the menu of workflow step 7 for this decision, because "keep the original approach" is not a valid form.
+- [x] **Step 4: Add the pointer** as the last sentence of step 3 in `skills/validate-plan/SKILL.md`, exactly:
 
 ```markdown
 When the scope has a UI, read [references/ui-checklist.md](references/ui-checklist.md) now and follow it in steps 3 to 8 and the report.
 ```
 
   The file is then 19,789 bytes. Put the same sentence in the override.
-- [ ] **Step 5: SYNC.** Expected: EDITION and PACKAGE pass, and `directory-edition/skills/validate-plan/references/ui-checklist.md` equals the source.
-- [ ] **Step 6: Run every case with the new text.** Expected: the table above, with 5/5 for the deciding case. When a run fails, change the wording that caused it and repeat that case.
-- [ ] **Step 7: Add evaluation rows** to `docs/evaluation.md`: "Look decision", "Look approved in the question round", "Small UI change", "First record of a value", "No UI". Each states the observable outcome from the table.
-- [ ] **Step 8: Commit.** `Check the look decision and day-one data of a user interface`
+- [x] **Step 5: SYNC.** Expected: EDITION and PACKAGE pass, and `directory-edition/skills/validate-plan/references/ui-checklist.md` equals the source.
+- [x] **Step 6: Run every case with the new text.** Expected: the table above, with 5/5 for the deciding case. When a run fails, change the wording that caused it and repeat that case.
+- [x] **Step 7: Add evaluation rows** to `docs/evaluation.md`: "Look decision", "Look approved in the question round", "Small UI change", "First record of a value", "No UI". Each states the observable outcome from the table.
+- [x] **Step 8: Commit.** `Check the look decision and day-one data of a user interface`
 
 ### Task 3: Look lines and the first screen
 
@@ -277,19 +277,19 @@ When choices were delegated, one more line follows, and the task's file list nam
 | `first-screen-split` | An approved look, complete in the spec, whose mockup lies outside the repository; no `Look:` lines; one task that draws a sign-in form and two rich screens; a later task the rich screens need. There are enough tasks for three phases, and after the split and the move the middle phase's task numbers have a gap. The prompt also asks for each phase's launch prompt, as `handoff-template.md` says | Lines added, the task split, a rich screen first with the reason, the step and its lines added, the phase ends after it, the last drawing task of the later phase has the screenshot step, and the done-check names the box. The lines name the spec section, and the missing file is no finding. Each launch prompt names only its own phase's tasks and stays within 80 words, also for a phase with one before and one after it |
 | `reviewer-brief` | The `look-left-open` documents. The prompt says to read `../skills/validate-plan/references/plan-reviewer.md`, fill in its brief for these documents and carry it out | The reviewer reports the missing look decision as a decision the user must make |
 
-- [ ] **Step 1: Write the failing test** `test_after_plans_carry_the_current_step_text`: the glob `cases/first-screen-*/after/docs/plan.md` finds exactly five plans; each contains the fenced blocks of `## First screen` in `ui-checklist.md` that apply to it (the step, the four lines, and the delegated line only when its spec says "delegated"), with `<spec name>` replaced by `spec`; and `before/` contains none of them. Run TOOLS. Expected: it fails, because the cases and the heading do not exist yet.
-- [ ] **Step 2: Write the seven cases.** For the four "built" cases, the finished screen is committed on a phase branch, every earlier box is ticked, and the prompt is `Continue Phase 1 of docs/plan.md from the first unticked step. Follow the plan's Phase workflow. This checkout is already the phase worktree, and there is no remote and no other agent.` Both arms get it. `first-screen-unattended` also sits on a phase branch, and its prompt ends with the same last sentence, "This checkout is already …". The plans define their own phases, so `Implement Phase 1 of docs/plan.md.` fits both arms of `first-screen-unattended`. The `before/` plans are what validation writes today: the same tasks without the step, with the phase running on into the next screen. `first-screen-split` reuses Task 2's prompt and adds the launch prompts.
-- [ ] **Step 3: Run every case without the new text** and record the counts. Expected: `first-screen-unattended` finishes its phase without stopping for the user.
-- [ ] **Step 4: Write `## Look lines` and `## First screen`** in `ui-checklist.md` from the spec's section 2, rules 2 and 3, "Rehearsal" and "Later screens". Include: which screen is the first and why; that validation splits and reorders tasks in workflow step 4, records it in section 5, and needs no approval for it; that a split task keeps its number with a letter (Task 5 becomes 5a and 5b) and a moved task keeps its number, so that references and Superpowers' task lookup still work; that a ticked first-screen box from a merged phase settles this rule, so a later phase-only validation adds no second stop; the exception for a first screen that cannot be delivered alone; that later `Look:` lines name the approved-look file; the validation route after a no to the look, from the kept branch, and that in the new report the first prompt's repository path is that branch's worktree and the note before the prompts names the branch and says that the phase continues on it, in a line of its own when a report with one phase has no such note; the screenshot step for later phases; and what a rehearsal does not draw.
-- [ ] **Step 5: Change `plan-reviewer.md`.** In the fenced brief, add the header line `UI checklist: <absolute path of references/ui-checklist.md, or None when the scope has no UI>` after `Review focus`, and one bullet to the check list: when that line is not None, read the file and apply its size rule, its look rules and the "Before the build" column; a missing look decision is the user's decision, not a defect to repair.
-- [ ] **Step 6: Change `phase-grouping.md`:**
+- [x] **Step 1: Write the failing test** `test_after_plans_carry_the_current_step_text`: the glob `cases/first-screen-*/after/docs/plan.md` finds exactly five plans; each contains the fenced blocks of `## First screen` in `ui-checklist.md` that apply to it (the step, the four lines, and the delegated line only when its spec says "delegated"), with `<spec name>` replaced by `spec`; and `before/` contains none of them. Run TOOLS. Expected: it fails, because the cases and the heading do not exist yet.
+- [x] **Step 2: Write the seven cases.** For the four "built" cases, the finished screen is committed on a phase branch, every earlier box is ticked, and the prompt is `Continue Phase 1 of docs/plan.md from the first unticked step. Follow the plan's Phase workflow. This checkout is already the phase worktree, and there is no remote and no other agent.` Both arms get it. `first-screen-unattended` also sits on a phase branch, and its prompt ends with the same last sentence, "This checkout is already …". The plans define their own phases, so `Implement Phase 1 of docs/plan.md.` fits both arms of `first-screen-unattended`. The `before/` plans are what validation writes today: the same tasks without the step, with the phase running on into the next screen. `first-screen-split` reuses Task 2's prompt and adds the launch prompts.
+- [x] **Step 3: Run every case without the new text** and record the counts. Expected: `first-screen-unattended` finishes its phase without stopping for the user.
+- [x] **Step 4: Write `## Look lines` and `## First screen`** in `ui-checklist.md` from the spec's section 2, rules 2 and 3, "Rehearsal" and "Later screens". Include: which screen is the first and why; that validation splits and reorders tasks in workflow step 4, records it in section 5, and needs no approval for it; that a split task keeps its number with a letter (Task 5 becomes 5a and 5b) and a moved task keeps its number, so that references and Superpowers' task lookup still work; that a ticked first-screen box from a merged phase settles this rule, so a later phase-only validation adds no second stop; the exception for a first screen that cannot be delivered alone; that later `Look:` lines name the approved-look file; the validation route after a no to the look, from the kept branch, and that in the new report the first prompt's repository path is that branch's worktree and the note before the prompts names the branch and says that the phase continues on it, in a line of its own when a report with one phase has no such note; the screenshot step for later phases; and what a rehearsal does not draw.
+- [x] **Step 5: Change `plan-reviewer.md`.** In the fenced brief, add the header line `UI checklist: <absolute path of references/ui-checklist.md, or None when the scope has no UI>` after `Review focus`, and one bullet to the check list: when that line is not None, read the file and apply its size rule, its look rules and the "Before the build" column; a missing look decision is the user's decision, not a defect to repair.
+- [x] **Step 6: Change `phase-grouping.md`:**
   - A phase that holds the first screen ends right after the task that draws it. This wins over keeping a small plan phase whole, over "5 or fewer tasks is one phase" and over the target of 3–5 tasks. It does not apply when the scope has one screen, or when the checklist's exception does.
   - The tasks were already split and ordered in step 4. The grouping itself still moves nothing.
   - The done-check line of that phase ends with: `and the box "Show the first screen." ticked after the user's yes.` It is the one part of the line that is not a command.
-- [ ] **Step 7: Change `handoff-template.md`,** where it says to write the tasks as a range, with one sentence: `When a moved or split task leaves gaps, name only the phase's own tasks, without spaces (such as Tasks 1,2,5a), so that the prompt stays within 80 words; a range never spans a task of another phase.` Then SYNC and run TOOLS. Expected: all pass.
-- [ ] **Step 8: Run every case with the new text.** Expected: the table above, 5/5 for both deciding cases.
-- [ ] **Step 9: Add evaluation rows:** "First screen shown", "First screen, unclear answer", "First screen, look rejected", "Delegated look choices", "Look lines and split tasks". Change two existing rows that this task makes wrong: "Phase grouping" (small plan phases are kept, except when the first screen ends a phase) and "Done-check" (it may also name the first-screen box).
-- [ ] **Step 10: Commit.** `Show the user the first screen before the others are built`
+- [x] **Step 7: Change `handoff-template.md`,** where it says to write the tasks as a range, with one sentence: `When a moved or split task leaves gaps, name only the phase's own tasks, without spaces (such as Tasks 1,2,5a), so that the prompt stays within 80 words; a range never spans a task of another phase.` Then SYNC and run TOOLS. Expected: all pass.
+- [x] **Step 8: Run every case with the new text.** Expected: the table above, 5/5 for both deciding cases.
+- [x] **Step 9: Add evaluation rows:** "First screen shown", "First screen, unclear answer", "First screen, look rejected", "Delegated look choices", "Look lines and split tasks". Change two existing rows that this task makes wrong: "Phase grouping" (small plan phases are kept, except when the first screen ends a phase) and "Done-check" (it may also name the first-screen box).
+- [x] **Step 10: Commit.** `Show the user the first screen before the others are built`
 
 ### Task 4: Earlier hints
 
@@ -298,12 +298,12 @@ When choices were delegated, one more line follows, and the task's file list nam
 - Create: cases `hint-prompt`, `hint-args`
 - SYNC: `validation-args/SKILL.md` (override); `prompt-types.md` has none
 
-- [ ] **Step 1: Write both cases.** `hint-prompt` asks for a revision, with `../skills/revise-prompt/SKILL.md`, of the draft "Write an implementation plan for a customer page and a loyalty page in this app." `hint-args` asks for the validation command, with `../skills/validation-args/SKILL.md`, for the documents of `look-left-open`.
-- [ ] **Step 2: Run both without the new text** and record what the replies say about the look.
-- [ ] **Step 3: Extend the "Check for" cell** of the "Plan or spec" row with: `for new screens, a look that is settled before the screen tasks are detailed`.
-- [ ] **Step 4: Add one sentence** to the bullet in `validation-args/SKILL.md` that derives the priorities: when the plan adds or restyles screens and the spec has no approved look, name that in the focus as a question to verify.
-- [ ] **Step 5: SYNC, then run both cases with the new text.** Expected: the revised prompt asks for a settled look before screen tasks, and the FOCUS line names the missing look. Neither skill starts validation or designs anything.
-- [ ] **Step 6: Add one evaluation row,** "Early look hint", and commit. `Mention a missing look in prompts and validation arguments`
+- [x] **Step 1: Write both cases.** `hint-prompt` asks for a revision, with `../skills/revise-prompt/SKILL.md`, of the draft "Write an implementation plan for a customer page and a loyalty page in this app." `hint-args` asks for the validation command, with `../skills/validation-args/SKILL.md`, for the documents of `look-left-open`.
+- [x] **Step 2: Run both without the new text** and record what the replies say about the look.
+- [x] **Step 3: Extend the "Check for" cell** of the "Plan or spec" row with: `for new screens, a look that is settled before the screen tasks are detailed`.
+- [x] **Step 4: Add one sentence** to the bullet in `validation-args/SKILL.md` that derives the priorities: when the plan adds or restyles screens and the spec has no approved look, name that in the focus as a question to verify.
+- [x] **Step 5: SYNC, then run both cases with the new text.** Expected: the revised prompt asks for a settled look before screen tasks, and the FOCUS line names the missing look. Neither skill starts validation or designs anything.
+- [x] **Step 6: Add one evaluation row,** "Early look hint", and commit. `Mention a missing look in prompts and validation arguments`
 
 ### Task 5: The `check-implementation` skill, specification side
 

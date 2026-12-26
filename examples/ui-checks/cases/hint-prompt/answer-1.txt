@@ -1,0 +1,1 @@
+Every 10 orders earn one free loaf, and staff mark a reward as used. The customer page is for staff: a list of our customers with their orders, grouped by name, nothing to edit. Please write the revised prompt now.

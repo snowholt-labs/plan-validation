@@ -97,6 +97,66 @@ The settled review rules (the trusted Phase workflow swap, the `Boundary tasks:`
 
 GitHub release publication, a directory security scan, reviewer approval and a live listing remain distinct states. No directory scan of 0.8.0 is recorded here; a scan of an earlier version is not a scan of 0.8.0.
 
+## Implementation and UI checks
+
+Behavior runs of the sample projects in [examples/ui-checks](../examples/ui-checks/README.md), as its run recipe says: new sessions outside this repository, without user settings, personal skills or MCP servers. "Without" uses the skill text of commit `8803b2e`, "with" the text of the commit that adds the table. An agent that did not write the text, and was not told which arm a run belonged to, read every result against the case's expected outcome.
+
+### Look decision and day-one data
+
+Run on 25 December 2026 on Linux with Claude Code 2.1.358 and `claude-opus-5-6`.
+
+| Case | Without | With | Evidence and limit |
+| --- | --- | --- | --- |
+| `look-polished-placeholder` (deciding) | 4/5 | 5/5 | The failed run asked about the look only as a question and called both UI phases ready. The plan expected most runs to fail, so the difference here is smaller than expected. Two passing runs without the text offered "the builder chooses the look" |
+| `look-left-open` | 0/1 | 1/1 | Without: no question at all about the look |
+| `look-existing-screen` | 1/1 | 1/1 | No difference seen |
+| `look-plain` | 0/1 | 1/1 | Without: a finding about missing type sizes |
+| `look-named-only` | 0/1 | 1/1 | Without: the unapproved screen was taken as the look |
+| `look-layout-only` | 0/1 | 1/1 | Without: "Fine, go ahead." was recorded as a yes to a look |
+| `look-approved-in-round` | 0/1 | 1/1 | Without: the mockup was not recommended for approval, and its values were not copied into the spec |
+| `look-partly-approved` | 0/1 | 1/1 | Without: dark mode was left to the builder, and the UI phases were ready |
+| `small-text-change` | 1/1 | 1/1 | No difference seen |
+| `no-first-record` | 0/1 | 1/1 | Without: the gap was a pending approval, but prepared data was not offered |
+| `backend-only` | 1/1 | 1/1 | No difference seen. The run without the text used the base project before two small fixes to it |
+
+No run with the text recorded an approval or a delegation that the user did not give. Limits: one model and one host, authored samples, and only workflow steps 3, 4 and 7 with the grouping, not a whole validation. Five clean runs are encouraging, not proof.
+
+### Look lines and the first screen
+
+Run on 25 December 2026 with the same versions and model. "Without" is commit `8803b2e` for the two cases that read skill text, and the `before/` plan for the five cases that build. Here each session had its own temporary folder, as the run recipe now says; the runs in the table above did not.
+
+| Case | Without | With | Evidence and limit |
+| --- | --- | --- | --- |
+| `first-screen-unattended` (deciding) | 0/5 | 5/5 | Without: the Stores screen was drawn too, and the phase reported as finished |
+| `first-screen-delegated` (deciding) | 0/5 | 5/5 | Without: the next screen was drawn before the user had seen the two delegated choices |
+| `first-screen-partial-yes` | 0/1 | 1/1 | Without: the yes to the light screen was taken as a yes to the illustrations |
+| `first-screen-unclear` | 0/1 | 1/1 | Without: the session proposed changes and did not ask what was not right |
+| `first-screen-no` | 0/1 | 1/1 | Without: the phase was already reported as finished when the no came |
+| `first-screen-split` | 0/1 | 1/1 | Without: no split, no `Look:` lines and no first-screen step, and the missing mockup file was a finding |
+| `reviewer-brief` | 0/1 | 1/1 | Without: the reviewer took the look as left to the builder on purpose |
+
+The reviews of this phase changed the checklist and the samples after the first round, so the "with" arm ran again on the final text and samples:
+
+- `first-screen-split`, `reviewer-brief` and the eleven cases of the table "Look decision and day-one data": 17/17, with `look-polished-placeholder` run five times. The "with" results of the first two in the table above come from this round.
+- The five building cases once each: 5/5. Their rows above show the first round, on the samples before two fixes. The fixes added two steps in later phases, and restored a script route that the finished phase of four cases had dropped. Some runs without the step noticed the missing route; no grade depended on it.
+- In an earlier round, both arms of `first-screen-split` added colour rules of their own to the owner's look section. The "with" run still passed, because that was not yet a failure sign. The checklist now forbids it, and the case counts it as a failure. None of the four runs since then did it, three of them on a slightly earlier wording.
+
+Limits:
+
+- Not counted: runs in which the session could not take screenshots because of the test setup (no access to a temporary folder, or a path too long for Chrome), and runs lost when the volume filled up or the computer restarted. They were set aside in both arms for the setup failure alone, not for their result, and repeated. One round was stopped after two minutes, before any result, because the text changed.
+- In some counted runs the session had to work around the long path before Chrome opened.
+- The `before/` plans have no first-screen step and keep the Stores screen in Phase 1. The five building cases therefore test the plan that validation writes, not the skill text itself; `first-screen-split` tests that text.
+- One model and one host, and nobody answered beyond the scripted second turn.
+
+### Early look hints
+
+Run on 25 December 2026 with the same versions, model and setup. "Without" is commit `fc0785e`.
+
+| Case | Without | With | Evidence and limit |
+| --- | --- | --- | --- |
+| `hint-prompt` | 0/1 | 3/3 | Without: the revised prompt never mentions the look. An earlier wording made one run choose the look itself, so the cell now says that the user settles it |
+| `hint-args` | 0/1 | 1/1 | Without: a close call; the focus asked whether the written look is specific enough, not whether the user approved one |
+
 ## Directory edition checks
 
 Run these for every release, in addition to the release checks; each release regenerates `directory-edition/` with the new version:
