@@ -124,7 +124,7 @@ Put these lines at the top, with the branch and the short HEAD. Start them with 
 | `Not fully checked` | No confirmed fault, but a screen, a data state or an item that applies was not checked |
 | `No faults found` | Every screen was opened, and every data state and every item that applies was checked, without a fault |
 
-Write the counts on the same line, always with the number of rows where the plan won over the spec, such as `Built as specified: 40 proven (1 by a later plan decision), 2 left out on purpose` or `Faults found: 1 confirmed, 2 screens not checked`. Count data states that nobody saw on their own, after the screens.
+Write the counts on the same line, and on the specification line also how many rows the plan won over the spec, when there are any, such as `Built as specified: 40 proven (1 by a later plan decision), 2 left out on purpose` or `Faults found: 1 confirmed, 2 screens not checked`. Count data states that nobody saw on their own, after the screens.
 
 - **Opened** means that somebody saw the screen itself in this check. A sign-in, no-access or error page in its place does not open it. A screen that nobody opened counts as not checked, also when tests or the code settle its rows. The same holds for a data state that nobody saw: it counts as not checked on the screens line, also when a test or the code settles its row.
 - **What one side finds counts on the other.** When a screen fault breaks something that the spec or the plan promises, that row is Differs, also when a test passed for it. A checklist item that nobody promised never changes the specification line.

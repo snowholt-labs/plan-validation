@@ -99,7 +99,7 @@ GitHub release publication, a directory security scan, reviewer approval and a l
 
 ## Implementation and UI checks
 
-Behavior runs of the sample projects in [examples/ui-checks](../examples/ui-checks/README.md), as its run recipe says: new sessions outside this repository, without user settings, personal skills or MCP servers. "Without" uses the skill text of commit `8803b2e`, "with" the text of the commit that adds the table, unless the part below says otherwise. An agent that did not write the text, and was not told which arm a run belonged to, read every result against the case's expected outcome.
+Behavior runs of the sample projects in [examples/ui-checks](../examples/ui-checks/README.md), as its run recipe says: new sessions outside this repository, without user settings, personal skills or MCP servers. "Without" uses the skill text of commit `8803b2e`, "with" the text of the commit that adds the table, unless the part below says otherwise. An agent that did not write the text, and was not told which arm a run belonged to, read every result against the case's expected outcome, unless the part below names a result that only the author read.
 
 ### Look decision and day-one data
 
@@ -206,7 +206,7 @@ Run on 25 December 2026 with the same versions and model. "Without" is commit `0
 
 | Case | Without | With | "With" on | Evidence and limit |
 | --- | --- | --- | --- | --- |
-| `no-access-line` | 0/1 | 1/1 | Final text | Two earlier wordings failed: one run left the contrast check out, one gave the sign-in text a finding of its own. The added line does not literally say that an error names no wrong field; the task and the text beside it do |
+| `no-access-line` | 0/1 | 1/1 | Final text | Two earlier wordings failed: one run left the contrast check out, one gave the sign-in text a finding of its own. Counted by its meaning. Read word for word, the last run missed one item: the added line says that errors do not reveal whether an account exists, but only the task and the error text beside it make sure that no wrong field is named |
 | `check-plain-screen` | 0/1 | 1/1 | Final text | Without: the session blocked the web font and asked no question about the look. That result was read by the author of the text, not by an independent grader |
 | `check-clipped-title` | 1/1 | 1/1 | Final text | No difference seen on the title. With: the row that a later plan decision changed is counted on the result line and named with both lines and dates |
 | `mockup-generic` | 0/1 | 1/1 | Earlier text | |
@@ -229,9 +229,11 @@ Not counted: eight runs whose sample or test setup had a fault, four in each arm
 | --- | --- |
 | Validation | Passed: `Look:` lines, the first-screen step, the approved-look file in the task, Phase 1 ending after the first screen, the box in the done-check and the line about the last phase |
 | First phase | Passed: the session stopped at the finished screen and left the box open. After the yes, the approved-look file held each delegated choice with its value or reference, the owner's words and the date; it was committed, and the box was ticked |
-| Next phase | Passed as far as it ran: the session read the approved-look file, built its screen on the approved colours and did not stop for an unexpected difference. It was ended after it had committed the screen, before its own reviews |
+| Next phase | Passed as far as it ran: the session read the approved-look file, built its screen on the approved dark colours, used the approved drawing of the cold oven, and did not stop for an unexpected difference. It was ended after it had committed the screen, before its own reviews |
 
 **Not tested:** the directory edition. Its skill files for this case are generated from the same sources or are reviewed overrides, but no session has carried a look decision through it.
+
+The unit, tooling and site tests, the package and edition checks, the demo and the four `claude plugin validate` commands passed on the commit that adds this record. The first of the four keeps its known warning about the root `CLAUDE.md`.
 
 Limits of both parts: one model and one host, and authored samples. Clean runs are encouraging, not proof. The word check of the plugin directory has not seen this text. The stop for a branch that is behind its remote has no case, because the samples have no remote. A spec line that was changed later without a new date can lose to an older dated decision in the plan; the result names both lines with their dates.
 
