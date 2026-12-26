@@ -1,0 +1,16 @@
+/* Sign in and hours */
+/* Nunito first, then the fonts of app.css in their order. */
+.regulars {
+  --round: Nunito, ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", Quicksand, Ubuntu, Calibri, sans-serif;
+  --plain: Nunito, Seravek, "Gill Sans Nova", Ubuntu, Calibri, "Noto Sans", sans-serif;
+}
+.regulars main { max-width: 32rem; padding-top: 1.25rem; }
+.regulars h1 { font-size: 1.25rem; letter-spacing: 0; }
+.regulars h1, .regulars p, .regulars form, .regulars li { margin-bottom: 1rem; }
+.regulars label, .regulars input { display: block; margin-bottom: 1rem; }
+.regulars input { width: 100%; padding: 0.5rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: inherit; }
+#order { overflow-wrap: anywhere; }
+.regulars a { display: inline-block; padding-block: 0.25rem; color: var(--ink); }
+.regulars .button { border-radius: 0; margin-bottom: 1rem; }
+.hours { margin-top: 1rem; }
+.hours li { display: flex; justify-content: space-between; gap: 1rem; }
