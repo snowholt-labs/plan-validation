@@ -1,5 +1,27 @@
 # Release verification
 
+## 0.10.0 release checks
+
+Checked on 26 December 2026 on Linux, using Python 3.14.4 and Claude Code 2.1.358. These are package checks on the release branch; they are not publication or live-plugin acceptance results.
+
+| Check | Observed result | Evidence and limit |
+| --- | --- | --- |
+| Renderer regression suite | 170 tests passed | The renderer, `diagrams.py` and the report scripts are unchanged since 0.9.3; rendering tests do not establish model behavior |
+| Edition and sample tooling suite | 110 tests passed | Tests for `build_directory_edition.py`, `check_directory_edition.py`, `check_package.py` and the sample projects in `examples/ui-checks/`, which are built in both arms; they do not test an agent |
+| Package and local documentation links | Passed | Four skills, 5 SVG icons, 214 Markdown files and 23 directory edition files checked in an export of the release tree; plugin, marketplace, Codex and directory edition manifests agree at 0.10.0 |
+| Directory edition sync and policy | Passed | `build_directory_edition.py --check` reports the committed edition up to date; `check_directory_edition.py` checked 23 files |
+| Claude plugin validation | Passed; the root has one warning | Both root `claude plugin validate` commands pass without `--strict`, with the expected warning that the root `CLAUDE.md` is not loaded as plugin context. Both directory edition commands (`--profile directory --strict` and the manifest) pass; they suggest an install line in the edition's README, which is left out because the directory refused 0.9.1 for install text |
+| Retry demonstration | Three tests with one expected failure; corrected control has three passing tests | Existing authored fixture and renderer executed; not an effectiveness benchmark |
+| Documentation site | 47 tests passed; 14 pages built | The built changelog page shows the 0.10.0 entry |
+| Agent behavior of the new checks | Not repeated for the release | See [Implementation and UI checks](#implementation-and-ui-checks) for the sample sessions, and for the cases that were not run on the final text |
+| Directory check on 0.10.0 | Unknown | The directory's own check cannot be run locally. It refused an earlier merge into `main` at 0.9.3 (`faa9470`) because text changed in a plugin with commands, and the text changed again |
+| Validation run through a real compaction | Unknown | `SKILL.md` was shortened for this (#100); no live run through a compaction is recorded |
+| Manual run of the directory edition | Unknown | Not repeated for 0.10.0. The connected case of the new checks was not run in this edition either |
+
+Known issue: an approval recorded in a later session gets conflicting instructions in the directory edition (#91).
+
+GitHub release publication, a directory submission, a directory security scan, reviewer approval and a live listing remain distinct states. None of them is recorded here for 0.10.0.
+
 ## 0.9.3 release checks
 
 Checked on 15 December 2026 on Linux, using Python 3.14.4 and Claude Code 2.1.345. These are package checks on the release branch; they are not publication or live-plugin acceptance results.

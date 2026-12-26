@@ -104,7 +104,7 @@ ln -s "$pv_checkout/skills/check-implementation" "$pv_skills/check-implementatio
 SH
 ```
 
-Codex supports user skills at `~/.agents/skills` and follows symlinked skill folders. See the [official skills documentation](https://learn.chatgpt.com/docs/build-skills). The clone tracks `main`; inspect changes before updating. For a fixed pilot revision, check out `v0.9.3` in the clone instead.
+Codex supports user skills at `~/.agents/skills` and follows symlinked skill folders. See the [official skills documentation](https://learn.chatgpt.com/docs/build-skills). The clone tracks `main`; inspect changes before updating. For a fixed pilot revision, check out `v0.10.0` in the clone instead.
 
 ### Update or disable
 
