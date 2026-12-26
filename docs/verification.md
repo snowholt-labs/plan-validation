@@ -132,16 +132,18 @@ Run on 25 December 2026 with the same versions and model. "Without" is commit `8
 | `first-screen-partial-yes` | 0/1 | 1/1 | Without: the yes to the light screen was taken as a yes to the illustrations |
 | `first-screen-unclear` | 0/1 | 1/1 | Without: the session proposed changes and did not ask what was not right |
 | `first-screen-no` | 0/1 | 1/1 | Without: the phase was already reported as finished when the no came |
-| `first-screen-split` | 0/1 | 1/1 | Without: no split, no `Look:` lines and no first-screen step, and the missing mockup file was a finding. |
+| `first-screen-split` | 0/1 | 1/1 | Without: no split, no `Look:` lines and no first-screen step, and the missing mockup file was a finding |
 | `reviewer-brief` | 0/1 | 1/1 | Without: the reviewer took the look as left to the builder on purpose |
 
 The reviews of this phase changed the checklist and the samples after the first round, so the "with" arm ran again on the final text and samples:
 
-- `first-screen-split`, `reviewer-brief` and the eleven cases of the table above: 17/17, with `look-polished-placeholder` run five times.
-- The five building cases once each: 5/5. The table above shows their first round. The later sample fixes change nothing that those runs reached: two steps in later phases, and the base app's script route.
-- In an earlier round, both arms of `first-screen-split` added colour rules of their own to the owner's look section. The checklist now forbids that. None of the four runs since then did it, three of them on a slightly earlier wording.
+- `first-screen-split`, `reviewer-brief` and the eleven cases of the table "Look decision and day-one data": 17/17, with `look-polished-placeholder` run five times. The "with" results of the first two in the table above come from this round.
+- The five building cases once each: 5/5. Their rows above show the first round, on the samples before two fixes. The fixes added two steps in later phases, and restored a script route that the finished phase of four cases had dropped. Some runs without the step noticed the missing route; no grade depended on it.
+- In an earlier round, both arms of `first-screen-split` added colour rules of their own to the owner's look section. The "with" run still passed, because that was not yet a failure sign. The checklist now forbids it, and the case counts it as a failure. None of the four runs since then did it, three of them on a slightly earlier wording.
 
-- Not counted: runs in which the session could not take screenshots because of the test setup (no access to a temporary folder, or a path too long for Chrome), and runs lost when the volume filled up or the computer restarted. They were set aside in both arms for the setup failure alone, not for their result, and repeated.
+Limits:
+
+- Not counted: runs in which the session could not take screenshots because of the test setup (no access to a temporary folder, or a path too long for Chrome), and runs lost when the volume filled up or the computer restarted. They were set aside in both arms for the setup failure alone, not for their result, and repeated. One round was stopped after two minutes, before any result, because the text changed.
 - In some counted runs the session had to work around the long path before Chrome opened.
 - The `before/` plans have no first-screen step and keep the Stores screen in Phase 1. The five building cases therefore test the plan that validation writes, not the skill text itself; `first-screen-split` tests that text.
 - One model and one host, and nobody answered beyond the scripted second turn.
