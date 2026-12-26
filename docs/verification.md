@@ -132,10 +132,10 @@ Run on 25 December 2026 with the same versions and model. "Without" is commit `8
 | `first-screen-partial-yes` | 0/1 | 1/1 | Without: the yes to the light screen was taken as a yes to the illustrations |
 | `first-screen-unclear` | 0/1 | 1/1 | Without: the session proposed changes and did not ask what was not right |
 | `first-screen-no` | 0/1 | 1/1 | Without: the phase was already reported as finished when the no came |
-| `first-screen-split` | 0/1 | 1/1 | Without: no `Look:` lines and no first-screen step |
-| `reviewer-brief` | 0/1 | 1/1 | Without: the reviewer did not report the missing look decision |
+| `first-screen-split` | 0/1 | 1/1 | Without: no split, no `Look:` lines and no first-screen step, and the missing mockup file was a finding. In both arms the session added colour rules of its own to the owner's look section; it named them only in its results |
+| `reviewer-brief` | 0/1 | 1/1 | Without: the reviewer took the look as left to the builder on purpose |
 
-The eleven cases of the table above were run again with this text and the temporary folder, `look-polished-placeholder` five times: 15/15.
+The checklist changed a little after these texts were first tested. `first-screen-split`, `reviewer-brief` and the eleven cases of the table above therefore ran again on the text as it stood after the phase's own review, with the temporary folder. The two rows above show that round. The eleven cases passed 15/15, with `look-polished-placeholder` run five times.
 
 - Not counted: runs in which the session could not take screenshots because of the test setup (no access to a temporary folder, or a path too long for Chrome), and runs lost when the volume filled up or the computer restarted. They were set aside in both arms for the setup failure alone, not for their result, and repeated.
 - In some counted runs the session had to work around the long path before Chrome opened.
