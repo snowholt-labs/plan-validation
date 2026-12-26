@@ -426,15 +426,15 @@ When the last phase is merged into `<plan branch>`, run `/plan-validation:check-
 - Modify: `README.md`, `SECURITY.md`, `editions/directory/README.md`, `editions/directory/plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json` (descriptions only)
 - Modify in `site/src/content/docs/`: `index.mdx`, `features.md`, `get-started.md`, `troubleshooting.md`, `phased-implementation.md`, `reports-and-handoffs.md`, `safety-and-limitations.md`
 
-- [ ] **Step 1: Find every list of the skills** with `git grep -n 'revise-prompt\|hree .*skills' -- README.md SECURITY.md editions site/src .claude-plugin .codex-plugin`. Update each: the count, the new skill, the Codex installer line in `README.md`, `index.mdx` and `get-started.md`, and the loop and link commands of the manual install in `get-started.md`.
-- [ ] **Step 2: Add the sections:**
+- [x] **Step 1: Find every list of the skills** with `git grep -n 'revise-prompt\|hree .*skills' -- README.md SECURITY.md editions site/src .claude-plugin .codex-plugin`. Update each: the count, the new skill, the Codex installer line in `README.md`, `index.mdx` and `get-started.md`, and the loop and link commands of the manual install in `get-started.md`.
+- [x] **Step 2: Add the sections:**
   - `features.md`: `### check-implementation` (what it reads, runs and never changes; the two result lines) and `## Plans with screens` (the three look rules in plain words, what validation asks and what it only records), with links to the sources: WCAG 2.2, Anthropic's `frontend-design` skill (Apache-2.0) and Vercel's Web Interface Guidelines (MIT). Say that the rules are restated and nothing was copied.
   - `phased-implementation.md`: the stop at the first screen in the numbered steps and in the text for repository instructions, and `## After the last phase`.
   - `reports-and-handoffs.md`: the new section 8 line, and `implementation-check-<short HEAD>.md` beside the report.
   - `SECURITY.md` and `safety-and-limitations.md`: the new skill is read-only for the repository, runs only tests and the documented local start command, and changes no data without a yes. It can miss things, and "Built as specified" is not a guarantee.
-- [ ] **Step 3: Rebuild the edition** with `python3 scripts/build_directory_edition.py`. Run EDITION, PACKAGE, TOOLS and SITE. Expected: all pass.
-- [ ] **Step 4: Search for leftovers** with `git grep -in 'three skills\|three agent skills' -- README.md AGENTS.md editions directory-edition site/src`. Expected: no match.
-- [ ] **Step 5: Commit.** `Document the implementation check and the UI checks`
+- [x] **Step 3: Rebuild the edition** with `python3 scripts/build_directory_edition.py`. Run EDITION, PACKAGE, TOOLS and SITE. Expected: all pass.
+- [x] **Step 4: Search for leftovers** with `git grep -in 'three skills\|three agent skills' -- README.md AGENTS.md editions directory-edition site/src`. Expected: no match.
+- [x] **Step 5: Commit.** `Document the implementation check and the UI checks`
 
 ### Task 10: Connected test and final checks
 

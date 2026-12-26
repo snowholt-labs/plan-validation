@@ -1,6 +1,6 @@
 ---
 title: Features
-description: What the three skills do, what each one changes, and why checking a plan before implementation helps.
+description: What the four skills do, what each one changes, and why checking a plan before implementation helps.
 ---
 
 A plan can read well and still point to a file that does not exist, leave out an acceptance criterion or tell you to run a command that fails. Plan Validation checks those things before another agent session starts building from the plan.
@@ -14,7 +14,7 @@ A plan can read well and still point to a file that does not exist, leave out an
 
 It works with ordinary Markdown plans. [Superpowers](https://github.com/obra/superpowers) is optional.
 
-## The three skills
+## The four skills
 
 ### validation-args
 
@@ -27,5 +27,36 @@ Reviews and revises the selected plan and specification, and adds a `## Phase wo
 ### revise-prompt
 
 Scores a prompt, imagines how it would fail and fixes those causes, waits only for questions that block the revision, uses defaults it tells you about, and returns a revision you can copy with a test you can run. Give it the output of a failed run and it finds the root cause and makes a minimal fix. It changes nothing but the conversation and never runs the prompt you give it.
+
+### check-implementation
+
+Checks finished work against its approved specification, after the last phase is merged. It lists every requirement as a row and looks for its evidence: a place in the code, and a test that ran or a screen that was opened in this check. A ticked box in the plan is not evidence. A fresh reviewer then looks for requirements that have no row. It also lists changes that nobody asked for.
+
+The result starts with one line, or two for a plan with screens:
+
+- **Specification:** `Built as specified`, `Gaps found` or `Not fully checked`.
+- **Screens:** `No faults found`, `Faults found` or `Not fully checked`.
+
+When the plan and the specification disagree, the specification wins, unless the plan records a later decision of yours. The result names both lines.
+
+It runs tests, done-check commands and the documented command that starts the app on your machine, and nothing else. It asks before anything that could change data. It changes nothing in the repository, fixes nothing and does not repeat a code review. It can miss things, so `Built as specified` is not a guarantee. For when to run it, see [After the last phase](/plan-validation/phased-implementation/#after-the-last-phase).
+
+## Plans with screens
+
+A plan can be correct in every detail and still give screens that nobody likes, because the look was first judged when everything was built. For a plan that adds screens or changes how they look, validation follows three rules:
+
+1. **You decide the look first.** The specification holds one of three decisions, made by you: a new look with a mockup you approved for its look, an existing screen to follow, or plain on purpose. Approving a whole plan, or a mockup only for its layout, does not decide the look. While it is open, the phases that draw screens wait.
+2. **Every task that draws something names that look,** with what has to match.
+3. **You see the first finished screen before the others are drawn.** The session shows it at phone and desktop width and waits for your yes.
+
+Validation also reads the plan for what screens often miss: loading, empty and error states, keyboard use, contrast, small screens, right-to-left languages, and values that nothing fills on day one.
+
+- **It asks you** about the look, about a new way to create data and about other product choices.
+- **It only records** what has a usual answer, such as a line for keyboard use and contrast, or short wording for an error. You find these under "Decisions made without your reply" in the report.
+- **A change inside an existing screen** that keeps its look gets no question about the look. A plan without screens gets none of this.
+
+After the build, `check-implementation` checks the finished screens for the same points. A broken or unreadable screen is a fault, also when you approved the look. Whether a screen is attractive is never a fault; you get at most three questions about it.
+
+The rules are restated in this project's own words, and nothing was copied. They draw on [WCAG 2.2](https://www.w3.org/TR/WCAG22/) for the numbers, on Anthropic's [`frontend-design`](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) skill (Apache-2.0) and on Vercel's [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) (MIT).
 
 For setup, see [Get started](/plan-validation/get-started/). For what a report contains, see [Reports and handoffs](/plan-validation/reports-and-handoffs/).

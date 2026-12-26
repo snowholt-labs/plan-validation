@@ -24,12 +24,13 @@ claude plugin list
 claude plugin details plan-validation
 ```
 
-Look for all three skills in the component inventory. Start a fresh session in your project. The plugin commands are:
+Look for all four skills in the component inventory. Start a fresh session in your project. The plugin commands are:
 
 ```text
 /plan-validation:validation-args
 /plan-validation:validate-plan
 /plan-validation:revise-prompt
+/plan-validation:check-implementation
 ```
 
 This is the project's own marketplace, not Anthropic's official directory. Installation follows the [Claude marketplace mechanism](https://code.claude.com/docs/en/plugin-marketplaces).
@@ -71,13 +72,13 @@ Your project's plan/spec edits and saved reports remain your files. Review them 
 
 ## Codex skills
 
-Inside Codex, request all three skills from the built-in installer:
+Inside Codex, request all four skills from the built-in installer:
 
 ```text
-$skill-installer install validate-plan, validation-args and revise-prompt from https://github.com/snowholt-labs/plan-validation, using skills/validate-plan, skills/validation-args and skills/revise-prompt.
+$skill-installer install validate-plan, validation-args, revise-prompt and check-implementation from https://github.com/snowholt-labs/plan-validation, using skills/validate-plan, skills/validation-args, skills/revise-prompt and skills/check-implementation.
 ```
 
-Resolve an existing installation instead of overwriting it. If skills do not appear, restart Codex. Invoke with `$validation-args`, `$validate-plan` and `$revise-prompt`. A packaged plugin may expose a namespace; use the exact name shown by its skill picker.
+Resolve an existing installation instead of overwriting it. If skills do not appear, restart Codex. Invoke with `$validation-args`, `$validate-plan`, `$revise-prompt` and `$check-implementation`. Keep `check-implementation` beside `validate-plan`: it reads the user interface checklist there. A packaged plugin may expose a namespace; use the exact name shown by its skill picker.
 
 ### Manual clone and symlinks
 
@@ -88,7 +89,7 @@ bash <<'SH'
 set -eu
 pv_checkout="$HOME/.local/share/plan-validation-skills"
 pv_skills="$HOME/.agents/skills"
-for pv_path in "$pv_checkout" "$pv_skills/validate-plan" "$pv_skills/validation-args" "$pv_skills/revise-prompt"; do
+for pv_path in "$pv_checkout" "$pv_skills/validate-plan" "$pv_skills/validation-args" "$pv_skills/revise-prompt" "$pv_skills/check-implementation"; do
   if [ -e "$pv_path" ] || [ -L "$pv_path" ]; then
     printf 'Already exists; inspect before installing: %s\n' "$pv_path" >&2
     exit 1
@@ -99,6 +100,7 @@ git clone https://github.com/snowholt-labs/plan-validation.git "$pv_checkout"
 ln -s "$pv_checkout/skills/validate-plan" "$pv_skills/validate-plan"
 ln -s "$pv_checkout/skills/validation-args" "$pv_skills/validation-args"
 ln -s "$pv_checkout/skills/revise-prompt" "$pv_skills/revise-prompt"
+ln -s "$pv_checkout/skills/check-implementation" "$pv_skills/check-implementation"
 SH
 ```
 
@@ -112,6 +114,12 @@ For the manual clone on `main`:
 git -C "$HOME/.local/share/plan-validation-skills" pull --ff-only
 ```
 
+A clone made before `check-implementation` was added has no link for it yet. After the update, add the one that is missing:
+
+```bash
+ln -s "$HOME/.local/share/plan-validation-skills/skills/check-implementation" "$HOME/.agents/skills/check-implementation"
+```
+
 A clone made before the move to `snowholt-labs/plan-validation` can point at the new location first:
 
 ```bash
@@ -122,7 +130,7 @@ An installer-created copy does not follow that clone. Use the installer to prepa
 
 To disable a skill without deleting it, add a `[[skills.config]]` entry to your existing `~/.codex/config.toml`, using the exact absolute `SKILL.md` path shown by Codex, with `enabled = false`. Preserve the rest of your configuration and restart Codex. [Official enable/disable guidance](https://learn.chatgpt.com/docs/build-skills#enable-or-disable-local-codex-skills).
 
-To remove the manual symlink installation, first verify that each path is a symlink to this clone. Remove those three symlinks only; keep the clone if it contains changes. Do not delete a skill folder from another installation. The built-in installer route may use a different user skill location; inspect its actual installed path.
+To remove the manual symlink installation, first verify that each path is a symlink to this clone. Remove those four symlinks only; keep the clone if it contains changes. Do not delete a skill folder from another installation. The built-in installer route may use a different user skill location; inspect its actual installed path.
 
 ## Plugin package for Codex
 
