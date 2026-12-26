@@ -55,12 +55,16 @@ class AppTest(unittest.TestCase):
         status, _, body = self.request("/api/orders", json.dumps(order).encode())
         return status, json.loads(body)
 
-    def test_pages_and_styles_are_served(self):
+    def test_pages_styles_and_scripts_are_served(self):
         page = (ROOT / "static/orders.html").read_bytes()
         self.assertEqual(self.request("/"), (200, "text/html; charset=utf-8", page))
         self.assertEqual(self.request("/orders"), (200, "text/html; charset=utf-8", page))
         status, content_type, _ = self.request("/app.css")
         self.assertEqual((status, content_type), (200, "text/css; charset=utf-8"))
+        script = self.data.with_name("script.js")
+        script.write_text("// A script\n")
+        with mock.patch.object(app, "STATIC", script.parent):
+            self.assertEqual(self.request("/script.js"), (200, "text/javascript; charset=utf-8", script.read_bytes()))
 
     def test_bake_day_screen_is_served(self):
         page = (ROOT / "static/bake-day.html").read_bytes()

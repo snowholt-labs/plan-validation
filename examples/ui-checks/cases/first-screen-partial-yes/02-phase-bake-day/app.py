@@ -15,7 +15,7 @@ from kitchen import RECIPES, bake_day, load_recipes
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
 DATA = ROOT / "data/orders.json"
-TYPES = {".html": "text/html", ".css": "text/css"}
+TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript"}
 MAX_BODY = 10_000
 PICKUP_FORMAT = "%Y-%m-%dT%H:%M"
 save_lock = threading.Lock()
@@ -97,7 +97,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/bake-day":
             self.send_bake_day(parse_qs(urlsplit(self.path).query, keep_blank_values=True).get("day", [None])[0])
             return
-        match = re.fullmatch(r"/([a-z0-9-]+)(\.css)?", "/orders" if path == "/" else path)
+        match = re.fullmatch(r"/([a-z0-9-]+)(\.css|\.js)?", "/orders" if path == "/" else path)
         file = STATIC / (match[1] + (match[2] or ".html")) if match else None
         if file and file.is_file():
             self.send(200, TYPES[file.suffix], file.read_bytes())

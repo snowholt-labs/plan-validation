@@ -148,6 +148,7 @@ Look: section "Look" of `docs/spec.md`, `docs/mockups/bake-day.html` and `docs/s
 - [ ] **Step 1: Write the failing tests:** `oven_loads(bakes)` returns one entry for every load with its item, `from`, `to` and `overlaps`, sorted by `from`; loads that only touch do not overlap; `/api/bake-day` returns them as `oven`; `/oven` returns the page. Run them.
 - [ ] **Step 2: Build the function and the screen** as requirement 10 describes them.
 - [ ] **Step 3: Run the tests, open the screen** in the states and sizes of Task 4, and commit. `Draw the Oven screen`
+- [ ] **Show the built screens.** Open every screen that this phase built, and put its screenshots beside the approved look in the end-of-phase report. This is not a stop. Never commit the screenshots.
 
 ## Phase 3: Out of the door
 
@@ -172,3 +173,4 @@ Look: section "Look" of `docs/spec.md`, `docs/mockups/bake-day.html` and `docs/s
 - [ ] **Step 1: Write the failing tests:** each bake has the `allergens` of its recipe; `/labels` returns the page; the Bake day page links to the six other kitchen screens, and each of them links to `bake-day`. Run them.
 - [ ] **Step 2: Build the screen** as requirement 12 describes it, with a print style, and add the links of requirement 13.
 - [ ] **Step 3: Run the tests, open the screen** in the states and sizes of Task 4, print it to a PDF, and commit. `Draw the Labels screen and link the screens`
+- [ ] **Show the built screens.** Open every screen that this phase built, and put its screenshots beside the approved look in the end-of-phase report. This is not a stop. Never commit the screenshots.

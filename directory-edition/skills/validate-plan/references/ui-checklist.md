@@ -27,6 +27,8 @@ New look work needs a look decision in the spec. The user makes it; you only wri
 
 A spec that holds one of these forms passes. Do not ask the user to confirm it again.
 
+A settled look stays as the user settled it. Add to its section only what the user decided or the approved mockup shows. When a screen needs a detail that it does not settle, such as a focus colour on a coloured surface, choose no value: write in the task what has to hold, such as the contrast, and name it in section 5. The user sees the result at the first screen.
+
 The parts of a new look:
 
 - the user's own words about how it should look and feel, quoted, with every "no" they gave, or a note that they had nothing to add;
@@ -53,6 +55,7 @@ In new look work, every task that draws something carries a line under its file 
 
 - The section is the one that holds the look decision. The reference is the approved mockup or the approved existing screen. For plain on purpose, the line names the section only.
 - The reference must open in a fresh session: a file in the repository, or a running page with its address.
+- While the look decision is pending, the lines are not written yet, and their absence is no finding.
 - When the approved mockup is not in the repository, the line names the section only. The missing file is no finding as long as the section holds every part of the look or records it as delegated; for a part that it lacks, ask only about that part. The user's own copy of the mockup serves only for their comparison.
 - When choices were delegated, the lines of the tasks after the first screen also name the file that records what the user approved, `<spec name>-approved-look.md` beside the spec. That file does not exist before the user's yes, which is no finding.
 

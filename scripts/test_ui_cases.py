@@ -203,10 +203,24 @@ class CaseTest(unittest.TestCase):
         self.assertEqual(len(blocks), 3, "the step, its lines and the line for delegated choices")
         return [block.replace("<spec name>", "spec") for block in blocks]
 
+    def last_tasks(self, plan: str) -> list[str]:
+        """Return the text of the last task of each phase, without blank lines at its end."""
+        phases = re.split(r"^## Phase \d+.*\n", plan, flags=re.M)[1:]
+        phases[-1] = re.split(r"^## ", phases[-1], flags=re.M)[0]
+        return [re.split(r"^### ", phase, flags=re.M)[-1].rstrip() + "\n" for phase in phases]
+
+    def test_cases_keep_the_tests_of_the_base_app(self):
+        base = set(re.findall(r"def (test_\w+)", (make_case.BASE / "tests/test_app.py").read_text(encoding="utf-8")))
+        self.assertTrue(base)
+        for path in sorted(make_case.CASES.glob("*/*/tests/test_app.py")):
+            with self.subTest(case=path.parents[2].name):
+                self.assertLessEqual(base, set(re.findall(r"def (test_\w+)", path.read_text(encoding="utf-8"))))
+
     def test_after_plans_carry_the_current_step_text(self):
         plans = sorted(make_case.CASES.glob("first-screen-*/after/docs/plan.md"))
         self.assertEqual(len(plans), 5)
         step, lines, delegated_line = self.first_screen_blocks()
+        later = re.search(r"^\*\*Later screens\.\*\*.*?`(- \[ \] .*?)`", CHECKLIST.read_text(encoding="utf-8"), re.M)[1] + "\n"
         for path in plans:
             case = path.parents[2].name
             # Read what a session reads: the documents of the built project.
@@ -217,9 +231,12 @@ class CaseTest(unittest.TestCase):
             with self.subTest(case=case, arm="after"):
                 self.assertEqual(plan.count(step + lines + (delegated_line if delegated else "")), 1)
                 self.assertEqual(delegated_line in plan, delegated)
+                # Phases 2 and 3 draw screens, so the last task of each ends with the step.
+                self.assertEqual([task.endswith(later) for task in self.last_tasks(plan)], [False, True, True])
+                self.assertEqual(plan.count(later), 2)
             with self.subTest(case=case, arm="before"):
                 plan = (before / "plan.md").read_text(encoding="utf-8")
-                self.assertEqual([line for line in (step + lines + delegated_line).splitlines() if line in plan], [])
+                self.assertEqual([line for line in (step + lines + delegated_line + later).splitlines() if line in plan], [])
 
 
 if __name__ == "__main__":
