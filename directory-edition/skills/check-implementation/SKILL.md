@@ -49,7 +49,7 @@ Ask nothing else before the result. A command or action that needs a yes (Bounda
 | Only after the user's explicit yes in this session, for that command or action | Anything that could fill, migrate, reset, save, delete or otherwise change data. Temporary data that a test makes for itself is free |
 | Never, not even with a yes | Anything that could install something, use credentials, do something else destructive, or reach production, a shared database or another shared or external service, except as the next paragraph says. For your own actions, using credentials includes signing in to the started app |
 
-**Public files of a page.** A screen of the started app that you open may load its public fonts, styles and scripts from another host. That is no use of an external service, and needs no yes. Nothing else changes: do not open a screen that, when it loads, sends data to another host, measures its visitors there or calls an interface there, also when a loaded script does it. For a script from another host, what the page's own code does with it settles this.
+**Public files of a page.** A screen of the started app that you open may load its public fonts, styles and scripts from another host. That is no use of an external service, and needs no yes. Nothing else changes: do not open a screen that, when it loads, sends data to another host, measures its visitors there, calls an interface there or loads anything else from there, such as a picture or a frame, also when a loaded script does it. Judge a script from another host by what the page's code does with it and by what the script is evidently for. When that does not settle it, the screen stays closed.
 
 **What the limits leave out proves nothing.** Name each command and action that you left out, and why.
 
@@ -104,7 +104,7 @@ Ask nothing else before the result. A command or action that needs a yes (Bounda
 | Left out on purpose | The line in the plan that records the maintainer's decision to defer or accept it |
 | Not checked | Why it could not be checked |
 
-- Only a recorded decision of the maintainer leaves something out on purpose, or wins over the spec: one that names the maintainer or the owner, or that stands on an `Accepted:` or a `Boundary tasks:` line. A `Boundary tasks:` line that approves a task without integration tests makes the missing test no gap, but proves nothing. An unsigned note such as "later" does not, and an entry under `## Parked findings` does only with its `Accepted:` line.
+- Only a recorded decision of the maintainer leaves something out on purpose, or wins over the spec: one that names the maintainer or the owner, or that stands on an `Accepted:` or a `Boundary tasks:` line. A `Boundary tasks:` line that approves a task without integration tests makes the missing test no gap, but proves nothing. An unsigned note such as "later" does not, and an entry under `## Parked findings` does only with its `Accepted:` line. To win over the spec, the decision must also be later than the spec's line, by its date or by the commit that added it. When that stays unclear, the spec wins.
 - When one layer of a rule has another value, the row Differs. Name every layer with its value.
 - When something is built in one of the places that the spec names and not in another, the row is Partly built.
 
@@ -141,7 +141,7 @@ Write in this order:
 4. The changes nobody asked for, and by name each secret file that the work added or changed, asked for or not.
 5. The commands that ran, with their results, and what was left out.
 6. For a scope with a UI, at most three questions about the look, the most important first, each with its screenshot when there is one.
-7. For a scope with a UI, "Look at this yourself": each screen and each data state that nobody opened, with its address or how to get there, and what to look for.
+7. For a scope with a UI, "Look at this yourself": each screen and each data state that nobody opened, and each suspected fault that only a screenshot shows, with its address or how to get there, and what to look for. Such a suspicion counts as an item that was not checked.
 8. One suggested next step. Gaps and faults go to the user, who decides whether they become a task. After it comes the question for a yes, when there is one.
 
 In chat, the result lines come first, word for word, also when the rest is shortened because it is saved. The questions and "Look at this yourself" stay in chat too.

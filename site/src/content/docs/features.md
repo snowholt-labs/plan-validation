@@ -39,13 +39,13 @@ The result starts with one line, or two for a plan with screens:
 
 When the plan and the specification disagree, the specification wins, unless the plan records a later decision of yours. The result names both lines.
 
-It runs tests, done-check commands and the documented command that starts the app on your machine, and nothing else. It asks before anything that could change data. It changes nothing in the repository, fixes nothing and does not repeat a code review. It can miss things, so `Built as specified` is not a guarantee. For when to run it, see [After the last phase](/plan-validation/phased-implementation/#after-the-last-phase).
+Of your project's commands, it runs only tests, done-check commands and the documented command that starts the app on your machine. It asks before anything that could change data. It changes nothing in the repository, fixes nothing and does not repeat a code review. It can miss things, so `Built as specified` is not a guarantee. For when to run it, see [After the last phase](/plan-validation/phased-implementation/#after-the-last-phase).
 
 ## Plans with screens
 
 A plan can be correct in every detail and still give screens that nobody likes, because the look was first judged when everything was built. For a plan that adds screens or changes how they look, validation follows three rules:
 
-1. **You decide the look first.** The specification holds one of three decisions, made by you: a new look with a mockup you approved for its look, an existing screen to follow, or plain on purpose. Approving a whole plan, or a mockup only for its layout, does not decide the look. While it is open, the phases that draw screens wait.
+1. **You decide the look first.** The specification holds one of three decisions, made by you: a new look with a mockup you approved for its look, an existing screen to follow, or plain on purpose. Approving a whole plan, or a mockup only for its layout, does not decide the look. While it is open, the phases that draw screens wait, and so does every phase after them.
 2. **Every task that draws something names that look,** with what has to match.
 3. **You see the first finished screen before the others are drawn.** The session shows it at phone and desktop width and waits for your yes.
 
@@ -53,6 +53,7 @@ Validation also reads the plan for what screens often miss: loading, empty and e
 
 - **It asks you** about the look, about a new way to create data and about other product choices.
 - **It only records** what has a usual answer, such as a line for keyboard use and contrast, or short wording for an error. You find these under "Decisions made without your reply" in the report.
+- **It changes the plan** so that the first screen comes early: it may split a task, such as Task 5 into 5a and 5b, move tasks and add the step that shows you the screen. The work stays the same, and section 5 of the report lists each change.
 - **A change inside an existing screen** that keeps its look gets no question about the look. A plan without screens gets none of this.
 
 After the build, `check-implementation` checks the finished screens for the same points. A broken or unreadable screen is a fault, also when you approved the look. Whether a screen is attractive is never a fault; you get at most three questions about it.

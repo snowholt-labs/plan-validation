@@ -141,7 +141,7 @@ In row 9, what is seen first is a part of the look. When it is missing, ask for 
 - Write one finding or fault for the same gap on several screens. Name the screens in it. In validation, everything that the documents leave out on rows 2 to 5, missing error texts included, is one finding for the whole plan. What the spec asks for and no task covers is an ordinary finding about coverage.
 - **Screenshots:** ask narrow questions about a fault that has a place, such as a cut title or two equal main buttons. Do not judge whether a screen is beautiful, warm, modern or right for the brand; only the user can say that. What only a screenshot shows becomes a fault when the code or a measurement confirms it. Until then it goes on the list of what the user should look at.
 - **Questions about the look** (rows 8 to 12): at most three in one run, the most important first. After the build, the user sees them with the screenshots, not among the faults.
-- **An approved look settles the questions of rows 9 to 12.** When the user approved a purple gradient, the gradient is no question. It never excuses a fault, such as a price that is cut off on a phone, also when the approved mockup has the same fault.
+- **An approved look settles the questions of rows 9 to 12** about what it shows. When the user approved a purple gradient, the gradient is no question. After the build, one question of row 12 stays: whether the built screen still shows the quality that the look decision names. It never excuses a fault, such as a price that is cut off on a phone, also when the approved mockup has the same fault.
 
 ## In validation
 
@@ -200,5 +200,5 @@ The work is finished, so the column "After the build" counts. Check each screen 
 - **Row 6:** a plan task no longer counts. The finished code creates the first record, or a person or a system that the documents name already does.
 - **Row 7:** name each screen that nobody opened in this check. For a screen that was opened, name the data states that nobody saw. Neither is a fault.
 - **Row 8:** compare with the values and the order that the look decision, the approved mockup or screen and the approved-look file state. When the spec holds none of the three forms under "Look decision", this row does not apply: say so once, and ask for no decision about finished screens.
-- **Rows 9 to 12:** when the spec holds none of the three forms, these questions are open. A screen that works but looks plain gets one question that names what is on it, and never a fault.
+- **Rows 9 to 12:** in new look work whose spec holds none of the three forms, these questions are open. A screen that works but looks plain gets one question that names what is on it, and never a fault.
 - **Row 11:** a browser without a window may lay a page out no narrower than about 500 px and cut the picture off at the right. Text that is cut off only at the edge of such a picture is no fault; the style rules decide.

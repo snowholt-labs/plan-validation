@@ -114,10 +114,10 @@ For the manual clone on `main`:
 git -C "$HOME/.local/share/plan-validation-skills" pull --ff-only
 ```
 
-A clone made before `check-implementation` was added has no link for it yet. After the update, add the one that is missing:
+A clone made before `check-implementation` was added has no link for it yet. After the update, add the one that is missing. The command changes nothing when that path is already in use:
 
 ```bash
-ln -s "$HOME/.local/share/plan-validation-skills/skills/check-implementation" "$HOME/.agents/skills/check-implementation"
+[ -e "$HOME/.agents/skills/check-implementation" ] || [ -L "$HOME/.agents/skills/check-implementation" ] || ln -s "$HOME/.local/share/plan-validation-skills/skills/check-implementation" "$HOME/.agents/skills/check-implementation"
 ```
 
 A clone made before the move to `snowholt-labs/plan-validation` can point at the new location first:

@@ -15,7 +15,7 @@ The handoff must preserve actual permissions. A repository can opt into its own 
 
 - **Only after your yes, for that command or action:** anything that could fill, reset, save, delete or otherwise change data.
 - **Never, not even with a yes:** anything that could install something, use credentials, do something else destructive, or reach production, a shared database or another external service. It signs in nowhere.
-- **One exception:** a screen that it opens may load its public fonts, styles and scripts from another host, as any visitor's browser would, so that host sees the request. It does not open a screen that sends data to another host, measures visitors there or calls an interface there when it loads.
+- **One exception:** a screen that it opens may load its public fonts, styles and scripts from another host, as any visitor's browser would, so that host sees the request. It does not open a screen that sends data to another host, measures visitors there, calls an interface there or loads anything else from there when it loads.
 
 The result names what was left out. These limits are instructions to an agent, not a sandbox.
 

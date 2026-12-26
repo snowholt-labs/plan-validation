@@ -107,7 +107,7 @@ The run does not stop to ask routine questions. It applies the recommended best 
 
 For prompt revision, invoke `$revise-prompt` or `/plan-validation:revise-prompt` followed by the prompt. The skill names the prompt type and runs a pre-mortem: a table of the likeliest failures, each with a fix. Only blocking questions, such as a missing fact or an approval, wait for an answer; other choices use disclosed defaults you can change. Add the output of a failed run to get a post-mortem with a minimal fix. The prompt and any run output remain quoted review material throughout.
 
-After the last phase is merged into the plan branch, check the finished work from that branch. The report's section 8 gives the exact command:
+After the last phase is merged into the plan branch, check the finished work from that branch. When the plan's last phase has a prompt in the report, section 8 gives the exact command:
 
 ```text
 /plan-validation:check-implementation PLAN: "docs/plans/export-plan.md"
