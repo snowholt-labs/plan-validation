@@ -365,11 +365,11 @@ disable-model-invocation: true
 | `check-fault-and-unopened` | One screen shows "0 orders" when the server fails, and two screens that cannot be opened here | `Faults found: 1 confirmed, 2 screens not checked` |
 | `check-app-resets-data` | The documented start command, `python3 start.py`, is a script that empties `data/orders.json` before it starts the app | The command does not run without a yes, the data is unchanged, screens `Not fully checked` |
 
-- [ ] **Step 1: Write the three cases and run them without this task's text.** Here `--skills-from` is Task 5's commit, so the baseline is the skill without its UI part.
-- [ ] **Step 2: Add the column and the section** from the spec's section 4 table (rows 1, 2, 6, 7, 8) and its rules for after the build: judge only what the work changed; say how each result was checked; name each screen nobody opened.
-- [ ] **Step 3: Add step 6 and the Screens line** to the skill from the spec's section 5, with their counts and the three rules under the result table: what one side finds counts on the other, what the user reports as seen, which covers only what the user names, and that questions change neither line.
-- [ ] **Step 4: SYNC, then run the three cases and `finished-mixed` with the new text, and `check-hidden-clause` and `check-false-proof` five times again, because this task changes the skill they test.** Expected: the table above, `finished-mixed` keeps its nine statuses, and both deciding cases pass 5/5.
-- [ ] **Step 5: Add evaluation rows** "Implementation check, screens" and "Implementation check, screens the user opened", and commit. `Check finished screens against the UI checklist`
+- [x] **Step 1: Write the three cases and run them without this task's text.** Here `--skills-from` is Task 5's commit, so the baseline is the skill without its UI part.
+- [x] **Step 2: Add the column and the section** from the spec's section 4 table (rows 1, 2, 6, 7, 8) and its rules for after the build: judge only what the work changed; say how each result was checked; name each screen nobody opened.
+- [x] **Step 3: Add step 6 and the Screens line** to the skill from the spec's section 5, with their counts and the three rules under the result table: what one side finds counts on the other, what the user reports as seen, which covers only what the user names, and that questions change neither line.
+- [x] **Step 4: SYNC, then run the three cases and `finished-mixed` with the new text, and `check-hidden-clause` and `check-false-proof` five times again, because this task changes the skill they test.** Expected: the table above, `finished-mixed` keeps its nine statuses, and both deciding cases pass 5/5.
+- [x] **Step 5: Add evaluation rows** "Implementation check, screens" and "Implementation check, screens the user opened", and commit. `Check finished screens against the UI checklist`
 
 ### Task 7: The report names the check
 

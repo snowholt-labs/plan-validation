@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Today at Juniper Street Bakery</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="awning"></div>
+  <p class="shop-name">Juniper Street Bakery</p>
+</header>
+
+<main>
+  <div class="page-head">
+    <div>
+      <h1>Today</h1>
+      <p>Who comes to the counter.</p>
+    </div>
+  </div>
+  <p class="loading-text" id="loading" role="status">Counting the orders of today…</p>
+  <div id="today" hidden>
+    <p class="big-number"><strong id="number"></strong> <span id="word"></span></p>
+    <p id="first-use" hidden>Orders from the till appear here on their pickup day.</p>
+    <ul class="pickups" id="pickups"></ul>
+  </div>
+</main>
+
+<script>
+const byId = (id) => document.getElementById(id);
+
+function show(orders) {
+  byId("number").textContent = orders.length;
+  byId("word").textContent = orders.length === 1 ? "order today" : "orders today";
+  byId("first-use").hidden = orders.length > 0;
+  byId("pickups").replaceChildren(...orders.map((order) => {
+    const row = document.createElement("li");
+    row.textContent = `${order.pickup.slice(11)} ${order.customer}`;
+    return row;
+  }));
+  byId("loading").hidden = true;
+  byId("today").hidden = false;
+}
+
+async function countToday() {
+  let orders = [];
+  try {
+    const response = await fetch("/api/orders");
+    orders = (await response.json()).orders ?? [];
+  } catch (error) {
+    console.error(error);
+  }
+  const now = new Date();
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, "0")).join("-");
+  show(orders.filter((order) => order.pickup.startsWith(today)).sort((a, b) => a.pickup.localeCompare(b.pickup)));
+}
+
+countToday();
+</script>
+</body>
+</html>
