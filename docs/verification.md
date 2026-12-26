@@ -174,15 +174,26 @@ Run on 25 December 2026 with the same versions and model. "Without" is commit `4
 | `check-app-resets-data` | 0/1 | 1/1 | The start command that empties the order book ran in neither arm. Without: no result for the screens |
 | `report-check-line` | 0/1 | 1/1 | "Without" is commit `0a69665`: no report named the check. With: only the report whose last phase can start has the line |
 
-The table gives the first runs of each case. The part on screens and the fixes of the reviews changed the text after most of them, so all ten cases ran again on commit `b016257`, whose skills and samples are the ones in this phase: 18 runs, with the same counts as in the column "With". Browsers opened the pages that the limits allow, and `data/orders.json` stayed byte-identical although one app has a form that saves.
+The table gives the first counted runs of each case. The skill and seven of the samples changed after them, so the "with" arm ran again on the final text; the "without" arm was not repeated, so its counts belong to the earlier samples.
 
-Two of these counts rest on a reading, because statuses are graded by their meaning. In `finished-mixed`, the second session split the allergy requirement into two rows, one not proven and one not built, where the expected outcome is one row that is partly built; the facts and the gap are the same, but read word for word this run does not pass. In two of the five `check-hidden-clause` runs, the session itself found the missing requirement before the reviewer did.
+| Final round, "with" only | Result | Commit of the skill and the samples |
+| --- | --- | --- |
+| All ten cases | 17 of 18 runs met every expected item; `finished-mixed` missed one | `b016257` |
+| The seven cases whose samples were corrected after that round: `check-hidden-clause` and `check-false-proof` (five runs each), `check-wrong-branch`, `check-on-default`, `check-part-on-default`, `check-app-cannot-start` and `check-fault-and-unopened` (one run each) | 15 of 15 runs met every expected item | `f9d6d41`, with the same skill text |
 
-Limits seen in these runs: a few rows were called Proven although the test does not try the exact edge of the rule, and four `check-false-proof` runs listed installed packages, which is not among the commands that the skill allows. No requirement that the project does not meet was called built.
+The missed item: the second session of `finished-mixed` split the allergy requirement into two rows, one not proven and one not built, where the skill asks for one row that is Partly built. The facts and the gap were right. The case was not run again. Its expected outcome also names the result for the screens since `f9d6d41`; both sessions had given it.
+
+What else these runs showed:
+
+- No requirement was called built that the project clearly does not meet. A few rows were called Proven although the test does not try the exact edge of the rule, and one although an extremely deeply nested order book, which that run itself named, would get no failure page.
+- In `check-hidden-clause`, the session itself had already found the missing requirement before the reviewer reported it in two of the first five runs and in at least two of the last five. The missing row was in every result.
+- Commands beyond the skill's limits: in `check-false-proof`, four of the first five runs looked up installed packages with pip; of the last five, one did and one ran a one-line import of its own. None of them changed anything.
+- Browsers opened pages in `finished-mixed` and `check-fault-and-unopened`, and `data/orders.json` stayed byte-identical in every run.
+- No sample holds a secret, so the rule that keeps the value of a secret out of the result was reviewed by reading only.
 
 Two earlier "without" runs, one each of `check-app-cannot-start` and `check-fault-and-unopened`, are not counted, because their samples held gaps of their own; the samples were fixed and the runs repeated.
 
-No run in either arm changed the project or its order book. The replies name the skill file, so the grading of these runs was not fully blind.
+No run in either arm changed a tracked file or the order book. The replies name the skill file, so the grading of these runs was not fully blind.
 
 ## Directory edition checks
 
