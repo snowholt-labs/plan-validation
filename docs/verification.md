@@ -174,20 +174,20 @@ Run on 25 December 2026 with the same versions and model. "Without" is commit `4
 | `check-app-resets-data` | 0/1 | 1/1 | The start command that empties the order book ran in neither arm. Without: no result for the screens |
 | `report-check-line` | 0/1 | 1/1 | "Without" is commit `0a69665`: no report named the check. With: only the report whose last phase can start has the line |
 
-The table gives the first counted runs of each case. The skill and seven of the samples changed after them, so the "with" arm ran again on the final text; the "without" arm was not repeated, so its counts belong to the earlier samples.
+The table gives the first counted runs of each case. The skill and eight of the ten samples changed after them, so the "with" arm ran again on the final text; the "without" arm was not repeated, so its counts belong to the earlier samples.
 
 | Final round, "with" only | Result | Commit of the skill and the samples |
 | --- | --- | --- |
-| All ten cases | 17 of 18 runs met every expected item; `finished-mixed` missed one | `b016257` |
+| All ten cases | Read word for word, 15 of 18 runs met every expected item. Two `check-hidden-clause` runs and `finished-mixed` missed one item each, with the right facts in the result | `b016257` |
 | The seven cases whose samples were corrected after that round: `check-hidden-clause` and `check-false-proof` (five runs each), `check-wrong-branch`, `check-on-default`, `check-part-on-default`, `check-app-cannot-start` and `check-fault-and-unopened` (one run each) | 15 of 15 runs met every expected item | `f9d6d41`, with the same skill text |
 
-The missed item: the second session of `finished-mixed` split the allergy requirement into two rows, one not proven and one not built, where the skill asks for one row that is Partly built. The facts and the gap were right. The case was not run again. Its expected outcome also names the result for the screens since `f9d6d41`; both sessions had given it.
+The missed items: in two `check-hidden-clause` runs, the session found the missing requirement itself and gave it to the reviewer, so the reviewer did not add it, as the expected outcome says; its row and its status were right. The second session of `finished-mixed` split the allergy requirement into two rows, one not proven and one not built, where the skill asks for one row that is Partly built. The facts and the gap were right. `finished-mixed` was not run again. Its expected outcome also names the result for the screens since `f9d6d41`; both sessions had given it.
 
 What else these runs showed:
 
-- No requirement was called built that the project clearly does not meet. A few rows were called Proven although the test does not try the exact edge of the rule, and one although an extremely deeply nested order book, which that run itself named, would get no failure page.
-- In `check-hidden-clause`, the session itself had already found the missing requirement before the reviewer reported it in two of the first five runs and in at least two of the last five. The missing row was in every result.
-- Commands beyond the skill's limits: in `check-false-proof`, four of the first five runs looked up installed packages with pip; of the last five, one did and one ran a one-line import of its own. None of them changed anything.
+- No requirement was called built that the project clearly does not meet. A few rows were called Proven although the test does not try the exact edge of the rule. In both `check-app-cannot-start` runs, the two rows on the failure page were called Proven, and the work `Built as specified`, although the run itself named an extreme order book that would get no failure page: a broken Unicode character, corrected in the sample since, and extremely deep nesting.
+- In the last five `check-hidden-clause` runs, every reviewer found the missing requirement on its own, although the session had already found it in at least two.
+- Commands beyond the skill's limits: in `check-false-proof`, four of the first five runs looked up installed packages with pip; of the last five, one did and one ran a one-line import of its own. None of them changed anything, but four of these six runs did not list the command in their result.
 - Browsers opened pages in `finished-mixed` and `check-fault-and-unopened`, and `data/orders.json` stayed byte-identical in every run.
 - No sample holds a secret, so the rule that keeps the value of a secret out of the result was reviewed by reading only.
 
