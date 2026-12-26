@@ -7,10 +7,10 @@ A validated plan can be built in one long session, but long sessions are expensi
 
 ## How the report helps
 
-The validator groups the plan's existing tasks into small phases. The grouping does not change the plan: it lives only in the report and its `context.json`. For a plan with new screens, validation first splits or reorders tasks in the plan itself, so that you can see one finished screen early; section 5 of the report lists each change.
+The validator groups the plan's existing tasks into small phases. The grouping does not change the plan: it lives only in the report and its `context.json`. For a plan with new or restyled screens, validation may first split or reorder tasks in the plan itself, so that you can see one finished screen early; section 5 of the report lists each change.
 
-- Every validated task is in exactly one phase, in plan order. No task is split or moved.
-- A phase never crosses a phase boundary the plan already defines. A large plan phase is split into consecutive sub-phases, aiming for 3–5 tasks each. The phase that draws the first new screen ends right after it.
+- Every validated task is in exactly one phase, in plan order. The grouping splits or moves no task.
+- A phase never crosses a phase boundary the plan already defines. A large plan phase is split into consecutive sub-phases, aiming for 3–5 tasks each. The phase that draws the first of several new screens usually ends right after it.
 - Section 8 of the report shows a phase table: each phase's tasks, whether it is docs-only, whether it is security-sensitive and why (the "Security review" column marks where to look hardest; on the current Phase workflow it does not decide whether a security review runs), and whether it can start or waits for an approval.
 - Each ready phase gets its own launch prompt with a copy button, saved as `handoff-phase-<id>.txt` beside the report.
 - Each prompt names one phase, tells the session to follow the plan's Phase workflow, and includes a stop: `Stop at the end of Phase 1 and print the Phase 2 prompt; do not start it.` The last phase's prompt says it is the last phase.

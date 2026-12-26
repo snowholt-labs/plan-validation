@@ -11,7 +11,7 @@ Validation edits only the named planning documents in the source repository and 
 
 The handoff must preserve actual permissions. A repository can opt into its own branch/review process through its instructions; this package does not impose automatic merges or a fixed `main`/plan-branch strategy.
 
-`check-implementation` is read-only for the repository. It runs only tests, done-check commands and the documented command that starts the app on your machine, and it reads what each one does first. Its limits:
+`check-implementation` is read-only for the repository. Of your project's commands, it runs only tests, done-check commands and the documented command that starts the app on your machine, and it reads what each one does first. Its limits:
 
 - **Only after your yes, for that command or action:** anything that could fill, reset, save, delete or otherwise change data.
 - **Never, not even with a yes:** anything that could install something, use credentials, do something else destructive, or reach production, a shared database or another external service. It signs in nowhere.
