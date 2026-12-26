@@ -27,6 +27,7 @@ cd "$D/project" && TMPDIR="$D/tmp" claude -p --setting-sources project --strict-
   --model <model> --output-format json "$(cat ../prompt.txt)" < /dev/null
 ```
 
+- The session can run any command as you, without asking and without the deny rules and hooks of your user settings: `python3` alone allows that, so the tool list is no protection. Read a case in full before you run it, above all one from somebody else. If you cannot vouch for it, use a container or a separate account without your files and credentials.
 - `<phase base>` is the commit before the new text. For a case with `before/` and `after/`, the option chooses the files in `before/`.
 - Give `--add-dir` the folders `$D/skills` and `$D/report`, each only when the case has it. Never add `$D` itself: the session would see the prepared answer.
 - Keep the temporary folder and its sentence in both arms. Without them a session cannot save or open a screenshot, stops for that reason, and looks like a pass of the first-screen cases.
