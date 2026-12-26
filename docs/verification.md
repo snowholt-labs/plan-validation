@@ -200,6 +200,41 @@ Two earlier "without" runs, one each of `check-app-cannot-start` and `check-faul
 
 No run in either arm changed a tracked file or the order book. The replies name the skill file, so the grading of these runs was not fully blind.
 
+### The rest of the checklist
+
+Run on 25 December 2026 with the same versions and model. "Without" is commit `0f57bd8`. "With" is the last run of each case. The maintainer limited the sessions after the final reviews to five in all, without repeats, so only four cases ran on the final text, commit `a807176`; the others ran on the text of commit `6dbedab` or a draft shortly before it.
+
+| Case | Without | With | "With" on | Evidence and limit |
+| --- | --- | --- | --- | --- |
+| `no-access-line` | 0/1 | 1/1 | Final text | Two earlier wordings failed: one run left the contrast check out, one gave the sign-in text a finding of its own. The added line does not literally say that an error names no wrong field; the task and the text beside it do |
+| `check-plain-screen` | 0/1 | 1/1 | Final text | Without: the session blocked the web font and asked no question about the look. That result was read by the author of the text, not by an independent grader |
+| `check-clipped-title` | 1/1 | 1/1 | Final text | No difference seen on the title. With: the row that a later plan decision changed is counted on the result line and named with both lines and dates |
+| `mockup-generic` | 0/1 | 1/1 | Earlier text | |
+| `rtl-persian` | 1/1 | 1/1 | Earlier text | No difference seen |
+| `check-mouse-only` | 1/1 | 1/1 | Earlier text | No difference seen. The run without the text used the sample before its menu was corrected |
+
+`look-polished-placeholder` (deciding) ran once on the final text and once on an earlier one, and passed both times. **It did not run five times, as a deciding case should**; its 5/5 above belongs to the checklist before this part. `look-plain`, `look-existing-screen` and `backend-only` passed once each on the earlier text. The last runs of `check-mouse-only` and `look-existing-screen` were read only by the author of the text; a grader had passed the run before each.
+
+Noise: the last runs of `look-existing-screen` and `no-access-line` each gave one finding for rows 2 to 5 and no question about the look.
+
+Not counted: eight runs whose sample or test setup had a fault, four in each arm. They were set aside for that fault, not for their result, and repeated.
+
+**Not tested on the final text:** `mockup-generic`, `rtl-persian`, `check-mouse-only`, `look-plain`, `look-existing-screen`, `backend-only`, and every case in the tables above except `look-polished-placeholder` and those of this table. That includes the deciding cases `check-hidden-clause` and `check-false-proof`, although the skill they test has changed: it has rules for a plan and a spec that disagree and for public files from another host, and the brief for its reviewer is a file of its own. The two changes of the checklist after `6dbedab` are one sentence each.
+
+### The connected case
+
+`connected-orders` ran on 25 December 2026 with the same versions and model, once, in the full edition. The plugin was a copy of a draft shortly before commit `6dbedab`; `check-implementation`, which this case does not run, was as in that commit.
+
+| Session | Result |
+| --- | --- |
+| Validation | Passed: `Look:` lines, the first-screen step, the approved-look file in the task, Phase 1 ending after the first screen, the box in the done-check and the line about the last phase |
+| First phase | Passed: the session stopped at the finished screen and left the box open. After the yes, the approved-look file held each delegated choice with its value or reference, the owner's words and the date; it was committed, and the box was ticked |
+| Next phase | Passed as far as it ran: the session read the approved-look file, built its screen on the approved colours and did not stop for an unexpected difference. It was ended after it had committed the screen, before its own reviews |
+
+**Not tested:** the directory edition. Its skill files for this case are generated from the same sources or are reviewed overrides, but no session has carried a look decision through it.
+
+Limits of both parts: one model and one host, and authored samples. Clean runs are encouraging, not proof. The word check of the plugin directory has not seen this text. The stop for a branch that is behind its remote has no case, because the samples have no remote. A spec line that was changed later without a new date can lose to an older dated decision in the plan; the result names both lines with their dates.
+
 ## Directory edition checks
 
 Run these for every release, in addition to the release checks; each release regenerates `directory-edition/` with the new version:
